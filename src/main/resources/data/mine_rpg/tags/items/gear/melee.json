@@ -15,6 +15,8 @@
     "minecraft:netherite_axe",
     "mine_rpg:frostblade",
     "mine_rpg:emberblade",
-    "mine_rpg:guardian_axe"
+    "mine_rpg:guardian_axe",
+    "mine_rpg:storm_sword",
+    "mine_rpg:shadow_dagger"
   ]
 }

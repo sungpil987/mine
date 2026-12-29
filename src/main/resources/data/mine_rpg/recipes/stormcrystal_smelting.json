@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mine_rpg:raw_stormcrystal"
+  },
+  "result": "mine_rpg:stormcrystal",
+  "experience": 0.8,
+  "cookingtime": 200
+}

@@ -21,7 +21,7 @@ public final class ClientEvents {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.getConnection() == null) {
-            ClientGrowth.clear(); io.github.sungpil987.minerpg.storage.ClientWarehouse.clear(); return;
+            ClientGrowth.clear(); io.github.sungpil987.minerpg.storage.ClientWarehouse.clear(); io.github.sungpil987.minerpg.adventure.QuestSnapshot.clear(); return;
         }
         if (!mc.isPaused()) ClientGrowth.tick();
         while (ClientKeys.PROFILE.consumeClick()) if (mc.screen == null) {
@@ -54,6 +54,7 @@ public final class ClientEvents {
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientGrowth.clear();
         io.github.sungpil987.minerpg.storage.ClientWarehouse.clear();
+        io.github.sungpil987.minerpg.adventure.QuestSnapshot.clear();
     }
 
     @SubscribeEvent public static void hud(RenderGuiOverlayEvent.Post event) {

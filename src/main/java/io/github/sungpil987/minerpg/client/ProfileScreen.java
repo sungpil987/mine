@@ -50,6 +50,7 @@ public final class ProfileScreen extends Screen {
             b.active=tab!=page;
         }
         if(page==Page.CHARACTER) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.quest.title"),b->{if(minecraft!=null)minecraft.setScreen(new QuestScreen(this));}).bounds(x+w-85,y+3,77,18).build());
             addRenderableWidget(Button.builder(Component.literal("-"), b -> zoom=Math.max(20,zoom-4))
                 .bounds(x+12,layout.footerY(),22,20).build());
             addRenderableWidget(Button.builder(Component.literal("+"), b -> zoom=Math.min(44,zoom+4))
