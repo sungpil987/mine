@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.16-alpha | P: RPG, B: warehouse, N: storage, V: tool, G: torch",
+  "command.mine_rpg.status": "Mine RPG 0.0.17-alpha | P: RPG, B: warehouse, V: tool, G: torch",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -156,5 +156,20 @@
   "mine_rpg.utility.durability_warning": "Tool about to break! Action stopped.",
   "mine_rpg.utility.ate": "Food consumed automatically.",
   "mine_rpg.utility.route_marked": "Assigned storage for %s",
-  "mine_rpg.utility.route_sorted": "Moved %s stacks to assigned storage"
+  "mine_rpg.utility.route_sorted": "Moved %s stacks to assigned storage",
+  "block.mine_rpg.frostsilver_ore": "Frostsilver Ore",
+  "block.mine_rpg.emberstone_ore": "Emberstone Ore",
+  "item.mine_rpg.raw_frostsilver": "Raw Frostsilver",
+  "item.mine_rpg.raw_emberstone": "Raw Emberstone",
+  "item.mine_rpg.frostsilver_ingot": "Frostsilver Ingot",
+  "item.mine_rpg.emberstone_ingot": "Emberstone Ingot",
+  "item.mine_rpg.rime_core": "Rime Core",
+  "item.mine_rpg.frostblade": "Frostblade",
+  "item.mine_rpg.emberblade": "Emberblade",
+  "item.mine_rpg.frostsilver_pickaxe": "Frostsilver Pickaxe",
+  "item.mine_rpg.frost_revenant_spawn_egg": "Frost Revenant Spawn Egg",
+  "entity.mine_rpg.frost_revenant": "Frost Revenant",
+  "itemGroup.mine_rpg.frontier": "Mine RPG · Frontier",
+  "mine_rpg.content.frostblade": "On hit: Slowness I (3s)",
+  "mine_rpg.content.emberblade": "On hit: ignites for 3s"
 }

@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.16-alpha | P: RPG, B: warehouse, N: storage, V: tool, G: torch",
+  "command.mine_rpg.status": "Mine RPG 0.0.17-alpha | P: RPG, B: warehouse, V: tool, G: torch",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -156,5 +156,20 @@
   "mine_rpg.utility.durability_warning": "장비 파손 직전! 사용을 중지합니다.",
   "mine_rpg.utility.ate": "음식을 자동으로 섭취했습니다.",
   "mine_rpg.utility.route_marked": "%s 보관함 지정 완료",
-  "mine_rpg.utility.route_sorted": "지정 보관함으로 %s스택 이동"
+  "mine_rpg.utility.route_sorted": "지정 보관함으로 %s스택 이동",
+  "block.mine_rpg.frostsilver_ore": "서리은 광석",
+  "block.mine_rpg.emberstone_ore": "잿불석 광석",
+  "item.mine_rpg.raw_frostsilver": "서리은 원석",
+  "item.mine_rpg.raw_emberstone": "잿불석 원석",
+  "item.mine_rpg.frostsilver_ingot": "서리은 주괴",
+  "item.mine_rpg.emberstone_ingot": "잿불석 주괴",
+  "item.mine_rpg.rime_core": "서리의 핵",
+  "item.mine_rpg.frostblade": "서리칼날",
+  "item.mine_rpg.emberblade": "잿불칼날",
+  "item.mine_rpg.frostsilver_pickaxe": "서리은 곡괭이",
+  "item.mine_rpg.frost_revenant_spawn_egg": "서리 망령 생성 알",
+  "entity.mine_rpg.frost_revenant": "서리 망령",
+  "itemGroup.mine_rpg.frontier": "Mine RPG · 변경의 모험",
+  "mine_rpg.content.frostblade": "적중: 둔화 I (3초)",
+  "mine_rpg.content.emberblade": "적중: 3초간 발화"
 }

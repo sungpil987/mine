@@ -49,6 +49,7 @@ public final class MineRpg {
         MinecraftForge.EVENT_BUS.register(GearEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.inventory.LockEvents.class);
         GearRegistries.LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
+        io.github.sungpil987.minerpg.content.FrontierContent.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GrowthConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
         LOGGER.info("Mine RPG initialized (PHASE 01)");

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "F",
+    "R"
+  ],
+  "key": {
+    "F": {
+      "item": "mine_rpg:frostsilver_ingot"
+    },
+    "R": {
+      "item": "mine_rpg:rime_core"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:frostblade",
+    "count": 1
+  }
+}
