@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:infernal_ingot",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:infernal_shard",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:firebrand_core",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:firelands_key",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

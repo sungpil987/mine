@@ -158,4 +158,5 @@
 - `mine_rpg:immortal_firelands`: 네더 노이즈 차원, `ember_wastes` 및 `molten_reach` 바이옴. Lv45+프리즘 타이탄 업적 및 `firelands_key` 입장, 독립 반환 좌표와 안전 착지.
 - `infernal_crystal_ore` / `infernal_shard`: 네더 기반 광맥 및 Fortune/Silk Touch 대응 loot. `firelands_key`: 프리즘 보석+타이탄 핵+불멸 파편+네더라이트 주괴 조합.
 - 기존 마그마 큐브/블레이즈/잿빛 크롤러 출현. `fire_altar` 서버 제단에서 `fire_lord` 이그니스 1회 소환, HP620/45% 2페이즈/예고 화염 고리와 안전 중앙/바깥 회피, 보스바/업적/추가 XP1100·골드240 상한 적용.
-- `firebrand_core` 보스 보장 드롭, `firebrand_blade` 발화 4초/불멸 파편 수리. 불멸 화염 주괴와 4부위 방어구(4부위 착용 시 화염 지대에서 화염 저항 유지). 별도 화염 던전 미구현.
+- `firebrand_core` 보스 보장 드롭, `firebrand_blade` 발화 4초/불멸 파편 수리. 불멸 화염 주괴와 4부위 방어구(4부위 착용 시 화염 지대에서 화염 저항 유지). 추가 테마 던전/방 모듈은 미구현.
+- `infernal_sanctum`: 새 청크 자연 생성 15×9×15 흑요석 성소, 중앙 1회 제단, loot table 전리품 상자2, 문 앞 통로. 실제 분포/접근성 미검증.

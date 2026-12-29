@@ -126,6 +126,7 @@ jobs:
           grep -Fx 'io/github/sungpil987/minerpg/content/InfernalArmorItem.class' jar-contents.txt
           grep -Fx 'assets/mine_rpg/textures/models/armor/infernal_layer_1.png' jar-contents.txt
           grep -Fx 'assets/mine_rpg/textures/entity/fire_lord.png' jar-contents.txt
+          grep -Fx 'data/mine_rpg/structures/infernal_sanctum.nbt' jar-contents.txt
           grep -Fx 'data/mine_rpg/worldgen/biome/ember_wastes.json' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt
       - uses: actions/upload-artifact@v4

@@ -340,6 +340,17 @@ assert json.loads((data/"recipes/fire_altar.json").read_text())["result"]["item"
 assert json.loads((data/"recipes/firebrand_blade.json").read_text())["result"]["item"]=="mine_rpg:firebrand_blade"
 for item in ("infernal_helmet","infernal_chestplate","infernal_leggings","infernal_boots"):
     assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
+sanctum=read_nbt(data/"structures/infernal_sanctum.nbt")
+assert sanctum["size"]==[15,9,15] and sanctum["DataVersion"]==3465
+assert len(sanctum["blocks"])==len({tuple(b["pos"]) for b in sanctum["blocks"]})
+assert all(all(0<=v<s for v,s in zip(b["pos"],sanctum["size"])) and 0<=b["state"]<len(sanctum["palette"]) for b in sanctum["blocks"])
+assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/infernal_sanctum" for b in sanctum["blocks"])==2
+blocks={tuple(b["pos"]):sanctum["palette"][b["state"]]["Name"] for b in sanctum["blocks"]}
+assert blocks[(7,1,7)]=="mine_rpg:fire_altar"
+assert all(blocks[(7,y,14)]=="minecraft:air" for y in (1,2))
+assert all(blocks[(7,y,z)]=="minecraft:air" for y in (1,2) for z in range(1,7))
+for path in ("worldgen/structure/infernal_sanctum.json","worldgen/structure_set/infernal_sanctum.json","worldgen/template_pool/infernal_sanctum/start.json","loot_tables/chests/infernal_sanctum.json"):
+    assert (data/path).is_file(), path
 assert json.loads((data/"advancements/fire_lord.json").read_text())["criteria"]["kill"]["conditions"]["entity"]["type"]=="mine_rpg:fire_lord"
 firelands=json.loads((data/"dimension/immortal_firelands.json").read_text())
 assert firelands["type"]=="mine_rpg:immortal_firelands" and firelands["generator"]["settings"]=="minecraft:nether"
