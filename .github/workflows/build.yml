@@ -19,13 +19,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify Gradle wrapper SHA-256
         run: echo 'cb0da6751c2b753a16ac168bb354870ebb1e162e9083f116729cec9c781156b8  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+      - name: Validate frontier resources
+        run: python3 scripts/check_frontier_resources.py
       - name: Compile and package
         run: ./gradlew --no-daemon clean build
       - name: Inspect JAR
         shell: bash
         run: |
           set -euo pipefail
-          file=build/libs/mine-rpg-1.20.1-0.0.16-alpha.jar
+          file=build/libs/mine-rpg-1.20.1-0.0.17-alpha.jar
           test -s "$file"
           jar tf "$file" > jar-contents.txt
           grep -Fx 'META-INF/mods.toml' jar-contents.txt
@@ -59,9 +61,14 @@ jobs:
           grep -Fx 'io/github/sungpil987/minerpg/utility/HarvestEvents.class' jar-contents.txt
           grep -Fx 'io/github/sungpil987/minerpg/utility/SurvivalEvents.class' jar-contents.txt
           grep -Fx 'io/github/sungpil987/minerpg/storage/WarehouseRoutes.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/FrontierContent.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/FrostRevenant.class' jar-contents.txt
+          grep -Fx 'assets/mine_rpg/textures/entity/frost_revenant.png' jar-contents.txt
+          grep -Fx 'data/mine_rpg/forge/biome_modifier/frostsilver_ore.json' jar-contents.txt
+          grep -Fx 'data/mine_rpg/recipes/frostblade.json' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mine-rpg-1.20.1
-          path: build/libs/mine-rpg-1.20.1-0.0.16-alpha.jar
+          path: build/libs/mine-rpg-1.20.1-0.0.17-alpha.jar
           if-no-files-found: error

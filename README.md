@@ -1,6 +1,6 @@
 # mine / Mine RPG (가칭)
 
-Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHASE 03 편의성 알파 개발 중이며 RPG 완성판이 아닙니다. 실제 인게임 실행 검증 전이므로 새 테스트 월드 사용을 권장합니다.
+Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHASE 03~04 편의성/첫 신규 콘텐츠 알파 개발 중이며 RPG 완성판이 아닙니다. 실제 인게임 실행 검증 전이므로 새 테스트 월드 사용을 권장합니다.
 
 - Forge 47.4.32 / Java 17 / Gradle 8.8 / ForgeGradle 6.0.36
 - 설치용 JAR: GitHub Actions → Forge build → 성공한 실행 → Artifacts → mine-rpg-1.20.1 (ZIP 안의 JAR만 mods 폴더로 이동).
@@ -40,3 +40,9 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 자동 음식 기본 OFF. /mine utility food on 으로 활성화. /mine utility <vein|tree|refill|tool|food|durability|torch> <on|off> 및 서버 config [utility].
 - 상자를 바라보고 /mine storage mark <weapons|armor|tools|food|blocks|other>로 지정, N 또는 /mine storage sort로 인벤토리 분류. /mine storage clear <종류>로 해제. 단일/대형 상자/통, 반경16, 통합 서버 소유자 제한. 잠긴 스택 제외.
 - protocol 8. 실제 인게임 테스트 미실행. 원격 제작/가방/묘비/귀환석/신규 월드 콘텐츠는 아직 미구현.
+
+## 0.0.17-alpha 첫 콘텐츠
+- 새 청크에서 오버월드 Y -56~-8 서리은, 네더 Y15~90 잿불석 광석 발견. 철급 이상 곡괭이, 원석 제련. 서리은 주괴3+막대2로 서리은 곡괭이.
+- 눈 지역의 서리 망령(HP28, 둔화 공격, 불 약점)을 처치해 서리의 핵 획득. 서리은 주괴2+핵으로 서리칼날, 잿불석 주괴2+블레이즈 막대로 잿불칼날. 제작 검 기본 등급은 자동 부여되지 않음.
+- 크리에이티브 Mine RPG 탭, 테스트 생성알, /summon mine_rpg:frost_revenant (치트 필요). 신규 광물은 기존 생성 청크에는 소급 생성하지 않음.
+- 실제 인게임 미검증. 새 테스트 월드 사용 권장. 이전 성공한 v0.0.16-alpha artifact: https://github.com/sungpil987/mine/actions/runs/52439956174 .

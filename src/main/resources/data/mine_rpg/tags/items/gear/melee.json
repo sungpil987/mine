@@ -12,6 +12,8 @@
     "minecraft:diamond_sword",
     "minecraft:diamond_axe",
     "minecraft:netherite_sword",
-    "minecraft:netherite_axe"
+    "minecraft:netherite_axe",
+    "mine_rpg:frostblade",
+    "mine_rpg:emberblade"
   ]
 }
