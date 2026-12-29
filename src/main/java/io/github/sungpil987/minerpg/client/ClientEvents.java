@@ -30,6 +30,8 @@ public final class ClientEvents {
         }
         while (ClientKeys.SKILL.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.CAST, 0);
+        while (ClientKeys.SORT.consumeClick()) if (mc.screen == null)
+            GrowthNetwork.request(GrowthRequest.SORT,0);
         while (ClientKeys.HUD.consumeClick()) if (mc.screen == null) {
             HudOptions options=HudPreferences.get();
             if(!HudPreferences.save(options.withEnabled(!options.enabled())))

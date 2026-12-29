@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.11-alpha | P: RPG, R: skill, H: HUD",
+  "command.mine_rpg.status": "Mine RPG 0.0.12-alpha | P: RPG, R: skill, H: HUD, J: sort",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -93,5 +93,14 @@
   "mine_rpg.hud.preview": "Preview",
   "mine_rpg.hud.preview_back": "ESC: return to settings",
   "mine_rpg.hud.save_failed": "Could not save HUD settings",
-  "mine_rpg.hud.health_label": "Health"
+  "mine_rpg.hud.health_label": "Health",
+  "key.mine_rpg.sort": "Sort inventory",
+  "mine_rpg.inventory.sort": "Sort bag",
+  "mine_rpg.inventory.denied": "Close containers and empty your cursor before sorting.",
+  "mine_rpg.inventory.failed": "Inventory sort aborted; original inventory retained.",
+  "mine_rpg.inventory.sorted": "Inventory sorted: %s",
+  "mine_rpg.inventory.mode.category": "Category",
+  "mine_rpg.inventory.mode.name": "Name (ID)",
+  "mine_rpg.inventory.mode.rarity": "Rarity",
+  "mine_rpg.inventory.mode.count": "Count"
 }
