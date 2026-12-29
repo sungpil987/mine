@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mine_rpg:ancient_ingot"
+    },
+    {
+      "item": "mine_rpg:royal_seal"
+    }
+  ],
+  "result": {
+    "item": "mine_rpg:upgrade_stone",
+    "count": 1
+  }
+}

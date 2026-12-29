@@ -260,3 +260,34 @@ assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/spirit_shrine" for
 print("Spirit Forest dimension, biome, shrine and assets passed")
 
 assert json.loads((data/"recipes/upgrade_stone_crystal.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
+
+for item in ("raw_ancient_metal","ancient_ingot","kingdom_key","royal_seal","king_crown","cursed_blade","royal_chronicle"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for block in ("ancient_metal_ore","royal_altar"):
+    png_check(assets/"textures/block"/(block+".png"),16,16)
+for mob in ("fallen_knight","royal_sentinel","fallen_king"):
+    png_check(assets/"textures/entity"/(mob+".png"),64,64)
+kingdom=json.loads((data/"dimension/forgotten_kingdom.json").read_text())
+assert kingdom["type"]=="mine_rpg:forgotten_kingdom"
+assert {b["biome"] for b in kingdom["generator"]["biome_source"]["biomes"]}=={"mine_rpg:ruined_plains","mine_rpg:ashen_wood"}
+for id in ("ruined_plains","ashen_wood"):
+    biome=json.loads((data/"worldgen/biome"/(id+".json")).read_text())
+    assert {s["type"] for s in biome["spawners"]["monster"]}=={"mine_rpg:fallen_knight","mine_rpg:royal_sentinel"}
+    assert "mine_rpg:ancient_metal_ore" in biome["features"][6]
+for id,size,count in (("royal_citadel",[25,12,25],5253),("ruined_quarter",[21,7,19],2003)):
+    template=read_nbt(data/"structures"/(id+".nbt"))
+    assert template["size"]==size and template["DataVersion"]==3465
+    assert len(template["blocks"])==count and len({tuple(b["pos"]) for b in template["blocks"]})==count
+    assert all(0<=v<s for b in template["blocks"] for v,s in zip(b["pos"],size))
+    assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/"+id for b in template["blocks"])==2
+    blocks={tuple(b["pos"]):template["palette"][b["state"]]["Name"] for b in template["blocks"]}
+    if id=="royal_citadel":
+        assert blocks[(12,1,20)]=="mine_rpg:royal_altar"
+        assert all(blocks[(12,y,z)]=="minecraft:air" for y in (1,2) for z in range(20))
+    else:
+        assert all(blocks[(10,y,z)]=="minecraft:air" for y in (1,2) for z in range(19))
+assert json.loads((data/"recipes/upgrade_stone_royal.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
+print("Forgotten Kingdom dimension, biome, citadel, quarter, and resources passed")

@@ -15,7 +15,7 @@ import java.util.WeakHashMap;
 
 public final class SpiritTravel{
     public static final ResourceKey<Level> FOREST=ResourceKey.create(Registries.DIMENSION,new ResourceLocation("mine_rpg","spirit_forest"));
-    private static final String RETURN="mine_rpg_spirit_return";
+    public static final ResourceKey<Level> KINGDOM=ResourceKey.create(Registries.DIMENSION,new ResourceLocation("mine_rpg","forgotten_kingdom"));
     private static final WeakHashMap<ServerPlayer,Long> LAST=new WeakHashMap<>();
     private SpiritTravel(){}
     private static int tell(ServerPlayer p,String key){p.displayClientMessage(Component.translatable("mine_rpg.spirit."+key),true);return 0;}
@@ -40,33 +40,38 @@ public final class SpiritTravel{
             }
         }return best;
     }
-    public static int travel(ServerPlayer p,boolean returning){
+    public static int travel(ServerPlayer p,boolean returning){return travel(p,returning,FOREST);}
+    public static int travel(ServerPlayer p,boolean returning,ResourceKey<Level> realm){
+        if(!realm.equals(FOREST)&&!realm.equals(KINGDOM))return 0;
+        boolean kingdom=realm.equals(KINGDOM);
+        String returnKey=kingdom?"mine_rpg_kingdom_return":"mine_rpg_spirit_return";
+        String anchorKey=kingdom?"mine_rpg_kingdom_anchor":"mine_rpg_spirit_anchor";
         if(!ActivityEvents.eligible(p)||!p.isAlive()||p.isPassenger()||p.containerMenu!=p.inventoryMenu||!p.containerMenu.getCarried().isEmpty())return 0;
         long now=JobSkills.now(p);var data=UtilityOptions.persisted(p);Long last=LAST.get(p);if(last!=null&&now>=last&&now-last<40)return 0;LAST.put(p,now);
         if(now<data.getLong("mine_rpg_combat_until"))return tell(p,"combat");
-        boolean inForest=p.level().dimension().equals(FOREST);
+        boolean inForest=p.level().dimension().equals(realm);
         if(returning!=inForest)return tell(p,"wrong_dimension");
         ServerLevel target;BlockPos destination;
         if(inForest){
-            var point=TravelData.get(data,RETURN);
+            var point=TravelData.get(data,returnKey);
             target=p.getServer().overworld();
             destination=point!=null&&point.dimension().equals(Level.OVERWORLD.location())?landing(target,point.pos(),false):null;
             if(destination==null)destination=landing(target,target.getSharedSpawnPos(),true);
         }else{
             if(!p.level().dimension().equals(Level.OVERWORLD))return tell(p,"wrong_dimension");
             var g=p.getCapability(GrowthCapability.TYPE).orElse(null);
-            var advancement=p.getServer().getAdvancements().getAdvancement(new ResourceLocation("mine_rpg","crystal_colossus"));
-            if(g==null||!g.writable()||g.level()<15||advancement==null||!p.getAdvancements().getOrStartProgress(advancement).isDone())return tell(p,"locked");
+            var advancement=p.getServer().getAdvancements().getAdvancement(new ResourceLocation("mine_rpg",kingdom?"forest_warden":"crystal_colossus"));
+            if(g==null||!g.writable()||g.level()<(kingdom?25:15)||advancement==null||!p.getAdvancements().getOrStartProgress(advancement).isDone())return tell(p,kingdom?"kingdom_locked":"locked");
             if(!safe(p.serverLevel(),p.blockPosition()))return tell(p,"unsafe");
-            target=p.getServer().getLevel(FOREST);if(target==null)return tell(p,"missing");
+            target=p.getServer().getLevel(realm);if(target==null)return tell(p,"missing");
             // Use a deterministic bounded candidate sequence across retries if origin is ocean.
             BlockPos[] anchors={new BlockPos(0,64,0),new BlockPos(32,64,0),new BlockPos(-32,64,0),new BlockPos(0,64,32),new BlockPos(0,64,-32)};
-            int index=Math.floorMod(data.getInt("mine_rpg_spirit_anchor"),anchors.length);
+            int index=Math.floorMod(data.getInt(anchorKey),anchors.length);
             destination=landing(target,anchors[index],true);
-            if(destination==null){data.putInt("mine_rpg_spirit_anchor",(index+1)%anchors.length);return tell(p,"unsafe");}
+            if(destination==null){data.putInt(anchorKey,(index+1)%anchors.length);return tell(p,"unsafe");}
             var point=new TravelData.Point(Level.OVERWORLD.location(),p.blockPosition());
-            TravelData.put(data,RETURN,point);
-            if(!point.equals(TravelData.get(data,RETURN)))return tell(p,"unsafe");
+            TravelData.put(data,returnKey,point);
+            if(!point.equals(TravelData.get(data,returnKey)))return tell(p,"unsafe");
         }
         if(destination==null)return tell(p,"unsafe");
         AABB box=new AABB(destination.getX()+.15,destination.getY(),destination.getZ()+.15,destination.getX()+.85,destination.getY()+1.9,destination.getZ()+.85);
@@ -74,7 +79,7 @@ public final class SpiritTravel{
         p.teleportTo(target,destination.getX()+.5,destination.getY(),destination.getZ()+.5,p.getYRot(),p.getXRot());
         if(p.serverLevel()!=target)return tell(p,"unsafe");
         p.fallDistance=0;p.setDeltaMovement(0,0,0);
-        if(inForest)data.remove(RETURN);
-        p.displayClientMessage(Component.translatable("mine_rpg.spirit."+(inForest?"returned":"entered")),false);return 1;
+        if(inForest)data.remove(returnKey);
+        p.displayClientMessage(Component.translatable("mine_rpg.spirit."+(inForest?"returned":kingdom?"kingdom_entered":"entered")),false);return 1;
     }
 }

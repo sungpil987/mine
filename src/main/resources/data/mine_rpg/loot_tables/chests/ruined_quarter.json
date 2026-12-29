@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:royal_chronicle",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:royal_seal",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:ancient_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:upgrade_stone",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

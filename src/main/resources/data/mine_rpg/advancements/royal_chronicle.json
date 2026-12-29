@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mine_rpg:royal_chronicle"
+    },
+    "title": {
+      "translate": "mine_rpg.kingdom.royal_chronicle"
+    },
+    "description": {
+      "translate": "mine_rpg.kingdom.royal_chronicle_desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "read": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

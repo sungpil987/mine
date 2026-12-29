@@ -26,17 +26,17 @@ def packet(sock,ident,kind,body):
     if reply_id!=ident: raise RuntimeError("RCON request rejected")
     return reply[8:-2].decode(errors="replace")
 def command(sock,body): return packet(sock,2,2,body)
-def verify_dimension():
+def verify_dimension(dimension):
     with socket.create_connection(("127.0.0.1",25579),timeout=15) as sock:
         packet(sock,1,3,password)
-        answer=command(sock,"execute in mine_rpg:spirit_forest run forceload add 0 0")
-        print("Spirit Forest force-load:",answer,flush=True)
+        answer=command(sock,f"execute in mine_rpg:{dimension} run forceload add 0 0")
+        print(dimension+" force-load:",answer,flush=True)
         if "Marked chunk" not in answer and "already marked" not in answer: return False
         end=time.monotonic()+120
         while time.monotonic()<end:
-            answer=command(sock,"execute in mine_rpg:spirit_forest if loaded 0 64 0 run time query gametime")
+            answer=command(sock,f"execute in mine_rpg:{dimension} if loaded 0 64 0 run time query gametime")
             if "The time is" in answer:
-                print("Spirit Forest loaded chunk verified:",answer,flush=True)
+                print(dimension+" loaded chunk verified:",answer,flush=True)
                 return True
             time.sleep(2)
         return False
@@ -48,7 +48,7 @@ with log.open("wb") as out:
         while time.monotonic()<end and p.poll() is None:
             contents=log.read_text(encoding="utf-8",errors="replace")
             if 'Done (' in contents and 'For help, type "help"' in contents:
-                ready=verify_dimension()
+                ready=all(verify_dimension(d) for d in ('spirit_forest','forgotten_kingdom'))
                 break
             time.sleep(2)
     finally:
@@ -62,5 +62,5 @@ contents=log.read_text(encoding="utf-8",errors="replace")
 print(contents[-16000:])
 if any(marker in contents for marker in ("Parsing error loading recipe mine_rpg:","Failed to parse mine_rpg:","Feature placement failed")):
     raise SystemExit("Mine RPG data or worldgen error")
-if not ready: raise SystemExit("Forge server or actual Spirit Forest chunk load failed")
-print("Forge development server and Spirit Forest chunk load verified")
+if not ready: raise SystemExit("Forge server or actual custom dimension chunk load failed")
+print("Forge development server and both custom dimension chunk loads verified")
