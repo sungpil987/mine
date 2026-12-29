@@ -27,7 +27,7 @@ public final class ProfileScreen extends Screen {
     private final EnumMap<Job, Button> jobs = new EnumMap<>(Job.class);
     private Page page = Page.CHARACTER;
     private MenuLayout layout;
-    private Button cast;
+    private Button cast, lock;
     private int zoom = 32;
 
     public ProfileScreen() { super(Component.translatable("mine_rpg.ui.menu")); }
@@ -35,7 +35,7 @@ public final class ProfileScreen extends Screen {
 
     @Override protected void init() { rebuild(); }
     private void rebuild() {
-        clearWidgets(); invest.clear(); jobs.clear(); cast = null;
+        clearWidgets(); invest.clear(); jobs.clear(); cast = null; lock = null;
         layout = MenuLayout.fit(width,height);
         if (!layout.usable()) {
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
@@ -77,7 +77,9 @@ public final class ProfileScreen extends Screen {
             }
         } else if(page==Page.GEAR) {
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.inventory.sort"),b ->
-                GrowthNetwork.request(GrowthRequest.SORT,0)).bounds(x+10,layout.footerY(),100,20).build());
+                GrowthNetwork.request(GrowthRequest.SORT,0)).bounds(x+8,layout.footerY(),76,20).build());
+            lock=addRenderableWidget(Button.builder(Component.translatable("mine_rpg.lock.button_on"),b->ClientEvents.toggleHeldLock())
+                .bounds(x+88,layout.footerY(),78,20).build());
         } else if(page==Page.SKILLS) {
             cast=addRenderableWidget(Button.builder(tr("cast"), b -> {
                 if(minecraft!=null && minecraft.player!=null) {
@@ -107,6 +109,11 @@ public final class ProfileScreen extends Screen {
             && !minecraft.player.isCreative() && !minecraft.player.isSpectator() && minecraft.player.isAlive();
         for(var entry:invest.entrySet()) entry.getValue().active=valid && s.statPoints()>0 && s.rank(entry.getKey())<Stat.MAX_RANK;
         for(var entry:jobs.entrySet()) entry.getValue().active=valid && s.job()==Job.NONE && s.level()>=Job.MIN_LEVEL;
+        if(lock!=null){
+            ItemStack held=minecraft!=null&&minecraft.player!=null?minecraft.player.getMainHandItem():ItemStack.EMPTY;
+            lock.active=valid&&!held.isEmpty()&&held.getCount()==1&&held.getMaxStackSize()==1;
+            lock.setMessage(Component.translatable(io.github.sungpil987.minerpg.inventory.ItemLocks.locked(held)?"mine_rpg.lock.button_off":"mine_rpg.lock.button_on"));
+        }
         if(cast!=null) cast.active=valid && s.job()!=Job.NONE && ClientGrowth.remaining()==0 && s.mana()>=s.job().manaCost();
     }
 
@@ -198,6 +205,8 @@ public final class ProfileScreen extends Screen {
                 if(!stack.isEmpty()) { g.renderItem(stack,sx+3,sy+3); g.renderItemDecorations(font,stack,sx+3,sy+3); }
                 line(g,tr("slot."+slot.getName()),sx+26,sy+1,colWidth-26,RpgPalette.MUTED);
                 line(g,stack.isEmpty()?tr("empty"):stack.getHoverName(),sx+26,sy+12,colWidth-26,RpgPalette.TEXT);
+                if(io.github.sungpil987.minerpg.inventory.ItemLocks.locked(stack))
+                    g.drawString(font,"L",sx+14,sy+1,RpgPalette.GOLD);
                 if(mouseX>=sx && mouseX<sx+colWidth && mouseY>=sy && mouseY<sy+25) hovered=stack;
             }
         }

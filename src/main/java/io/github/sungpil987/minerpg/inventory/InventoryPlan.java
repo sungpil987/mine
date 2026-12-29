@@ -13,6 +13,23 @@ public final class InventoryPlan {
         Entry<T> withCount(int n){return new Entry<>(value,key,category,rarity,n,limit,mergeable);}
     }
     private InventoryPlan(){}
+    /** A null is an empty slot; pinned entries are never moved or merged. */
+    public static <T> List<Entry<T>> planSlots(List<Entry<T>> slots,Set<Integer> pinned,Mode mode){
+        if(slots.size()!=27)throw new IllegalArgumentException("Expected 27 slots");
+        for(int index:pinned)if(index<0||index>=27||slots.get(index)==null)
+            throw new IllegalArgumentException("Invalid pinned slot");
+        List<Entry<T>> movable=new ArrayList<>();
+        for(int i=0;i<27;i++)if(!pinned.contains(i)&&slots.get(i)!=null)movable.add(slots.get(i));
+        List<Entry<T>> sorted=plan(movable,mode);
+        List<Entry<T>> output=new ArrayList<>(Collections.nCopies(27,null));
+        int next=0;
+        for(int i=0;i<27;i++){
+            if(pinned.contains(i))output.set(i,slots.get(i));
+            else if(next<sorted.size())output.set(i,sorted.get(next++));
+        }
+        if(next!=sorted.size())throw new IllegalStateException("Overflow");
+        return Collections.unmodifiableList(output);
+    }
     public static <T> List<Entry<T>> plan(List<Entry<T>> input,Mode mode){
         if(input.size()>27) throw new IllegalArgumentException("Main inventory only");
         List<Entry<T>> result=new ArrayList<>();

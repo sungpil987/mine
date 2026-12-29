@@ -255,6 +255,26 @@ public final class GrowthChecks {
         var countSort=io.github.sungpil987.minerpg.inventory.InventoryPlan.plan(stacks,io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.COUNT);
         require(countSort.get(0).count()==64,"count descending");
         require(new GrowthRequest(GrowthRequest.SORT,3).valid()&&!new GrowthRequest(GrowthRequest.SORT,4).valid(),"sort packet validation");
-        System.out.println("Mine RPG growth, combat, progression, menu, HUD and inventory regression checks passed");
+        CompoundTag lockTag=new CompoundTag();
+        lockTag.putString("foreign","keep");
+        require(io.github.sungpil987.minerpg.inventory.ItemLockData.set(lockTag,true)
+            &&io.github.sungpil987.minerpg.inventory.ItemLockData.locked(lockTag.copy()),"lock persists");
+        require(io.github.sungpil987.minerpg.inventory.ItemLockData.set(lockTag,true),"idempotent lock");
+        require(io.github.sungpil987.minerpg.inventory.ItemLockData.set(lockTag,false)
+            &&!io.github.sungpil987.minerpg.inventory.ItemLockData.locked(lockTag)
+            &&lockTag.getString("foreign").equals("keep"),"unlock preserves unrelated NBT");
+        CompoundTag futureLock=new CompoundTag(); futureLock.putInt("schema_version",99);
+        lockTag.put(io.github.sungpil987.minerpg.inventory.ItemLockData.ROOT,futureLock);
+        var beforeLock=lockTag.copy();
+        require(io.github.sungpil987.minerpg.inventory.ItemLockData.locked(lockTag)
+            &&!io.github.sungpil987.minerpg.inventory.ItemLockData.set(lockTag,false)
+            &&lockTag.equals(beforeLock),"future lock fail closed");
+        var slots=new java.util.ArrayList<io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<String>>(java.util.Collections.nCopies(27,null));
+        slots.set(5,stacks.get(2));slots.set(20,stacks.get(0));slots.set(25,stacks.get(1));
+        var pinned=io.github.sungpil987.minerpg.inventory.InventoryPlan.planSlots(slots,java.util.Set.of(5),io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.COUNT);
+        require(pinned.get(5)==slots.get(5)&&pinned.get(0).count()==64&&pinned.get(1).count()==16&&pinned.get(20)==null,"pinned slot and merge");
+        require(pinned.stream().filter(java.util.Objects::nonNull).mapToInt(e->e.count()).sum()==81,"pinned count conservation");
+        require(new GrowthRequest(GrowthRequest.LOCK,8).valid()&&!new GrowthRequest(GrowthRequest.UNLOCK,9).valid(),"lock packet bounds");
+        System.out.println("Mine RPG growth, combat, progression, menu, HUD, inventory and lock checks passed");
     }
 }

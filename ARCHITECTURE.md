@@ -30,3 +30,5 @@
 - HUD: 클라이언트 전용 HudOptions 순수 옵션/기하, HudPreferences 로컬 config/mine_rpg-hud.properties 버전 1 및 원자적 교체(지원 시), HudRenderer 실데이터 표시, HudSettingsScreen draft 저장/취소 및 HudPreviewScreen. 미래 설정 버전은 덮어쓰지 않음. 서버 성장 NBT v6/protocol 3 유지.
 
 - 인벤토리: InventoryPlan 순수 bounded planner, SmartInventory 서버 스레드 9..35 슬롯만 처리, 스택 계획 완성 후 반영. vanilla 무태그·직렬화 ForgeCaps 없는 stackable 아이템만 동일 registry ID로 합치기. 나머지 원본 스택 유지. 컨테이너/커서/생존 검사, 10틱 제한, broadcastChanges. GrowthRequest SORT 액션 4 / protocol 4. 기존 NBT v6 유지.
+
+- 잠금: ItemLockData 독립 mine_rpg_lock NBT schema 1, marker 존재 시 보호(미래/손상은 fail closed), ItemLocks 서버의 현재 선택 핫바 인덱스·단일 비스택·컨테이너·10틱 검사. GrowthRequest LOCK/UNLOCK 5/6 및 protocol 5. InventoryPlan.planSlots pinned 제외, LockEvents ItemTossEvent 복구 후 취소 및 ItemTooltipEvent. mayConsume은 후속 RPG 판매/분해/자동 소비의 공유 guard. 기존 성장 스키마 불변.

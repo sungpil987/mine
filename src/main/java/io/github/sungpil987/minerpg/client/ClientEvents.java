@@ -30,6 +30,7 @@ public final class ClientEvents {
         }
         while (ClientKeys.SKILL.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.CAST, 0);
+        while(ClientKeys.LOCK.consumeClick())if(mc.screen==null)toggleHeldLock();
         while (ClientKeys.SORT.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.SORT,0);
         while (ClientKeys.HUD.consumeClick()) if (mc.screen == null) {
@@ -37,6 +38,13 @@ public final class ClientEvents {
             if(!HudPreferences.save(options.withEnabled(!options.enabled())))
                 mc.player.displayClientMessage(Component.translatable("mine_rpg.hud.save_failed"),true);
         }
+    }
+
+    public static void toggleHeldLock(){
+        Minecraft mc=Minecraft.getInstance();
+        if(mc.player==null||mc.getConnection()==null)return;
+        boolean locked=io.github.sungpil987.minerpg.inventory.ItemLocks.locked(mc.player.getMainHandItem());
+        GrowthNetwork.request(locked?GrowthRequest.UNLOCK:GrowthRequest.LOCK,mc.player.getInventory().selected);
     }
 
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {

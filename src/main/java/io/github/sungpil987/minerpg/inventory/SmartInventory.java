@@ -33,7 +33,8 @@ public final class SmartInventory {
         if(last!=null && now>=last && now-last<10)return false;
         LAST_SORT.put(player,now);
         var inv=player.getInventory();
-        List<InventoryPlan.Entry<ItemStack>> input=new ArrayList<>();
+        List<InventoryPlan.Entry<ItemStack>> input=new ArrayList<>(Collections.nCopies(27,null));
+        Set<Integer> pinned=new HashSet<>();
         List<ItemStack> output=new ArrayList<>();
         // Construct the complete plan before touching any live slots.
         try{
@@ -46,10 +47,12 @@ public final class SmartInventory {
                 // Only untagged vanilla items without serialized Forge capabilities can merge.
                 boolean mergeable=id.getNamespace().equals("minecraft")&&!stack.hasTag()
                     && !serialized.contains("ForgeCaps") && stack.isStackable();
-                input.add(new InventoryPlan.Entry<>(stack,id.toString(),category(stack),
+                if(ItemLocks.locked(stack))pinned.add(i-9);
+                input.set(i-9,new InventoryPlan.Entry<>(stack,id.toString(),category(stack),
                     rarity==null?0:rarity.ordinal(),stack.getCount(),stack.getMaxStackSize(),mergeable));
             }
-            for(var entry:InventoryPlan.plan(input,mode)){
+            for(var entry:InventoryPlan.planSlots(input,pinned,mode)){
+                if(entry==null){output.add(ItemStack.EMPTY);continue;}
                 ItemStack stack=entry.value();
                 if(entry.count()==stack.getCount())output.add(stack);
                 else {
@@ -57,11 +60,11 @@ public final class SmartInventory {
                     ItemStack copy=stack.copy();copy.setCount(entry.count());output.add(copy);
                 }
             }
-            if(output.size()>27)throw new IllegalStateException("Inventory overflow");
+            if(output.size()!=27)throw new IllegalStateException("Inventory overflow");
         }catch(RuntimeException ex){
             player.displayClientMessage(Component.translatable("mine_rpg.inventory.failed"),true);return false;
         }
-        for(int i=0;i<27;i++)inv.setItem(i+9,i<output.size()?output.get(i):ItemStack.EMPTY);
+        for(int i=0;i<27;i++)if(!pinned.contains(i))inv.setItem(i+9,output.get(i));
         inv.setChanged();
         player.inventoryMenu.broadcastChanges();
         player.displayClientMessage(Component.translatable("mine_rpg.inventory.sorted",

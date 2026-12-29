@@ -45,6 +45,7 @@ public final class MineRpg {
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
         MinecraftForge.EVENT_BUS.register(JobEvents.class);
         MinecraftForge.EVENT_BUS.register(GearEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.inventory.LockEvents.class);
         GearRegistries.LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GrowthConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
@@ -65,6 +66,8 @@ public final class MineRpg {
             .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
             .then(statCommands())
             .then(sortCommands())
+            .then(Commands.literal("lock").executes(c -> setLock(c.getSource().getPlayerOrException(),true)))
+            .then(Commands.literal("unlock").executes(c -> setLock(c.getSource().getPlayerOrException(),false)))
             .then(jobCommands())
             .then(Commands.literal("skill").executes(context -> castJobSkill(context.getSource())))
             .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
@@ -75,6 +78,10 @@ public final class MineRpg {
                         context.getSource().sendSuccess(() -> Component.translatable("mine_rpg.growth.debug_grant", gained), false);
                         return gained > 0 ? Command.SINGLE_SUCCESS : 0;
                     }))));
+    }
+
+    private int setLock(ServerPlayer player,boolean desired){
+        return io.github.sungpil987.minerpg.inventory.ItemLocks.setSelected(player,player.getInventory().selected,desired)?1:0;
     }
 
     private LiteralArgumentBuilder<CommandSourceStack> sortCommands() {
