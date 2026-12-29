@@ -1,0 +1,175 @@
+# 개발 추적표
+
+상태: TODO / IN_PROGRESS / PARTIAL / IMPLEMENTED / TESTED / BLOCKED / NEEDS_FIX.
+IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 후 표시.
+
+| ID | PHASE 00 작업 | 구현 | 테스트 | 관련 파일 / 남은 작업 |
+|---|---|---|---|---|
+| P00-01 | 환경 및 저장소 확인 | IMPLEMENTED | TESTED | main에 초기 README만 확인; 로컬 Java 21, Gradle 없음, Forge Maven DNS 실패 |
+| P00-02 | 버전 고정 및 프로젝트 생성 | IMPLEMENTED | 미검증 | build.gradle, settings.gradle, gradle.properties |
+| P00-03 | 모드 등록, 진단 명령 | IMPLEMENTED | 미검증 | MineRpg.java, mods.toml, lang, pack.mcmeta |
+| P00-04 | 개발 관리 파일 및 요구사항 ID | IMPLEMENTED | 정적 확인 | 프로젝트 문서 및 카탈로그 |
+| P00-05 | JAR 빌드 및 실행 | BLOCKED | 미실행 | CI 빌드 및 실제 게임 실행 확인 필요 |
+| P00-06 | Gradle wrapper | TODO | 미검증 | 공식 Gradle 8.8 wrapper 생성 및 체크섬 확인 |
+| P00-07 | 재개 체크포인트 | IMPLEMENTED | 정적 확인 | NEXT_TASK.md |
+| P01-01 | 플레이어 성장 데이터/NBT | TODO | 미실행 | P00-05 선행 |
+
+## 기능 요구사항 ID (원문 번호와 대응)
+
+| ID | 기능 | 구현 | 테스트 | 관련 코드/의존성/오류 |
+|---|---|---|---|---|
+| REQ-001 | 프로젝트 개요 | TODO | 미검증 | ROADMAP §1; 해당 단계에서 기록 |
+| REQ-002 | 참고 게임 및 개발 방향 | TODO | 미검증 | ROADMAP §2; 해당 단계에서 기록 |
+| REQ-003 | 핵심 개발 원칙 | TODO | 미검증 | ROADMAP §3; 해당 단계에서 기록 |
+| REQ-004 | 오버월드 확장 | TODO | 미검증 | ROADMAP §4; 해당 단계에서 기록 |
+| REQ-005 | 신규 차원 | TODO | 미검증 | ROADMAP §5; 해당 단계에서 기록 |
+| REQ-006 | 신규 몬스터 | TODO | 미검증 | ROADMAP §6; 해당 단계에서 기록 |
+| REQ-007 | 필드 엘리트 몬스터 | TODO | 미검증 | ROADMAP §7; 해당 단계에서 기록 |
+| REQ-008 | 네메시스 시스템 | TODO | 미검증 | ROADMAP §8; 해당 단계에서 기록 |
+| REQ-009 | 신규 동물 및 생물 | TODO | 미검증 | ROADMAP §9; 해당 단계에서 기록 |
+| REQ-010 | 신규 광물 | TODO | 미검증 | ROADMAP §10; 해당 단계에서 기록 |
+| REQ-011 | 채광 진행도 | TODO | 미검증 | ROADMAP §11; 해당 단계에서 기록 |
+| REQ-012 | 제작 및 가공 시설 | TODO | 미검증 | ROADMAP §12; 해당 단계에서 기록 |
+| REQ-013 | 캐릭터 레벨 | TODO | 미검증 | ROADMAP §13; 해당 단계에서 기록 |
+| REQ-014 | 스탯 시스템 | TODO | 미검증 | ROADMAP §14; 해당 단계에서 기록 |
+| REQ-015 | 직업 시스템 | TODO | 미검증 | ROADMAP §15; 해당 단계에서 기록 |
+| REQ-016 | 전직 및 각성 | TODO | 미검증 | ROADMAP §16; 해당 단계에서 기록 |
+| REQ-017 | 스킬 트리 | TODO | 미검증 | ROADMAP §17; 해당 단계에서 기록 |
+| REQ-018 | 스킬 룬 | TODO | 미검증 | ROADMAP §18; 해당 단계에서 기록 |
+| REQ-019 | 무기 숙련도 | TODO | 미검증 | ROADMAP §19; 해당 단계에서 기록 |
+| REQ-020 | 생활 숙련도 | TODO | 미검증 | ROADMAP §20; 해당 단계에서 기록 |
+| REQ-021 | 숨겨진 특성 | TODO | 미검증 | ROADMAP §21; 해당 단계에서 기록 |
+| REQ-022 | 업적 및 칭호 | TODO | 미검증 | ROADMAP §22; 해당 단계에서 기록 |
+| REQ-023 | 아이템 등급 | TODO | 미검증 | ROADMAP §23; 해당 단계에서 기록 |
+| REQ-024 | 신규 무기 | TODO | 미검증 | ROADMAP §24; 해당 단계에서 기록 |
+| REQ-025 | 신규 방어구 | TODO | 미검증 | ROADMAP §25; 해당 단계에서 기록 |
+| REQ-026 | 랜덤 장비 옵션 | TODO | 미검증 | ROADMAP §26; 해당 단계에서 기록 |
+| REQ-027 | 장비 강화 | TODO | 미검증 | ROADMAP §27; 해당 단계에서 기록 |
+| REQ-028 | 장비 재련 | TODO | 미검증 | ROADMAP §28; 해당 단계에서 기록 |
+| REQ-029 | 장비 분해 | TODO | 미검증 | ROADMAP §29; 해당 단계에서 기록 |
+| REQ-030 | 장비 계승 | TODO | 미검증 | ROADMAP §30; 해당 단계에서 기록 |
+| REQ-031 | 장비 기억 및 진화 | TODO | 미검증 | ROADMAP §31; 해당 단계에서 기록 |
+| REQ-032 | 장신구 시스템 | TODO | 미검증 | ROADMAP §32; 해당 단계에서 기록 |
+| REQ-033 | 보석 소켓 | TODO | 미검증 | ROADMAP §33; 해당 단계에서 기록 |
+| REQ-034 | 직업 전용 무기 | TODO | 미검증 | ROADMAP §34; 해당 단계에서 기록 |
+| REQ-035 | 고대 유물 | TODO | 미검증 | ROADMAP §35; 해당 단계에서 기록 |
+| REQ-036 | 전투 개선 | TODO | 미검증 | ROADMAP §36; 해당 단계에서 기록 |
+| REQ-037 | 회피 시스템 | TODO | 미검증 | ROADMAP §37; 해당 단계에서 기록 |
+| REQ-038 | 패링 및 반격 | TODO | 미검증 | ROADMAP §38; 해당 단계에서 기록 |
+| REQ-039 | 속성 시스템 | TODO | 미검증 | ROADMAP §39; 해당 단계에서 기록 |
+| REQ-040 | 상태 이상 | TODO | 미검증 | ROADMAP §40; 해당 단계에서 기록 |
+| REQ-041 | 몬스터 약점 | TODO | 미검증 | ROADMAP §41; 해당 단계에서 기록 |
+| REQ-042 | 훈련용 허수아비 및 전투 통계 | TODO | 미검증 | ROADMAP §42; 해당 단계에서 기록 |
+| REQ-043 | 랜덤 던전 | TODO | 미검증 | ROADMAP §43; 해당 단계에서 기록 |
+| REQ-044 | 지역별 던전 | TODO | 미검증 | ROADMAP §44; 해당 단계에서 기록 |
+| REQ-045 | 던전 변이 | TODO | 미검증 | ROADMAP §45; 해당 단계에서 기록 |
+| REQ-046 | 고대 유적 및 신규 구조물 | TODO | 미검증 | ROADMAP §46; 해당 단계에서 기록 |
+| REQ-047 | 보물지도 | TODO | 미검증 | ROADMAP §47; 해당 단계에서 기록 |
+| REQ-048 | 미믹 시스템 | TODO | 미검증 | ROADMAP §48; 해당 단계에서 기록 |
+| REQ-049 | 탐험 도감 | TODO | 미검증 | ROADMAP §49; 해당 단계에서 기록 |
+| REQ-050 | 캠핑 시스템 | TODO | 미검증 | ROADMAP §50; 해당 단계에서 기록 |
+| REQ-051 | 모험가 길드 | TODO | 미검증 | ROADMAP §51; 해당 단계에서 기록 |
+| REQ-052 | 퀘스트 시스템 | TODO | 미검증 | ROADMAP §52; 해당 단계에서 기록 |
+| REQ-053 | 현상금 게시판 | TODO | 미검증 | ROADMAP §53; 해당 단계에서 기록 |
+| REQ-054 | 지역별 보스 | TODO | 미검증 | ROADMAP §54; 해당 단계에서 기록 |
+| REQ-055 | 세계 진행 단계 | TODO | 미검증 | ROADMAP §55; 해당 단계에서 기록 |
+| REQ-056 | 동적 난이도 | TODO | 미검증 | ROADMAP §56; 해당 단계에서 기록 |
+| REQ-057 | BOSS 01. 잿불의 군주 이그니스 | TODO | 미검증 | ROADMAP §57; 해당 단계에서 기록 |
+| REQ-058 | BOSS 02. 영원의 서리왕 크라이오스 | TODO | 미검증 | ROADMAP §58; 해당 단계에서 기록 |
+| REQ-059 | BOSS 03. 심연의 포식자 레비아탄 | TODO | 미검증 | ROADMAP §59; 해당 단계에서 기록 |
+| REQ-060 | BOSS 04. 시간을 지배하는 자 크로노스 | TODO | 미검증 | ROADMAP §60; 해당 단계에서 기록 |
+| REQ-061 | BOSS 05. 세계의 종말자 아포칼립스 | TODO | 미검증 | ROADMAP §61; 해당 단계에서 기록 |
+| REQ-062 | 엔드게임 보스 공통 요구사항 | TODO | 미검증 | ROADMAP §62; 해당 단계에서 기록 |
+| REQ-063 | 최종 신화 및 초월 장비 제작 | TODO | 미검증 | ROADMAP §63; 해당 단계에서 기록 |
+| REQ-064 | 월드 이벤트 | TODO | 미검증 | ROADMAP §64; 해당 단계에서 기록 |
+| REQ-065 | 세계의 비밀 | TODO | 미검증 | ROADMAP §65; 해당 단계에서 기록 |
+| REQ-066 | 스마트 인벤토리 | TODO | 미검증 | ROADMAP §66; 해당 단계에서 기록 |
+| REQ-067 | 통합 창고 | TODO | 미검증 | ROADMAP §67; 해당 단계에서 기록 |
+| REQ-068 | 원격 제작 | TODO | 미검증 | ROADMAP §68; 해당 단계에서 기록 |
+| REQ-069 | 자동 보충 | TODO | 미검증 | ROADMAP §69; 해당 단계에서 기록 |
+| REQ-070 | 광맥 채굴 | TODO | 미검증 | ROADMAP §70; 해당 단계에서 기록 |
+| REQ-071 | 스마트 벌목 | TODO | 미검증 | ROADMAP §71; 해당 단계에서 기록 |
+| REQ-072 | 자동 도구 선택 | TODO | 미검증 | ROADMAP §72; 해당 단계에서 기록 |
+| REQ-073 | 자동 음식 섭취 | TODO | 미검증 | ROADMAP §73; 해당 단계에서 기록 |
+| REQ-074 | 내구도 보호 | TODO | 미검증 | ROADMAP §74; 해당 단계에서 기록 |
+| REQ-075 | 사망 묘비 | TODO | 미검증 | ROADMAP §75; 해당 단계에서 기록 |
+| REQ-076 | 휴대용 가방 | TODO | 미검증 | ROADMAP §76; 해당 단계에서 기록 |
+| REQ-077 | 스마트 횃불 | TODO | 미검증 | ROADMAP §77; 해당 단계에서 기록 |
+| REQ-078 | 지도 및 웨이포인트 | TODO | 미검증 | ROADMAP §78; 해당 단계에서 기록 |
+| REQ-079 | 귀환석 | TODO | 미검증 | ROADMAP §79; 해당 단계에서 기록 |
+| REQ-080 | 장비 프리셋 및 비교 | TODO | 미검증 | ROADMAP §80; 해당 단계에서 기록 |
+| REQ-081 | 건축 설계도 | TODO | 미검증 | ROADMAP §81; 해당 단계에서 기록 |
+| REQ-082 | 건축 홀로그램 | TODO | 미검증 | ROADMAP §82; 해당 단계에서 기록 |
+| REQ-083 | 건축 완드 | TODO | 미검증 | ROADMAP §83; 해당 단계에서 기록 |
+| REQ-084 | 건축물 저장 | TODO | 미검증 | ROADMAP §84; 해당 단계에서 기록 |
+| REQ-085 | 거점 레벨 | TODO | 미검증 | ROADMAP §85; 해당 단계에서 기록 |
+| REQ-086 | NPC 고용 및 성장 | TODO | 미검증 | ROADMAP §86; 해당 단계에서 기록 |
+| REQ-087 | 자동 생산 시설 | TODO | 미검증 | ROADMAP §87; 해당 단계에서 기록 |
+| REQ-088 | NPC 원정대 | TODO | 미검증 | ROADMAP §88; 해당 단계에서 기록 |
+| REQ-089 | 마을 방어전 | TODO | 미검증 | ROADMAP §89; 해당 단계에서 기록 |
+| REQ-090 | 거점 연구소 | TODO | 미검증 | ROADMAP §90; 해당 단계에서 기록 |
+| REQ-091 | 거점 통합 관리 | TODO | 미검증 | ROADMAP §91; 해당 단계에서 기록 |
+| REQ-092 | 농사 확장 | TODO | 미검증 | ROADMAP §92; 해당 단계에서 기록 |
+| REQ-093 | 낚시 확장 | TODO | 미검증 | ROADMAP §93; 해당 단계에서 기록 |
+| REQ-094 | 요리 시스템 | TODO | 미검증 | ROADMAP §94; 해당 단계에서 기록 |
+| REQ-095 | 연금술 | TODO | 미검증 | ROADMAP §95; 해당 단계에서 기록 |
+| REQ-096 | 동물 품종 개량 | TODO | 미검증 | ROADMAP §96; 해당 단계에서 기록 |
+| REQ-097 | 몬스터 테이밍 | TODO | 미검증 | ROADMAP §97; 해당 단계에서 기록 |
+| REQ-098 | 펫 성장 | TODO | 미검증 | ROADMAP §98; 해당 단계에서 기록 |
+| REQ-099 | 박물관 및 컬렉션 | TODO | 미검증 | ROADMAP §99; 해당 단계에서 기록 |
+| REQ-100 | 이동수단 | TODO | 미검증 | ROADMAP §100; 해당 단계에서 기록 |
+| REQ-101 | 전용 화폐 | TODO | 미검증 | ROADMAP §101; 해당 단계에서 기록 |
+| REQ-102 | 통합 상점 | TODO | 미검증 | ROADMAP §102; 해당 단계에서 기록 |
+| REQ-103 | 개인 판매소 | TODO | 미검증 | ROADMAP §103; 해당 단계에서 기록 |
+| REQ-104 | 떠돌이 희귀 상인 | TODO | 미검증 | ROADMAP §104; 해당 단계에서 기록 |
+| REQ-105 | 변동 시세 | TODO | 미검증 | ROADMAP §105; 해당 단계에서 기록 |
+| REQ-106 | NPC 경매장 | TODO | 미검증 | ROADMAP §106; 해당 단계에서 기록 |
+| REQ-107 | 그래픽 품질 목표 | TODO | 미검증 | ROADMAP §107; 해당 단계에서 기록 |
+| REQ-108 | 이미지 생성 기능 적극 활용 | TODO | 미검증 | ROADMAP §108; 해당 단계에서 기록 |
+| REQ-109 | 3D 모델 및 애니메이션 | TODO | 미검증 | ROADMAP §109; 해당 단계에서 기록 |
+| REQ-110 | 외부 리소스 및 오픈소스 활용 | TODO | 미검증 | ROADMAP §110; 해당 단계에서 기록 |
+| REQ-111 | UI 디자인 방향 | TODO | 미검증 | ROADMAP §111; 해당 단계에서 기록 |
+| REQ-112 | 통합 RPG 메인 메뉴 | TODO | 미검증 | ROADMAP §112; 해당 단계에서 기록 |
+| REQ-113 | 캐릭터 상태창 | TODO | 미검증 | ROADMAP §113; 해당 단계에서 기록 |
+| REQ-114 | 장비 강화 및 관리창 | TODO | 미검증 | ROADMAP §114; 해당 단계에서 기록 |
+| REQ-115 | 스킬 트리 | TODO | 미검증 | ROADMAP §115; 해당 단계에서 기록 |
+| REQ-116 | 유물 및 도감 UI | TODO | 미검증 | ROADMAP §116; 해당 단계에서 기록 |
+| REQ-117 | 인게임 HUD | TODO | 미검증 | ROADMAP §117; 해당 단계에서 기록 |
+| REQ-118 | 아이템 등급별 디자인 | TODO | 미검증 | ROADMAP §118; 해당 단계에서 기록 |
+| REQ-119 | 전체 UI 적용 대상 | TODO | 미검증 | ROADMAP §119; 해당 단계에서 기록 |
+| REQ-120 | UI 구현 기술 요구사항 | TODO | 미검증 | ROADMAP §120; 해당 단계에서 기록 |
+| REQ-121 | 사운드 | TODO | 미검증 | ROADMAP §121; 해당 단계에서 기록 |
+| REQ-122 | 특수 연출 | TODO | 미검증 | ROADMAP §122; 해당 단계에서 기록 |
+| REQ-123 | 게임 밸런스 | TODO | 미검증 | ROADMAP §123; 해당 단계에서 기록 |
+| REQ-124 | 통합 설정 | TODO | 미검증 | ROADMAP §124; 해당 단계에서 기록 |
+| REQ-125 | 최적화 | TODO | 미검증 | ROADMAP §125; 해당 단계에서 기록 |
+| REQ-126 | 데이터 안정성 | TODO | 미검증 | ROADMAP §126; 해당 단계에서 기록 |
+| REQ-127 | 호환성 | TODO | 미검증 | ROADMAP §127; 해당 단계에서 기록 |
+| REQ-128 | 사용량 한도 및 작업 중단 대비 | PARTIAL | 미검증 | ROADMAP §128; 해당 단계에서 기록 |
+| REQ-129 | 필수 프로젝트 관리 파일 | PARTIAL | 미검증 | ROADMAP §129; 해당 단계에서 기록 |
+| REQ-130 | 작업 재개 규칙 | PARTIAL | 미검증 | ROADMAP §130; 해당 단계에서 기록 |
+| REQ-131 | 체크포인트 | PARTIAL | 미검증 | ROADMAP §131; 해당 단계에서 기록 |
+| REQ-132 | 기능별 검증 | TODO | 미검증 | ROADMAP §132; 해당 단계에서 기록 |
+| REQ-133 | 매 작업 종료 시 보고 | TODO | 미검증 | ROADMAP §133; 해당 단계에서 기록 |
+| REQ-134 | 최종 결과물 | TODO | 미검증 | ROADMAP §134; 해당 단계에서 기록 |
+
+## 단계 상태
+- PHASE 00: PARTIAL (빌드·실행 확인 필요)
+- PHASE 01: TODO
+- PHASE 02: TODO
+- PHASE 03: TODO
+- PHASE 04: TODO
+- PHASE 05: TODO
+- PHASE 06: TODO
+- PHASE 07: TODO
+- PHASE 08: TODO
+- PHASE 09: TODO
+- PHASE 10: TODO
+- PHASE 11: TODO
+- PHASE 12: TODO
+- PHASE 13: TODO
+- PHASE 14: TODO
+- PHASE 15: TODO
+- PHASE 16: TODO
+- PHASE 17: TODO
+- PHASE 18: TODO
