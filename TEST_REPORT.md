@@ -42,3 +42,5 @@
 - 직업 PR #5 CI success (52433108755), main 병합 1a7299b.
 - 회귀 검사: 10000개 정수 추첨 전수 분포, 경계, 범위 거부, NBT 보존/재추첨 거부/미래 스키마, 속성 수치. CI 미확인.
 - 실제 상자 생성/몬스터 드롭, 태그 로딩, 장착/해제, 수리/숫돌/대장간, 기존 mod NBT 및 tooltip 적용은 인게임 미검증. chest loot table 경로 chests/만 대상, 다른 모드가 이 규약을 따르지 않으면 제외. 몹은 플레이어가 죽인 적대 몹 기존 장비만 대상으로 추가 드롭 보장하지 않음. 제작 장비·이미 열었던 상자·기존 아이템에는 자동 등급 부여하지 않음. 원거리 무기 등급은 현재 이동 보너스이며 화살 피해 보너스 아님.
+
+- 최초 장비 CI 52433611463 실패: compileJava/compileTestJava 성공, growthChecks에서 GearData 정적 태그 초기화가 vanilla bootstrap 이전 호출되어 ExceptionInInitializerError. GearTags로 레지스트리 의존성 분리. 회귀 검사 삭제/우회하지 않음. 재검증 필요.

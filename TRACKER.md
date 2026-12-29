@@ -17,7 +17,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P01-03 | 스탯 분배 및 실제 능력 적용 | PARTIAL | CI 성공 / 인게임 미검증 | Stat, StatAttributes, PlayerGrowth v2, /mine stat; 6스탯 기본 효과; 세부 능력과 GUI 미구현 |
 | P01-04 | 성장 설정 및 생활 XP | PARTIAL | CI 성공 / 인게임 미검증 | ActivityEvents, GrowthConfig, ActivityBudget, PlacedCapability; 네 생활 XP, per-source 상한, 청크 저장; 설정 레벨 곡선·기타 활동 미구현 |
 | P01-05 | 직업 기반 | PARTIAL | CI 성공 / 인게임 미검증 | 전사/궁수/마법사, 기본 패시브·액티브, 선택·저장·쿨다운; 전직/전용 장비/GUI 미구현 |
-| P01-06 | 장비 등급 기반 | PARTIAL | CI/인게임 미검증 | GearRarity, GearData, GearLoot, GearEvents; 7등급, 기존 드롭, 고정 속성, 툴팁; 랜덤 옵션·연출 후속 |
+| P01-06 | 장비 등급 기반 | PARTIAL | 최초 CI 실패, 수정 후 재검증 | GearRarity, GearData, GearLoot, GearEvents; 7등급, 기존 드롭, 고정 속성, 툴팁; 랜덤 옵션·연출 후속 |
 | P01-07 | 공통 네트워크·GUI 동기화 | TODO | 미실행 | 장비 등급 CI 선행 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)

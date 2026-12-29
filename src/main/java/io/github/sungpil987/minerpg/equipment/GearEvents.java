@@ -35,12 +35,12 @@ public final class GearEvents {
         GearRarity rarity = GearData.read(stack);
         if (rarity == null) return;
         EquipmentSlot slot = event.getSlotType();
-        if (stack.is(GearData.ARMOR) && stack.getItem() instanceof ArmorItem armor
+        if (stack.is(GearTags.ARMOR) && stack.getItem() instanceof ArmorItem armor
                 && armor.getEquipmentSlot() == slot) {
             add(event, Attributes.ARMOR, rarity.armorBonus(), AttributeModifier.Operation.ADDITION, "armor");
-        } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearData.MELEE)) {
+        } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearTags.MELEE)) {
             add(event, Attributes.ATTACK_DAMAGE, rarity.meleeBonus(), AttributeModifier.Operation.ADDITION, "melee");
-        } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearData.RANGED)) {
+        } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearTags.RANGED)) {
             add(event, Attributes.MOVEMENT_SPEED, rarity.rangedMovementBonus(), AttributeModifier.Operation.MULTIPLY_BASE, "ranged");
         }
     }
