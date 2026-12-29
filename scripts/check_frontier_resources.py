@@ -108,3 +108,12 @@ assert any(shrine["palette"][b["state"]]["Name"] == "minecraft:chiseled_stone_br
 for p in ("worldgen/structure/forgotten_shrine.json","worldgen/structure_set/forgotten_shrine.json","worldgen/template_pool/forgotten_shrine/start.json","loot_tables/chests/forgotten_shrine.json","loot_tables/entities/ash_crawler.json","loot_tables/entities/ruin_guardian.json"):
     assert (data / p).is_file(), p
 print("Shrine NBT, new models, textures and loot resources passed")
+
+for item in ("adventurer_bag","return_stone"):
+    png_check(assets / "textures/item" / (item+".png"),16,16)
+    assert (assets / "models/item" / (item+".json")).is_file()
+    recipe=json.loads((data / "recipes" / (item+".json")).read_text())
+    assert recipe["result"]["item"] == "mine_rpg:"+item
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets / "lang" / (lang+".json")).read_text(encoding="utf-8"))
+print("Adventure item resource checks passed")

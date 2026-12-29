@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " F ",
+    " E ",
+    " R "
+  ],
+  "key": {
+    "F": {
+      "item": "mine_rpg:frostsilver_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "R": {
+      "item": "mine_rpg:rime_core"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:return_stone",
+    "count": 1
+  }
+}
