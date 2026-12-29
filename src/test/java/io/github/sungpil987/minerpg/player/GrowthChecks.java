@@ -423,6 +423,9 @@ public final class GrowthChecks {
         var forestPoint=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(4,70,-8));
         io.github.sungpil987.minerpg.adventure.TravelData.put(forestReturn,"mine_rpg_spirit_return",forestPoint);
         require(forestPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_spirit_return")),"spirit return persistence");
-        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm, market, labyrinth and spirit travel checks passed");
+        var kingdomPoint=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(-40,80,23));
+        io.github.sungpil987.minerpg.adventure.TravelData.put(forestReturn,"mine_rpg_kingdom_return",kingdomPoint);
+        require(kingdomPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_kingdom_return"))&&forestPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_spirit_return")),"independent return positions");
+        System.out.println("Mine RPG growth, adventure, market and two-realm travel checks passed");
     }
 }

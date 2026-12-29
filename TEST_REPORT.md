@@ -149,3 +149,8 @@
 - 52452861757/52452861765 실패: Rabbit spawn predicate generic mismatch. Vanilla rabbit predicate explicit lambda로 수정 후 재검사.
 
 - 52453234427 build success; 52453234400 reached Done but command via Gradle stdin was not received, so smoke failed. Previous recipe upgrade_stone_crystal output nonexistent ID also logged. Corrected recipe, flat settings, and local authenticated RCON smoke with loaded-chunk check; pending.
+
+## 잊혀진 왕국 0.0.27-alpha
+- PR #26 최종 build 52454013728 success / smoke 52454013771 success (RCON actual Spirit Forest chunk loaded), main e91fd24, artifact 18115114817. 이전 recipe ID 오류 및 Rabbit generic mismatch 해결.
+- 신규 CI: 양 차원 RCON forceload 및 if loaded 확인, NBT 구조물2/통로/보물/제단, PNG/biome/recipe, 귀환 별도 NBT 키. 결과 미확인.
+- 실제 플레이 미검증: 신규 지형/성채·폐허 생성/회전·스폰/보스 제단 및 전투, 열쇠/좌표/사망/전투 제한/다른 모드, 연대기 최초 보상과 저장. 왕국은 vanilla overworld noise 기반, 2개 독립 바이옴, 고정 구조물 2개(실제 거대 도시는 아님), 독자 지형 노이즈/물리 포탈/전용 환경음 미구현. 몬스터 기본 humanoid 모델 기반. 사망 후 귀환 실패 가능(안전 지점 없음). 이전 월드 백업 권장.

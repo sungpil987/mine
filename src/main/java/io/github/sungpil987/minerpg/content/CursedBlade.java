@@ -11,5 +11,6 @@ public final class CursedBlade extends SwordItem{
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,40,0));t.addEffect(new MobEffectInstance(MobEffects.WITHER,100,0),p);p.getCooldowns().addCooldown(this,100);
         }return super.hurtEnemy(s,t,a);
     }
+    @Override public void appendHoverText(ItemStack s,net.minecraft.world.level.Level l,java.util.List<net.minecraft.network.chat.Component> t,TooltipFlag flag){super.appendHoverText(s,l,t,flag);t.add(net.minecraft.network.chat.Component.translatable("mine_rpg.kingdom.blade_help"));}
     @Override public boolean isValidRepairItem(ItemStack s,ItemStack i){return i.is(FrontierContent.ANCIENT_INGOT.get());}
 }

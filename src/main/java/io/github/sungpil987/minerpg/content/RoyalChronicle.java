@@ -10,6 +10,7 @@ import io.github.sungpil987.minerpg.player.*;
 import io.github.sungpil987.minerpg.economy.Wallet;
 public final class RoyalChronicle extends Item{
     public RoyalChronicle(){super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE));}
+    @Override public void appendHoverText(ItemStack s,Level l,java.util.List<Component> t,TooltipFlag flag){t.add(Component.translatable("mine_rpg.kingdom.chronicle_help"));}
     @Override public InteractionResultHolder<ItemStack> use(Level l,Player p,InteractionHand h){
         var s=p.getItemInHand(h);if(l.isClientSide)return InteractionResultHolder.success(s);
         if(!(p instanceof ServerPlayer sp)||!ActivityEvents.eligible(sp))return InteractionResultHolder.fail(s);
