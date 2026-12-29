@@ -123,6 +123,8 @@ jobs:
           grep -Fx 'io/github/sungpil987/minerpg/content/FirelandsKey.class' jar-contents.txt
           grep -Fx 'io/github/sungpil987/minerpg/content/FireLord.class' jar-contents.txt
           grep -Fx 'io/github/sungpil987/minerpg/content/FireAltar.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/InfernalArmorItem.class' jar-contents.txt
+          grep -Fx 'assets/mine_rpg/textures/models/armor/infernal_layer_1.png' jar-contents.txt
           grep -Fx 'assets/mine_rpg/textures/entity/fire_lord.png' jar-contents.txt
           grep -Fx 'data/mine_rpg/worldgen/biome/ember_wastes.json' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt

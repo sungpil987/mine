@@ -550,5 +550,11 @@
   "mine_rpg.firelands.cleared": "Lord of Embers defeated! XP %s / gold %s",
   "mine_rpg.firelands.firebrand_effect": "Sets hit enemies on fire for 4 seconds.",
   "mine_rpg.firelands.advancement": "Lord of Embers",
-  "mine_rpg.firelands.advancement_desc": "Summon and defeat Ignis at the fire altar."
+  "mine_rpg.firelands.advancement_desc": "Summon and defeat Ignis at the fire altar.",
+  "item.mine_rpg.infernal_ingot": "Infernal Ingot",
+  "item.mine_rpg.infernal_helmet": "Infernal Helmet",
+  "item.mine_rpg.infernal_chestplate": "Infernal Cuirass",
+  "item.mine_rpg.infernal_leggings": "Infernal Leggings",
+  "item.mine_rpg.infernal_boots": "Infernal Boots",
+  "mine_rpg.firelands.armor_set": "Full set maintains Fire Resistance in the Immortal Firelands."
 }

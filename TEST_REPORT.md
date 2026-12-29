@@ -163,6 +163,7 @@
 ## 불멸의 화염 지대 기반 0.0.29-alpha (P12-04)
 - `python3 scripts/check_frontier_resources.py`: 성공. 전체 JSON parse, 기존 리소스 검사와 신규 PNG dimension/CRC, 차원·바이옴·광맥·recipe·번역 검사 통과.
 - 기반 차원 커밋 `5cec1d2`: GitHub Forge build 52459895443 성공(compile/package/JAR 검사), disposable server RCON smoke 52459895479 성공(정령의 숲/왕국/수정의 심연/화염 지대 청크 로드).
-- 이그니스/제단/화염인도자 후속 변경: 로컬 정적 JSON/PNG/recipe/resource 검사는 통과. 현재 변경 전체의 Forge build/RCON은 push 후 CI 대기.
+- 이그니스/제단/화염인도자 커밋 `19360f9`: GitHub Forge build 52460895254 및 4차원 RCON smoke 52460895261 성공.
+- 화염 갑옷 후속 변경: 정적 JSON/PNG/recipe/resource 검사 재통과. 현재 변경 전체의 Forge build/RCON은 push 후 CI 대기.
 - 로컬 `./gradlew --no-daemon clean build`: Gradle 8.8 distribution `services.gradle.org` 연결 거부로 실행 전 실패. JDK21만 발견; 프로젝트 toolchain은 17.
 - 인게임 검증 미완료. 네더 착지와 바이옴 분포, 화염 제단 소모·보스 공격 회피·처치 보상 및 화염 환경 보호 확인 필요.

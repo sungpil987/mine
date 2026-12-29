@@ -71,7 +71,7 @@ public final class FireLord extends Monster {
                                 && player.position().distanceToSqr(mark) <= radius * radius && hasLineOfSight(player))) {
                     double distance = victim.position().distanceToSqr(mark);
                     if (pattern == 1 && distance < 9) continue; // The inner circle is the readable safe zone.
-                    if (victim.hurt(damageSources().inFire(), enraged ? 26 : 18)) {
+                    if (victim.hurt(damageSources().mobAttack(this), enraged ? 26 : 18)) {
                         victim.setSecondsOnFire(enraged ? 6 : 4);
                         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0), this);
                     }

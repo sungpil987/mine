@@ -21,5 +21,13 @@ public final class FrontierEvents {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,45,0,true,false,true));
             p.setTicksFrozen(0);
         }
+        if(p.level().dimension().equals(io.github.sungpil987.minerpg.adventure.SpiritTravel.FIRELANDS)
+            &&p.getItemBySlot(EquipmentSlot.HEAD).is(FrontierContent.INFERNAL_HELMET.get())
+            &&p.getItemBySlot(EquipmentSlot.CHEST).is(FrontierContent.INFERNAL_CHEST.get())
+            &&p.getItemBySlot(EquipmentSlot.LEGS).is(FrontierContent.INFERNAL_LEGS.get())
+            &&p.getItemBySlot(EquipmentSlot.FEET).is(FrontierContent.INFERNAL_BOOTS.get())){
+            var effect=p.getEffect(MobEffects.FIRE_RESISTANCE);
+            if(effect==null||effect.getDuration()<40)p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,45,0,true,false,true));
+        }
     }
 }

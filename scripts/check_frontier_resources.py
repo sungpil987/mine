@@ -325,7 +325,7 @@ for id,size,count in (("prism_sanctum",[23,10,23],5290),("crystal_cache",[11,6,1
 assert json.loads((data/"recipes/upgrade_stone_prism.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
 print("Crystal Abyss dimension, caves, sanctum, cache and resources passed")
 
-for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_blade"):
+for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_blade", "infernal_ingot", "infernal_helmet", "infernal_chestplate", "infernal_leggings", "infernal_boots"):
     png_check(assets/"textures/item"/(item+".png"),16,16)
     assert (assets/"models/item"/(item+".json")).is_file()
     for lang in ("ko_kr","en_us"):
@@ -333,10 +333,13 @@ for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_bla
 png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
 png_check(assets/"textures/block/fire_altar.png",16,16)
 png_check(assets/"textures/entity/fire_lord.png",64,64)
+for layer in (1,2): png_check(assets/"textures/models/armor"/f"infernal_layer_{layer}.png",64,32)
 assert (assets/"models/item/fire_altar.json").is_file()
 assert (data/"loot_tables/entities/fire_lord.json").is_file()
 assert json.loads((data/"recipes/fire_altar.json").read_text())["result"]["item"]=="mine_rpg:fire_altar"
 assert json.loads((data/"recipes/firebrand_blade.json").read_text())["result"]["item"]=="mine_rpg:firebrand_blade"
+for item in ("infernal_helmet","infernal_chestplate","infernal_leggings","infernal_boots"):
+    assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
 assert json.loads((data/"advancements/fire_lord.json").read_text())["criteria"]["kill"]["conditions"]["entity"]["type"]=="mine_rpg:fire_lord"
 firelands=json.loads((data/"dimension/immortal_firelands.json").read_text())
 assert firelands["type"]=="mine_rpg:immortal_firelands" and firelands["generator"]["settings"]=="minecraft:nether"

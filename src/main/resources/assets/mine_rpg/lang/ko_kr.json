@@ -550,5 +550,11 @@
   "mine_rpg.firelands.cleared": "잿불의 군주 토벌! XP %s / 골드 %s",
   "mine_rpg.firelands.firebrand_effect": "적중 시 4초간 불태웁니다.",
   "mine_rpg.firelands.advancement": "잿불의 군주",
-  "mine_rpg.firelands.advancement_desc": "화염 제단에서 이그니스를 소환해 처치하세요."
+  "mine_rpg.firelands.advancement_desc": "화염 제단에서 이그니스를 소환해 처치하세요.",
+  "item.mine_rpg.infernal_ingot": "불멸 화염 주괴",
+  "item.mine_rpg.infernal_helmet": "불멸 화염 투구",
+  "item.mine_rpg.infernal_chestplate": "불멸 화염 흉갑",
+  "item.mine_rpg.infernal_leggings": "불멸 화염 각반",
+  "item.mine_rpg.infernal_boots": "불멸 화염 장화",
+  "mine_rpg.firelands.armor_set": "4부위 착용 시 불멸의 화염 지대에서 화염 저항을 유지합니다."
 }

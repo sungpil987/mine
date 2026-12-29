@@ -159,11 +159,16 @@ public final class FrontierContent {
     public static final RegistryObject<Block> INFERNAL_ORE=BLOCKS.register("infernal_crystal_ore",()->new Block(BlockBehaviour.Properties.of().strength(6,8).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK).lightLevel(s->5)));
     public static final RegistryObject<Item> INFERNAL_ORE_ITEM=ITEMS.register("infernal_crystal_ore",()->new BlockItem(INFERNAL_ORE.get(),new Item.Properties()));
     public static final RegistryObject<Item> INFERNAL_SHARD=ITEMS.register("infernal_shard",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> INFERNAL_INGOT=ITEMS.register("infernal_ingot",()->new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final RegistryObject<Item> FIRELANDS_KEY=ITEMS.register("firelands_key",FirelandsKey::new);
     public static final RegistryObject<Block> FIRE_ALTAR=BLOCKS.register("fire_altar",()->new FireAltar(BlockBehaviour.Properties.of().strength(6,1200).requiresCorrectToolForDrops().sound(SoundType.NETHER_BRICKS).lightLevel(s->8)));
     public static final RegistryObject<Item> FIRE_ALTAR_ITEM=ITEMS.register("fire_altar",()->new BlockItem(FIRE_ALTAR.get(),new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> FIREBRAND_CORE=ITEMS.register("firebrand_core",()->new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> FIREBRAND_BLADE=ITEMS.register("firebrand_blade",FirebrandBlade::new);
+    public static final RegistryObject<Item> INFERNAL_HELMET=ITEMS.register("infernal_helmet",()->new InfernalArmorItem(ArmorItem.Type.HELMET));
+    public static final RegistryObject<Item> INFERNAL_CHEST=ITEMS.register("infernal_chestplate",()->new InfernalArmorItem(ArmorItem.Type.CHESTPLATE));
+    public static final RegistryObject<Item> INFERNAL_LEGS=ITEMS.register("infernal_leggings",()->new InfernalArmorItem(ArmorItem.Type.LEGGINGS));
+    public static final RegistryObject<Item> INFERNAL_BOOTS=ITEMS.register("infernal_boots",()->new InfernalArmorItem(ArmorItem.Type.BOOTS));
     public static final RegistryObject<EntityType<FireLord>> FIRE_LORD=ENTITIES.register("fire_lord",()->EntityType.Builder.of(FireLord::new,MobCategory.MONSTER).sized(1.35f,3.1f).fireImmune().clientTrackingRange(12).build("mine_rpg:fire_lord"));
     public static final RegistryObject<EntityType<AbyssGolem>> ABYSS_GOLEM=ENTITIES.register("abyss_golem",()->EntityType.Builder.of(AbyssGolem::new,MobCategory.MONSTER).sized(1.0f,2.5f).clientTrackingRange(12).build("mine_rpg:abyss_golem"));
     public static final RegistryObject<EntityType<PrismWraith>> PRISM_WRAITH=ENTITIES.register("prism_wraith",()->EntityType.Builder.of(PrismWraith::new,MobCategory.MONSTER).sized(.7f,1.9f).clientTrackingRange(12).build("mine_rpg:prism_wraith"));
