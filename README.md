@@ -21,3 +21,5 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 전투 자원: 마나 40부터 시작(지능/정신력 증가), 기술별 마나 비용 및 자동 회복, RPG 치명타. HUD에 마나 표시. 서버 설정에서 치명타·재생 조정. 기존 월드 백업 권장, protocol 2로 클라이언트/서버 동일 버전 필요. 인게임 검증 전.
 
 - 성장 설정: 월드 serverconfig의 mine_rpg-server.toml [progression]에서 base_xp, xp_step, stat_points_per_level, skill_points_per_level 조절(서버 재시작 권장). 기존 레벨·포인트 및 진행 중 레벨 목표 유지. protocol 3 동일 버전 클라이언트/서버 필요. 기존 월드 백업 후 업그레이드.
+
+- P 통합 RPG 메뉴: 캐릭터(실제 모델/줌), 스탯(+ 투자), 직업(최초 1회 선택 확인), 스킬(마나/쿨다운/발동), 장비(실제 착용 현황과 툴팁). 장비 강화/장착 변경 및 스킬 트리는 아직 미구현. 작은 화면에서 GUI scale을 낮추세요. 인게임 검증 전.

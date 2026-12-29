@@ -24,3 +24,5 @@
 - 전투 자원: CombatMath 순수 공식, PlayerGrowth schema 5 마나 보존 및 v1~v4 초기 최대 마나 부여. JobSkills 검증 후 startJobSkill에서 비용/쿨다운 원자 처리. GrowthEvents PlayerTickEvent에서 활성 플레이어 재생. JobEvents 한 곳에서 직업·RPG 치명타 계산. GrowthSnapshot protocol 2 마나 추가, 동일 버전 클라이언트/서버 필요. 기존 성장 schema 및 태그 유지.
 
 - 성장 설정: GrowthRules 순수 불변 record, PlayerGrowth schema 6에서 총 XP, 명시적 레벨, 현재 레벨 XP/목표, 누적 스탯/스킬 보상 예산 분리. 기존 스키마는 기존 곡선으로 이전하고 새 설정은 미래 성장에만 적용. protocol 3 GrowthSnapshot 명시적 레벨/현재 목표, 클라이언트 로컬 설정 의존 제거. 순차 레벨업 상한 99회, 정수 범위 보호.
+
+- PHASE 02 ProfileScreen: Page enum 5개 탭, MenuLayout 순수 좌표 계산, vanilla InventoryScreen 모델 렌더러, 클라이언트 실제 장착 스택/동기화된 attribute 읽기. 직업 확인/스탯/스킬 동작은 기존 GrowthRequest를 사용, 스키마 6·protocol 3 변경 없음. 비클라이언트 코드에서 GUI 참조하지 않음.
