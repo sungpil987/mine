@@ -15,8 +15,9 @@ public final class ClientKeys {
     public static final KeyMapping HUD = new KeyMapping("key.mine_rpg.hud", GLFW.GLFW_KEY_H, "key.categories.mine_rpg");
     public static final KeyMapping SORT = new KeyMapping("key.mine_rpg.sort", GLFW.GLFW_KEY_J, "key.categories.mine_rpg");
     public static final KeyMapping LOCK = new KeyMapping("key.mine_rpg.lock", GLFW.GLFW_KEY_K, "key.categories.mine_rpg");
+    public static final KeyMapping WAREHOUSE = new KeyMapping("key.mine_rpg.warehouse", GLFW.GLFW_KEY_B, "key.categories.mine_rpg");
     private ClientKeys() {}
     @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
-        event.register(PROFILE); event.register(SKILL); event.register(HUD); event.register(SORT); event.register(LOCK);
+        event.register(PROFILE); event.register(SKILL); event.register(HUD); event.register(SORT); event.register(LOCK); event.register(WAREHOUSE);
     }
 }

@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.13-alpha | P: RPG, R: skill, H: HUD, J: sort, K: lock",
+  "command.mine_rpg.status": "Mine RPG 0.0.14-alpha | P: RPG, B: warehouse, J: sort, K: lock",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -113,5 +113,23 @@
   "mine_rpg.lock.no_space": "No free slot to return locked item. Retrieve it!",
   "mine_rpg.lock.toss_blocked": "Locked item returned to inventory.",
   "mine_rpg.lock.button_on": "Lock held",
-  "mine_rpg.lock.button_off": "Unlock held"
+  "mine_rpg.lock.button_off": "Unlock held",
+  "key.mine_rpg.warehouse": "Warehouse",
+  "mine_rpg.warehouse.title": "Warehouse",
+  "mine_rpg.warehouse.search": "Search items",
+  "mine_rpg.warehouse.refresh": "Refresh",
+  "mine_rpg.warehouse.all_categories": "All categories",
+  "mine_rpg.warehouse.all_rarities": "All rarities",
+  "mine_rpg.warehouse.cat.0": "Weapons",
+  "mine_rpg.warehouse.cat.1": "Armor",
+  "mine_rpg.warehouse.cat.2": "Tools",
+  "mine_rpg.warehouse.cat.3": "Food",
+  "mine_rpg.warehouse.cat.4": "Blocks",
+  "mine_rpg.warehouse.cat.5": "Other",
+  "mine_rpg.warehouse.waiting": "Scanning storage...",
+  "mine_rpg.warehouse.busy": "Refresh after one second.",
+  "mine_rpg.warehouse.denied": "Available to the singleplayer owner only.",
+  "mine_rpg.warehouse.summary": "Containers %s | Results %s/%s",
+  "mine_rpg.warehouse.limited": "(limited)",
+  "mine_rpg.warehouse.location": "X:%s Y:%s Z:%s · Slot %s"
 }
