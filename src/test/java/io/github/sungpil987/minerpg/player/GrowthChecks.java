@@ -357,8 +357,8 @@ public final class GrowthChecks {
         careerCopy.load(v6);
         require(careerCopy.job()==Job.WARRIOR&&careerCopy.promotion()==Promotion.NONE&&careerCopy.activeRank()==0,"schema6 migration");
         require(new GrowthRequest(GrowthRequest.TRAIN,1).valid()&&!new GrowthRequest(GrowthRequest.TRAIN,2).valid()
-            &&new GrowthRequest(GrowthRequest.PROMOTE,12).valid()&&!new GrowthRequest(GrowthRequest.PROMOTE,13).valid(),"career request bounds");
-        require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE).count()==12,"promotion count");
+            &&new GrowthRequest(GrowthRequest.PROMOTE,20).valid()&&!new GrowthRequest(GrowthRequest.PROMOTE,21).valid(),"career request bounds");
+        require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE).count()==20,"promotion count");
         for(var job:Job.values())if(job!=Job.NONE)require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE&&p.job()==job).count()==2,"two promotion paths");
         var upgrade=new io.github.sungpil987.minerpg.equipment.UpgradeData.State(0,0);
         require(upgrade.chance()==100&&upgrade.cost()==1,"initial upgrade");
@@ -379,6 +379,26 @@ public final class GrowthChecks {
         require(new GrowthRequest(GrowthRequest.UPGRADE,8).valid()&&!new GrowthRequest(GrowthRequest.UPGRADE,9).valid(),"upgrade slot bounds");
         var weaponMana=new PlayerGrowth();
         require(weaponMana.spendMana(8)&&weaponMana.mana()==32&&!weaponMana.spendMana(33)&&weaponMana.mana()==32&&!weaponMana.spendMana(-1),"weapon skill mana atomicity");
-        System.out.println("Mine RPG growth, career, adventure, crypt and upgrade checks passed");
+        require(Job.values().length==11&&Job.PRIEST.ordinal()==6&&Job.SUMMONER.ordinal()==7,"stable job IDs");
+        require(Promotion.LIGHT_GUARDIAN.ordinal()==12&&Promotion.NECROMANCER.ordinal()==13,"stable promotion IDs");
+        for(var j:java.util.List.of(Job.SUMMONER,Job.SPIRITUALIST,Job.ALCHEMIST,Job.SPELLBLADE)){
+            var g=new PlayerGrowth();g.grantXp(Integer.MAX_VALUE);
+            require(g.chooseJob(j)&&g.train(false)&&g.train(false),"new job selection");
+            var path=java.util.Arrays.stream(Promotion.values()).filter(v->v.job()==j).findFirst().orElseThrow();
+            require(g.promote(path),"new path selection");
+            var clone=new PlayerGrowth();clone.copyFrom(g);
+            require(clone.job()==j&&clone.promotion()==path,"new career persistence");
+        }
+        require(new GrowthRequest(GrowthRequest.CHARMS,0).valid()&&!new GrowthRequest(GrowthRequest.CHARMS,1).valid(),"charm request validation");
+        var kinds=io.github.sungpil987.minerpg.equipment.CharmKind.values();
+        require(kinds.length==9&&io.github.sungpil987.minerpg.equipment.CharmKind.SLOTS==7,"charm count");
+        for(var kind:kinds)require(io.github.sungpil987.minerpg.equipment.CharmKind.fits(kind.slot(),kind.ordinal()),"matching charm slot");
+        require(!io.github.sungpil987.minerpg.equipment.CharmKind.fits(0,6)&&!io.github.sungpil987.minerpg.equipment.CharmKind.fits(7,0),"reject wrong slot");
+        int found=0;for(var kind:kinds)found=io.github.sungpil987.minerpg.equipment.CharmKind.discovered(found,kind);
+        require(found==511,"collection flags");
+        var charmTag=new CompoundTag();require(io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"empty charm schema");
+        var futureCharm=new CompoundTag();futureCharm.putInt("version",99);charmTag.put("mine_rpg_charms",futureCharm);
+        require(!io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"future charm schema rejected");
+        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade and charm checks passed");
     }
 }

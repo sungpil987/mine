@@ -376,5 +376,7 @@
   "mine_rpg.charm.slot.3": "Ear",
   "mine_rpg.charm.slot.4": "Charm",
   "mine_rpg.charm.slot.5": "Belt",
-  "mine_rpg.charm.slot.6": "Relic"
+  "mine_rpg.charm.slot.6": "Relic",
+  "item.mine_rpg.wind_bow": "Wind Bow",
+  "mine_rpg.weapon.ranger": "Extra 12 percentage points arrow damage, Slowness I for 3s"
 }

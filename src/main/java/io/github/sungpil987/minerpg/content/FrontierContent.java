@@ -97,6 +97,7 @@ public final class FrontierContent {
     public static final RegistryObject<Item> ABYSS_PEARL=ITEMS.register("abyss_pearl",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.ABYSS_PEARL));
     public static final RegistryObject<Item> STAR_FRAGMENT=ITEMS.register("star_fragment",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.STAR_FRAGMENT));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.equipment.CharmMenu>> CHARM_MENU=MENUS.register("charms",()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.equipment.CharmMenu::new));
+    public static final RegistryObject<Item> WIND_BOW=ITEMS.register("wind_bow",RangerBow::new);
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());

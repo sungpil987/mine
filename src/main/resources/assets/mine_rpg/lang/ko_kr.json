@@ -376,5 +376,7 @@
   "mine_rpg.charm.slot.3": "귀",
   "mine_rpg.charm.slot.4": "부적",
   "mine_rpg.charm.slot.5": "띠",
-  "mine_rpg.charm.slot.6": "유물"
+  "mine_rpg.charm.slot.6": "유물",
+  "item.mine_rpg.wind_bow": "질풍궁",
+  "mine_rpg.weapon.ranger": "화살 피해 추가 12%p, 적중 시 둔화 I 3초"
 }

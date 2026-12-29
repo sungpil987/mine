@@ -173,3 +173,22 @@ for z in range(8,23):
 for id in ("warrior_cleaver","knight_hammer","venom_knife","arcane_staff","holy_scepter","upgrade_stone"):
     assert json.loads((data/"recipes"/(id+".json")).read_text())["result"]["item"]=="mine_rpg:"+id
 print("Crypt geometry, spawner NBT, class equipment and enhancement resources passed")
+
+charms=("iron_ring","rime_necklace","storm_bracelet","wind_earring","crypt_talisman","guardian_belt","phoenix_heart","abyss_pearl","star_fragment")
+for item in charms+("wind_bow",):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        translations=json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+        assert "item.mine_rpg."+item in translations
+        if item in charms: assert "mine_rpg.charm."+item+".effect" in translations
+for item in charms[:6]+("wind_bow",):
+    assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
+for i in range(3):
+    png_check(assets/"textures/item"/f"wind_bow_pulling_{i}.png",16,16)
+    assert (assets/"models/item"/f"wind_bow_pulling_{i}.json").is_file()
+vault=json.loads((data/"loot_tables/chests/ancient_crypt_vault.json").read_text())
+shrine_loot=json.loads((data/"loot_tables/chests/forgotten_shrine.json").read_text())
+assert {"mine_rpg:phoenix_heart","mine_rpg:star_fragment","mine_rpg:wind_bow"}.issubset({e["name"] for p in vault["pools"] for e in p["entries"]})
+assert "mine_rpg:abyss_pearl" in {e["name"] for p in shrine_loot["pools"] for e in p["entries"]}
+print("Charm, relic and wind bow resources passed")

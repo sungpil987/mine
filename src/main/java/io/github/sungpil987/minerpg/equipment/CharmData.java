@@ -16,6 +16,8 @@ public final class CharmData{
     public static SimpleContainer load(ServerPlayer p){
         var root=UtilityOptions.persisted(p);if(!valid(root))return null;
         var bag=new SimpleContainer(CharmKind.SLOTS);
+        var raw=root.getCompound(KEY).get("items");
+        if(raw instanceof ListTag l&&!l.isEmpty()&&l.getElementType()!=10)return null;
         var entries=root.getCompound(KEY).getList("items",10);
         if(entries.size()>CharmKind.SLOTS)return null;
         int seen=0;

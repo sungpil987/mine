@@ -45,6 +45,9 @@ public final class SummonEvents {
             g.setTarget(enemies.stream().min(Comparator.comparingDouble(g::distanceToSqr)).orElse(null));
         }
     }
+    @SubscribeEvent public static void protect(net.minecraftforge.event.entity.living.LivingAttackEvent e){
+        if(e.getSource().getEntity() instanceof IronGolem g&&g.getPersistentData().hasUUID(OWNER)&&!(e.getEntity() instanceof Enemy))e.setCanceled(true);
+    }
     @SubscribeEvent public static void drops(LivingDropsEvent e){if(e.getEntity().getPersistentData().hasUUID(OWNER))e.getDrops().clear();}
     @SubscribeEvent public static void xp(LivingExperienceDropEvent e){if(e.getEntity().getPersistentData().hasUUID(OWNER))e.setDroppedExperience(0);}
 }

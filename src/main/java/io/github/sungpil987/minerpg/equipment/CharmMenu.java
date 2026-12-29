@@ -45,6 +45,7 @@ public final class CharmMenu extends AbstractContainerMenu{
         if(s.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();slot.onTake(p,s);charms.setChanged();return copy;
     }
     @Override public void clicked(int slot,int button,ClickType type,Player p){
+        if(type==ClickType.PICKUP_ALL)return;
         if(slot>=0&&slot<slots.size()&&ItemLocks.locked(slots.get(slot).getItem()))return;
         if(ItemLocks.locked(getCarried()))return;
         if(type==ClickType.SWAP&&((button>=0&&button<9&&ItemLocks.locked(p.getInventory().getItem(button)))||(button==40&&ItemLocks.locked(p.getOffhandItem()))))return;

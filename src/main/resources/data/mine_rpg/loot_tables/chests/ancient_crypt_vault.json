@@ -48,6 +48,11 @@
           "type": "minecraft:item",
           "name": "mine_rpg:holy_scepter",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:wind_bow",
+          "weight": 1
         }
       ]
     },
