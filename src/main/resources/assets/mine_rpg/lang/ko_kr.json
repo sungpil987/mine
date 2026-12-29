@@ -557,5 +557,6 @@
   "item.mine_rpg.infernal_leggings": "불멸 화염 각반",
   "item.mine_rpg.infernal_boots": "불멸 화염 장화",
   "mine_rpg.firelands.armor_set": "4부위 착용 시 불멸의 화염 지대에서 화염 저항을 유지합니다.",
-  "mine_rpg.firelands.heat_warning": "화염 지대의 열기에 노출되었습니다. 불멸 화염 갑옷 4부위로 보호할 수 있습니다."
+  "mine_rpg.firelands.heat_warning": "화염 지대의 열기에 노출되었습니다. 불멸 화염 갑옷 4부위로 보호할 수 있습니다.",
+  "mine_rpg.firelands.discovery_reward": "화염 지대 첫 탐험 보상: XP %s / 골드 %s"
 }

@@ -169,3 +169,8 @@
 - 최신 열기 기믹: 정적 코드/번역 검사 후 CI 대기. 서버 플레이 중 화염 피해 빈도, 풀세트 보호 및 포션 상호작용 밸런스는 실기 확인이 필요.
 - 로컬 `./gradlew --no-daemon clean build`: Gradle 8.8 distribution `services.gradle.org` 연결 거부로 실행 전 실패. JDK21만 발견; 프로젝트 toolchain은 17.
 - 인게임 검증 미완료. 네더 착지와 바이옴 분포, 화염 제단 소모·보스 공격 회피·처치 보상 및 화염 환경 보호 확인 필요.
+
+## 불멸의 화염 지대 후속 (P12-06~08)
+- 성소 커밋 `0534585`: Forge build 52462590730 성공, disposable Forge server RCON smoke 52462590748 성공.
+- 열기 커밋 `0b31410`: Forge build 52462961385 성공, disposable Forge server RCON smoke 52462961404 성공.
+- P12-08 첫 도착 보상: Firelands 차원 진입 때 계정별 1회 XP 250/골드 100을 지급하고 Player persistent data로 중복을 막는 구현 추가 중. 정적 리소스 checker 및 `git diff --check` 통과; CI 미실행.

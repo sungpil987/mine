@@ -3,9 +3,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.effect.*;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 public final class FrontierEvents {
     private FrontierEvents(){}
+    @SubscribeEvent public static void firstArrival(PlayerEvent.PlayerChangedDimensionEvent e){
+        if(!(e.getEntity() instanceof ServerPlayer p)||!e.getTo().equals(io.github.sungpil987.minerpg.adventure.SpiritTravel.FIRELANDS))return;
+        var data=p.getPersistentData();
+        if(data.getBoolean("mine_rpg_firelands_discovery_reward"))return;
+        data.putBoolean("mine_rpg_firelands_discovery_reward",true);
+        int xp=io.github.sungpil987.minerpg.player.GrowthEvents.grant(p,250);
+        int gold=io.github.sungpil987.minerpg.economy.Wallet.credit(p,100);
+        p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mine_rpg.firelands.discovery_reward",xp,gold));
+    }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent e){
         if(e.phase!=TickEvent.Phase.END||!(e.player instanceof ServerPlayer p)||p.tickCount%20!=0||!p.isAlive())return;
         if(p.getItemBySlot(EquipmentSlot.HEAD).is(FrontierContent.MOON_HELMET.get())&&p.getItemBySlot(EquipmentSlot.CHEST).is(FrontierContent.MOON_CHESTPLATE.get())&&p.getItemBySlot(EquipmentSlot.LEGS).is(FrontierContent.MOON_LEGGINGS.get())&&p.getItemBySlot(EquipmentSlot.FEET).is(FrontierContent.MOON_BOOTS.get())){
