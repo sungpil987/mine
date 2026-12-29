@@ -69,7 +69,7 @@ public final class WarehouseTransfers {
         if(source==null||entry.slot>=source.getContainerSize()||!same(source.getItem(entry.slot),entry.reference,entry.data))return "stale";
         return move(source,entry.slot,player.getInventory(),9,36,r.count(),player);
     }
-    private static String move(Container from,int fromSlot,Container to,int start,int end,int amount,ServerPlayer player){
+    static String move(Container from,int fromSlot,Container to,int start,int end,int amount,ServerPlayer player){
         ItemStack source=from.getItem(fromSlot);
         if(!ItemLocks.mayConsume(source))return "protected";
         boolean plain=plain(source);

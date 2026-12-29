@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.15-alpha | P: RPG, B: warehouse, J: sort, K: lock",
+  "command.mine_rpg.status": "Mine RPG 0.0.16-alpha | P: RPG, B: warehouse, N: storage, V: tool, G: torch",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -141,5 +141,20 @@
   "mine_rpg.warehouse.amount_invalid": "Invalid transfer amount.",
   "mine_rpg.warehouse.no_capacity": "Not enough space in one slot.",
   "mine_rpg.warehouse.moved": "Warehouse transfer complete",
-  "mine_rpg.warehouse.failed": "Warehouse transfer failed"
+  "mine_rpg.warehouse.failed": "Warehouse transfer failed",
+  "key.mine_rpg.tool": "Select suitable tool",
+  "key.mine_rpg.torch": "Smart torch",
+  "key.mine_rpg.route_sort": "Sort to assigned storage",
+  "mine_rpg.utility.vein": "Vein mining",
+  "mine_rpg.utility.tree": "Tree harvesting",
+  "mine_rpg.utility.refill": "Refill",
+  "mine_rpg.utility.tool": "Tool selection",
+  "mine_rpg.utility.food": "Auto food",
+  "mine_rpg.utility.durability": "Durability protection",
+  "mine_rpg.utility.torch": "Smart torch",
+  "mine_rpg.utility.setting": "%s: %s",
+  "mine_rpg.utility.durability_warning": "Tool about to break! Action stopped.",
+  "mine_rpg.utility.ate": "Food consumed automatically.",
+  "mine_rpg.utility.route_marked": "Assigned storage for %s",
+  "mine_rpg.utility.route_sorted": "Moved %s stacks to assigned storage"
 }

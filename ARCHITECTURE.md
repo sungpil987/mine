@@ -36,3 +36,5 @@
 - 창고 조회: WarehouseScan 서버 메인스레드, integrated owner, 반경 16의 getChunkNow 및 기존 block entity 목록, 바닐라 단일 상자/통만, pending LootTable/Lock 및 장애물 제외. 최대 32보관함/512행, 20틱 제한. WarehouseSnapshot에는 ID/제한된 이름/수량/카테고리/등급/잠금/좌표/슬롯만 전달, 클라이언트 검색/필터/페이지. GrowthRequest 7, S2C ID 2, protocol 6. 조회에서 아이템 변경 및 강제 청크 로드 없음. 실제 실행 검증 필요.
 
 - 창고 이동: protocol 7, TransferRequest C2S ID 3, 서버 발급 600틱 일회용 token과 조회 인덱스만 받음. WarehouseTransfers weak session에 차원/위치/원본 스택 참조·직렬화 NBT 저장, 실제 위치/거리/양쪽 상자 및 스택 재검증, 최대 64개 한 슬롯, 사전 계획·원본 보존·setter rollback. 잠금 guard, vanilla plain만 분할/합치기. 주 손에서 입고, 일반 27칸으로 출고. 대형 상자 물리적 절반별 조회. 이동 후 새 스냅샷 및 인벤토리 동기화. 저장 스키마 6 유지. 실기 검증 전.
+
+- 야생 편의성: UtilityOptions per-player Forge persisted NBT flags, GrowthConfig [utility], HarvestEvents bounded BFS 및 root 후 실제 게임모드 파괴, SurvivalEvents 서버 tick·Forge 이벤트·실제 음식/횃불·선택 슬롯 패킷. WarehouseRoutes per-player category→dimension/pos 저장, 시선 지정 및 기존 move guard. GrowthRequest TOOL/TORCH/ROUTE_SORT 8/9/10, protocol 8. 저장 성장 스키마 6 유지. 실제 이벤트 검증 필요.
