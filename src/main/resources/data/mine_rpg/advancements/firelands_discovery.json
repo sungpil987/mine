@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": { "item": "mine_rpg:firelands_key" },
+    "title": { "translate": "mine_rpg.firelands.discovery" },
+    "description": { "translate": "mine_rpg.firelands.discovery_desc" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": { "to": "mine_rpg:immortal_firelands" }
+    }
+  }
+}

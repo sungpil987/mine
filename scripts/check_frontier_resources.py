@@ -333,6 +333,9 @@ for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_bla
 for lang in ("ko_kr","en_us"):
     assert "mine_rpg.firelands.heat_warning" in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
     assert "mine_rpg.firelands.discovery_reward" in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+discovery=json.loads((data/"advancements/firelands_discovery.json").read_text(encoding="utf-8"))
+assert discovery["criteria"]["arrive"]["trigger"]=="minecraft:changed_dimension"
+assert discovery["criteria"]["arrive"]["conditions"]["to"]=="mine_rpg:immortal_firelands"
 png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
 png_check(assets/"textures/block/fire_altar.png",16,16)
 png_check(assets/"textures/entity/fire_lord.png",64,64)

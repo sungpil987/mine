@@ -558,5 +558,7 @@
   "item.mine_rpg.infernal_boots": "Infernal Boots",
   "mine_rpg.firelands.armor_set": "Full set maintains Fire Resistance in the Immortal Firelands.",
   "mine_rpg.firelands.heat_warning": "The Firelands heat has ignited you. Wear all four Infernal armor pieces for protection.",
-  "mine_rpg.firelands.discovery_reward": "First Firelands exploration reward: XP %s / gold %s"
+  "mine_rpg.firelands.discovery_reward": "First Firelands exploration reward: XP %s / gold %s",
+  "mine_rpg.firelands.discovery": "Immortal Firelands",
+  "mine_rpg.firelands.discovery_desc": "You have reached the Immortal Firelands for the first time."
 }

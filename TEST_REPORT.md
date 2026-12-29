@@ -173,4 +173,6 @@
 ## 불멸의 화염 지대 후속 (P12-06~08)
 - 성소 커밋 `0534585`: Forge build 52462590730 성공, disposable Forge server RCON smoke 52462590748 성공.
 - 열기 커밋 `0b31410`: Forge build 52462961385 성공, disposable Forge server RCON smoke 52462961404 성공.
-- P12-08 첫 도착 보상: Firelands 차원 진입 때 계정별 1회 XP 250/골드 100을 지급하고 Player persistent data로 중복을 막는 구현 추가 중. 정적 리소스 checker 및 `git diff --check` 통과; CI 미실행.
+- P12-08 첫 도착 보상: Firelands 차원 진입 때 계정별 1회 XP 250/골드 100을 지급하고 Player persistent data로 중복을 막음. Forge build 52463271999, disposable server RCON smoke 52463272059 성공.
+- P12-09 첫 입장 advancement 추가: 차원 변경 `to=mine_rpg:immortal_firelands` criterion, 한영 제목/설명. 최신 실행에서 정적 검사/Forge/RCON 결과 확인 필요. 실기 toast·죽음·재접속은 미검증.
+- P12-09 로컬 `./gradlew --no-daemon build`: 기본 Gradle 사용자 경로는 권한 거부, `/workspace/.gradle` 사용 시 Gradle 8.8 배포판 다운로드가 연결 거부. 승인된 네트워크 재시도도 동일; GitHub CI로 검증 예정.
