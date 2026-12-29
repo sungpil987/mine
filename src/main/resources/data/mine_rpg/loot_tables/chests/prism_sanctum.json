@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:prism_gem",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:mana_crystal",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:upgrade_stone",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
