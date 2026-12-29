@@ -97,3 +97,8 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - Lv25 및 숲의 수호자 업적, 정령 결정3/숲의 심장/막대로 왕국 열쇠 제작. 오버월드에서 우클릭, 왕국에서 열쇠 또는 /mine kingdom_return. 별도 저장 좌표와 기존 정령 귀환 호환. 전투 중 이동 금지/안전 지점 필요.
 - 폐허 평원/재의 숲, 고대 금속 광석 Y-48~16. /locate structure mine_rpg:royal_citadel 또는 mine_rpg:ruined_quarter (치트 테스트). 성채 제단으로 몰락한 왕 소환, 부채꼴 공격 회피. 왕관+고대 금속 주괴+막대 왕검, 폐허 연대기 최초 열람 보상. 실제 플레이 미검증.
 - 이전 성공 설치: https://github.com/sungpil987/mine/actions/runs/52454013728/artifacts/18115114817 . 신규 CI 대기.
+
+## 0.0.28-alpha 수정의 심연
+- Lv35 및 몰락한 왕 업적, 고대 금속 주괴3/망국의 왕관/막대로 심연의 열쇠. 오버월드에서 우클릭, 심연에서 열쇠 또는 /mine abyss_return. 내부 안전 위치 탐색, 독립 귀환 좌표.
+- 프리즘 동굴/마력의 심층, vanilla caves 기반 천장 동굴, 마력 결정 광석/발광 프리즘/자수정. /locate structure mine_rpg:prism_sanctum 또는 mine_rpg:crystal_cache (치트 테스트). 지하 입구는 채굴 필요할 수 있음. 제단에서 타이탄 소환. 표식 밖/고리 안쪽으로 회피.
+- 프리즘 지팡이: 프리즘 보석/핵/막대2 제작, 우클릭 조준 적 14블록, 기본 마법 피해12/마나16/CD4초/내구도1 소비. 실제 플레이 미검증. 이전 성공 설치 https://github.com/sungpil987/mine/actions/runs/52455293584/artifacts/18115659113 .

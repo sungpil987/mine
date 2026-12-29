@@ -27,7 +27,7 @@ public final class PrismTitan extends Monster{
         boolean phase=getHealth()<=getMaxHealth()*.5f;
         if(charge>0&&mark!=null){
             getNavigation().stop();double radius=pattern==0?(phase?5:3.5): (phase?9:7);
-            if(charge%5==0)for(int i=0;i<28;i++){double t=i*Math.PI/14;l.sendParticles(ParticleTypes.END_ROD,mark.x+Math.cos(t)*radius,mark.y+.15,mark.z+Math.sin(t)*radius,1,0,0,0,0);}
+            if(charge%5==0)for(int i=0;i<28;i++){double t=i*Math.PI/14;l.sendParticles(ParticleTypes.END_ROD,mark.x+Math.cos(t)*radius,mark.y+.15,mark.z+Math.sin(t)*radius,1,0,0,0,0);if(pattern==1)l.sendParticles(ParticleTypes.HAPPY_VILLAGER,mark.x+Math.cos(t)*3,mark.y+.15,mark.z+Math.sin(t)*3,1,0,0,0,0);}
             if(--charge==0){
                 for(var v:l.getEntitiesOfClass(Player.class,new net.minecraft.world.phys.AABB(mark,mark).inflate(radius,3,radius),p->!p.isCreative()&&!p.isSpectator()&&Math.abs(p.getY()-mark.y)<3&&p.position().distanceToSqr(mark)<=radius*radius&&hasLineOfSight(p))){
                     if(pattern==1&&v.position().distanceToSqr(mark)<9)continue;

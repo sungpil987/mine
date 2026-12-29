@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="mine_rpg"
-version="0.0.27-alpha"
+version="0.0.28-alpha"
 displayName="Mine RPG"
 description='''Single-player open-world RPG growth foundation (PHASE 01).'''
 authors="sungpil987"

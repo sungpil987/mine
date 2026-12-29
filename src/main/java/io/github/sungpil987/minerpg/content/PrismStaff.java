@@ -23,6 +23,7 @@ public final class PrismStaff extends Item{
         }
         if(target==null){sp.displayClientMessage(Component.translatable("mine_rpg.abyss.no_target"),true);return InteractionResultHolder.fail(s);}
         if(!g.spendMana(16)){sp.displayClientMessage(Component.translatable("mine_rpg.abyss.no_mana"),true);return InteractionResultHolder.fail(s);}
+        io.github.sungpil987.minerpg.network.GrowthNetwork.sync(sp);
         target.hurt(sp.damageSources().indirectMagic(sp,sp),12);
         var end=target.getEyePosition();for(int i=1;i<=20;i++){var v=a.lerp(end,i/20.0);sp.serverLevel().sendParticles(ParticleTypes.END_ROD,v.x,v.y,v.z,1,0,0,0,0);}
         sp.getCooldowns().addCooldown(this,80);s.hurtAndBreak(1,sp,e->e.broadcastBreakEvent(h));return InteractionResultHolder.consume(s);
