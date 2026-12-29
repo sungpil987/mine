@@ -49,7 +49,7 @@ public final class ClientEvents {
         RpgPalette.panel(g, x, y, w, 50);
         String line = Component.translatable("mine_rpg.ui.level_job", s.level(), Component.translatable(s.job().key())).getString();
         g.drawString(mc.font, mc.font.plainSubstrByWidth(line,w-10), x+5,y+5,RpgPalette.TEXT);
-        RpgPalette.bar(g,x+5,y+17,w-10,5,Progression.xpInLevel(s.xp()),Progression.xpRequired(s.level()));
+        RpgPalette.bar(g,x+5,y+17,w-10,5,s.levelXp(),s.requiredXp());
         RpgPalette.bar(g,x+5,y+24,w-10,5,s.mana(),s.maxMana(),RpgPalette.MANA);
         g.drawString(mc.font,Component.translatable("mine_rpg.ui.mana",s.mana(),s.maxMana()),x+5,y+31,RpgPalette.MUTED);
         String cd = Component.translatable("mine_rpg.ui.hud_skill", ClientKeys.SKILL.getTranslatedKeyMessage(), (ClientGrowth.remaining()+19)/20).getString();

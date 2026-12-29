@@ -21,6 +21,7 @@ import io.github.sungpil987.minerpg.player.GrowthCapability;
 import io.github.sungpil987.minerpg.player.GrowthEvents;
 import io.github.sungpil987.minerpg.player.PlayerGrowth;
 import io.github.sungpil987.minerpg.player.Progression;
+import io.github.sungpil987.minerpg.player.GrowthRules;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -66,7 +67,7 @@ public final class MineRpg {
             .then(jobCommands())
             .then(Commands.literal("skill").executes(context -> castJobSkill(context.getSource())))
             .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
-                .then(Commands.argument("amount", IntegerArgumentType.integer(1, Progression.maxXp()))
+                .then(Commands.argument("amount", IntegerArgumentType.integer(1, GrowthRules.MAX_TOTAL_XP))
                     .executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
                         int gained = GrowthEvents.grant(player, IntegerArgumentType.getInteger(context, "amount"));
@@ -179,8 +180,9 @@ public final class MineRpg {
             source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
             return 0;
         }
+        data.prepareRules(GrowthConfig.rules());
         source.sendSuccess(() -> Component.translatable("mine_rpg.growth.profile",
-            data.level(), Progression.xpInLevel(data.xp()), Progression.xpRequired(data.level()),
+            data.level(), data.levelXp(), data.requiredXp(),
             data.statPoints(), data.skillPoints()), false);
         return Command.SINGLE_SUCCESS;
     }

@@ -167,7 +167,7 @@ public final class GrowthChecks {
         require(!new GrowthRequest(GrowthRequest.CAST, 1).valid(), "cast extra argument");
         require(!new GrowthRequest(99, 0).valid(), "unknown action");
         boolean rejected = false;
-        try { new GrowthSnapshot(0, 99, 0, Job.NONE, 0, true, java.util.List.of(0,0,0,0,0,0), 0); }
+        try { new GrowthSnapshot(0, 99, 0, Job.NONE, 0, true, java.util.List.of(0,0,0,0,0,0), 0, 1, 0, 100, 0, 0); }
         catch (IllegalArgumentException expected) { rejected = true; }
         require(rejected, "impossible snapshot rejected");
         PlayerGrowth mana = new PlayerGrowth();
@@ -192,6 +192,32 @@ public final class GrowthChecks {
         require(CombatMath.critical(499,500) && !CombatMath.critical(500,500) && !CombatMath.critical(-1,500), "crit boundaries");
         require(Math.abs(CombatMath.damage(10,1.2F,true,150)-18) < .0001, "combined damage");
         require(GrowthSnapshot.capture(mana,400).mana() == 4, "mana snapshot");
-        System.out.println("Mine RPG growth, stat, activity, job, rarity, network and combat regression checks passed");
+        GrowthRules fast = new GrowthRules(10, 5, 8, 2), slow = new GrowthRules(1000, 100, 1, 0);
+        PlayerGrowth custom = new PlayerGrowth();
+        custom.grantXp(10, fast);
+        require(custom.level() == 2 && custom.statPoints() == 8 && custom.skillPoints() == 2, "configured reward");
+        require(custom.invest(Stat.STRENGTH, 3), "configured investment");
+        custom.grantXp(5, fast);
+        custom.prepareRules(slow);
+        require(custom.levelXp() == 5 && custom.requiredXp() == 15, "lock occupied level");
+        custom.grantXp(10, slow);
+        require(custom.level() == 3 && custom.requiredXp() == 1200 && custom.statPoints() == 6
+            && custom.earnedStats() == 9 && custom.skillPoints() == 2, "new rules only future rewards");
+        PlayerGrowth configuredCopy = new PlayerGrowth();
+        configuredCopy.copyFrom(custom);
+        require(configuredCopy.save().equals(custom.save()) && configuredCopy.stat(Stat.STRENGTH) == 3, "configured roundtrip");
+        require(GrowthSnapshot.capture(configuredCopy, 0).level() == 3, "explicit server level");
+        CompoundTag oldV5 = mana.save(); oldV5.putInt("schema_version",5);
+        configuredCopy.load(oldV5);
+        require(configuredCopy.level() == mana.level() && configuredCopy.mana() == mana.mana()
+            && configuredCopy.statPoints() == mana.statPoints(), "v5 migration");
+        GrowthRules max = new GrowthRules(10000,1000,20,10);
+        PlayerGrowth high = new PlayerGrowth();
+        high.grantXp(Integer.MAX_VALUE,max);
+        require(high.level() == 100 && high.earnedStats() == 1980 && high.earnedSkills() == 990
+            && high.xp() <= GrowthRules.MAX_TOTAL_XP, "maximum configured rules");
+        require(high.grantXp(1,fast) == 0, "configured cap");
+        require(GrowthSnapshot.capture(high,0).statPoints() == 1980, "larger point snapshot");
+        System.out.println("Mine RPG all growth, combat and configurable progression regression checks passed");
     }
 }

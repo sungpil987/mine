@@ -7,8 +7,9 @@ import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 5;
+    public static final int SCHEMA = 6;
     private int xp, statPoints, skillPoints;
+    private int level = 1, levelXp, requiredXp = 100, earnedStats, earnedSkills;
     private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
     private Job job = Job.NONE;
@@ -17,7 +18,16 @@ public final class PlayerGrowth {
     private final ActivityBudget activityBudget = new ActivityBudget();
 
     public int xp() { return xp; }
-    public int level() { return Progression.levelFor(xp); }
+    public int level() { return level; }
+    public int levelXp() { return levelXp; }
+    public int requiredXp() { return requiredXp; }
+    public int earnedStats() { return earnedStats; }
+    public int earnedSkills() { return earnedSkills; }
+
+    /** Only an empty level may adopt a changed requirement. */
+    public void prepareRules(GrowthRules rules) {
+        if (writable() && levelXp == 0) requiredXp = rules.required(level);
+    }
     public int statPoints() { return statPoints; }
     public int skillPoints() { return skillPoints; }
     public boolean writable() { return futureData == null; }
@@ -68,13 +78,27 @@ public final class PlayerGrowth {
         return true;
     }
 
-    public int grantXp(int amount) {
-        if (amount <= 0 || !writable()) return 0;
-        int oldXp = xp, oldLevel = level();
-        xp = Progression.clampXp((long) xp + amount);
-        int gained = level() - oldLevel;
-        statPoints += gained * Progression.STAT_POINTS_PER_LEVEL;
-        skillPoints += gained * Progression.SKILL_POINTS_PER_LEVEL;
+    public int grantXp(int amount) { return grantXp(amount, GrowthRules.DEFAULT); }
+
+    public int grantXp(int amount, GrowthRules rules) {
+        if (amount <= 0 || !writable() || level >= Progression.MAX_LEVEL) return 0;
+        prepareRules(rules);
+        int oldXp = xp;
+        while (amount > 0 && level < Progression.MAX_LEVEL) {
+            int gain = Math.min(amount, requiredXp - levelXp);
+            xp += gain;
+            levelXp += gain;
+            amount -= gain;
+            if (levelXp == requiredXp) {
+                level++;
+                levelXp = 0;
+                requiredXp = rules.required(level);
+                earnedStats += rules.statReward();
+                earnedSkills += rules.skillReward();
+                statPoints += rules.statReward();
+                skillPoints += rules.skillReward();
+            }
+        }
         return xp - oldXp;
     }
 
@@ -83,6 +107,11 @@ public final class PlayerGrowth {
         CompoundTag tag = new CompoundTag();
         tag.putInt("schema_version", SCHEMA);
         tag.putInt("xp", xp);
+        tag.putInt("level", level);
+        tag.putInt("level_xp", levelXp);
+        tag.putInt("required_xp", requiredXp);
+        tag.putInt("earned_stats", earnedStats);
+        tag.putInt("earned_skills", earnedSkills);
         tag.putInt("stat_points", statPoints);
         tag.putInt("skill_points", skillPoints);
         CompoundTag ranks = new CompoundTag();
@@ -97,6 +126,7 @@ public final class PlayerGrowth {
 
     public void load(CompoundTag tag) {
         stats.clear();
+        level = 1; levelXp = earnedStats = earnedSkills = 0; requiredXp = 100;
         job = Job.NONE;
         jobSkillReadyAt = 0;
         mana = 0;
@@ -107,9 +137,23 @@ public final class PlayerGrowth {
             return;
         }
         futureData = null;
-        xp = Progression.clampXp(tag.getLong("xp"));
-        int earned = level() - 1;
-        int budget = earned * Progression.STAT_POINTS_PER_LEVEL;
+        if (tag.getInt("schema_version") >= 6) {
+            level = GrowthRules.bounded(tag.getLong("level"), 1, Progression.MAX_LEVEL);
+            requiredXp = level == Progression.MAX_LEVEL ? 0 : GrowthRules.bounded(tag.getLong("required_xp"), 1, GrowthRules.MAX_REQUIREMENT);
+            levelXp = requiredXp == 0 ? 0 : GrowthRules.bounded(tag.getLong("level_xp"), 0, requiredXp - 1);
+            xp = GrowthRules.bounded(tag.getLong("xp"), level - 1 + levelXp,
+                (level - 1) * GrowthRules.MAX_REQUIREMENT + levelXp);
+            earnedStats = GrowthRules.bounded(tag.getLong("earned_stats"), 0, (level - 1) * GrowthRules.MAX_STAT_REWARD);
+            earnedSkills = GrowthRules.bounded(tag.getLong("earned_skills"), 0, (level - 1) * GrowthRules.MAX_SKILL_REWARD);
+        } else {
+            xp = Progression.clampXp(tag.getLong("xp"));
+            level = Progression.levelFor(xp);
+            levelXp = Progression.xpInLevel(xp);
+            requiredXp = Progression.xpRequired(level);
+            earnedStats = (level - 1) * Progression.STAT_POINTS_PER_LEVEL;
+            earnedSkills = (level - 1) * Progression.SKILL_POINTS_PER_LEVEL;
+        }
+        int budget = earnedStats;
         if (tag.getInt("schema_version") >= 2) {
             CompoundTag ranks = tag.getCompound("stats");
             for (Stat stat : Stat.values()) {
@@ -127,7 +171,7 @@ public final class PlayerGrowth {
         mana = tag.getInt("schema_version") >= 5 && tag.contains("mana", Tag.TAG_ANY_NUMERIC)
             ? (int)Math.max(0L, Math.min((long)maxMana(), tag.getLong("mana"))) : maxMana();
         statPoints = boundedPoints(tag, "stat_points", budget);
-        skillPoints = boundedPoints(tag, "skill_points", earned * Progression.SKILL_POINTS_PER_LEVEL);
+        skillPoints = boundedPoints(tag, "skill_points", earnedSkills);
     }
 
     private static int boundedPoints(CompoundTag tag, String key, int maximum) {
