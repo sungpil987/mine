@@ -4,6 +4,7 @@ import io.github.sungpil987.minerpg.MineRpg;
 import io.github.sungpil987.minerpg.config.GrowthConfig;
 import io.github.sungpil987.minerpg.player.*;
 import io.github.sungpil987.minerpg.storage.*;
+import io.github.sungpil987.minerpg.adventure.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +18,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "8";
+    private static final String PROTOCOL = "9";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -41,6 +42,9 @@ public final class GrowthNetwork {
                 var ctx=context.get();ctx.setPacketHandled(true);var player=ctx.getSender();
                 if(player!=null)CHANNEL.send(PacketDistributor.PLAYER.with(()->player),WarehouseTransfers.transfer(player,request));
             }).add();
+        CHANNEL.messageBuilder(QuestSnapshot.class,4,NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(QuestSnapshot::encode).decoder(QuestSnapshot::decode)
+            .consumerMainThread((value,context)->{QuestSnapshot.accept(value);context.get().setPacketHandled(true);}).add();
     }
 
     public static void sync(ServerPlayer player) {
@@ -66,6 +70,10 @@ public final class GrowthNetwork {
         if (request.action() == GrowthRequest.REFRESH) { sync(player); return; }
         if(request.action()==GrowthRequest.WAREHOUSE){
             CHANNEL.send(PacketDistributor.PLAYER.with(()->player),WarehouseScan.scan(player));return;
+        }
+        if(request.action()==GrowthRequest.QUEST_VIEW||request.action()==GrowthRequest.QUEST_CLAIM){
+            if(request.action()==GrowthRequest.QUEST_CLAIM)QuestEvents.claim(player,QuestEvents.Quest.values()[request.argument()]);
+            CHANNEL.send(PacketDistributor.PLAYER.with(()->player),QuestEvents.snapshot(player));return;
         }
         if (!ActivityEvents.eligible(player) || !player.isAlive()) return;
         if(request.action()==GrowthRequest.TOOL){io.github.sungpil987.minerpg.utility.SurvivalEvents.tool(player);return;}

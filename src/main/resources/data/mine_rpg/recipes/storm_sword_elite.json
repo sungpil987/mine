@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C",
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": {
+      "item": "mine_rpg:stormcrystal"
+    },
+    "S": {
+      "item": "mine_rpg:elite_shard"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:storm_sword",
+    "count": 1
+  }
+}

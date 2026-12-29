@@ -117,3 +117,29 @@ for item in ("adventurer_bag","return_stone"):
     for lang in ("ko_kr","en_us"):
         assert "item.mine_rpg."+item in json.loads((assets / "lang" / (lang+".json")).read_text(encoding="utf-8"))
 print("Adventure item resource checks passed")
+
+for ore in ("stormcrystal_ore","shadowstone_ore"):
+    png_check(assets / "textures/block" / (ore+".png"),16,16)
+    for p in (assets / "blockstates",assets / "models/block",assets / "models/item",data / "loot_tables/blocks",
+              data / "worldgen/configured_feature",data / "worldgen/placed_feature",data / "forge/biome_modifier"):
+        assert (p / (ore+".json")).is_file()
+for item in ("raw_stormcrystal","raw_shadowstone","stormcrystal","shadowstone_ingot","elite_shard","dune_scale","wraith_essence","storm_sword","shadow_dagger"):
+    png_check(assets / "textures/item" / (item+".png"),16,16)
+    assert (assets / "models/item" / (item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets / "lang" / (lang+".json")).read_text(encoding="utf-8"))
+for mob in ("dune_hunter","cave_wraith"):
+    png_check(assets / "textures/entity" / (mob+".png"),64,64)
+    assert (data / "forge/biome_modifier" / (mob+".json")).is_file()
+    assert (data / "loot_tables/entities" / (mob+".json")).is_file()
+tower=read_nbt(data / "structures/desert_watchtower.nbt")
+assert tower["size"]==[9,10,9] and tower["DataVersion"]==3465
+assert len(tower["blocks"])==810 and len({tuple(b["pos"]) for b in tower["blocks"]})==810
+for b in tower["blocks"]:
+    assert all(0<=v<s for v,s in zip(b["pos"],tower["size"]))
+    assert 0<=b["state"]<len(tower["palette"])
+assert any(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/desert_watchtower" for b in tower["blocks"])
+assert sum(tower["palette"][b["state"]]["Name"]=="minecraft:ladder" for b in tower["blocks"])==7
+for item in ("storm_sword","shadow_dagger"):
+    assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
+print("Elite expansion JSON, texture and tower NBT checks passed")

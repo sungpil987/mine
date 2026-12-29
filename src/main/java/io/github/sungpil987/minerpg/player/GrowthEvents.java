@@ -47,7 +47,8 @@ public final class GrowthEvents {
         if (!ActivityEvents.eligible(player)) return;
         int amount = Math.max(5, Math.min(50, Math.round(event.getEntity().getMaxHealth() / 2.0F)));
         player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
-            int reward = (int) Math.round(Stat.monsterXp(amount, data.stat(Stat.INTELLIGENCE))
+            int bonus=io.github.sungpil987.minerpg.content.EliteTrait.valid(event.getEntity().getPersistentData().getInt("mine_rpg_elite"))?25:0;
+            int reward = (int) Math.round(Stat.monsterXp(amount+bonus, data.stat(Stat.INTELLIGENCE))
                 * GrowthConfig.reward(Activity.COMBAT) / 100.0);
             ActivityEvents.award(player, Activity.COMBAT, reward);
         });

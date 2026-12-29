@@ -56,6 +56,25 @@ public final class FrontierContent {
     private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(ForgeRegistries.MENU_TYPES,MineRpg.MOD_ID);
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.adventure.BagMenu>> BAG_MENU=MENUS.register("adventurer_bag",
         ()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.adventure.BagMenu::new));
+    public static final RegistryObject<Block> STORM_ORE=BLOCKS.register("stormcrystal_ore",()->new Block(BlockBehaviour.Properties.of().strength(4f,5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final RegistryObject<Block> SHADOW_ORE=BLOCKS.register("shadowstone_ore",()->new Block(BlockBehaviour.Properties.of().strength(5f,6f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final RegistryObject<Item> STORM_BLOCK=ITEMS.register("stormcrystal_ore",()->new BlockItem(STORM_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> SHADOW_BLOCK=ITEMS.register("shadowstone_ore",()->new BlockItem(SHADOW_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> STORM_RAW=ITEMS.register("raw_stormcrystal",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SHADOW_RAW=ITEMS.register("raw_shadowstone",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STORM_CRYSTAL=ITEMS.register("stormcrystal",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SHADOW_INGOT=ITEMS.register("shadowstone_ingot",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ELITE_SHARD=ITEMS.register("elite_shard",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> DUNE_SCALE=ITEMS.register("dune_scale",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> WRAITH_ESSENCE=ITEMS.register("wraith_essence",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STORM_SWORD=ITEMS.register("storm_sword",()->new RelicBlade(false));
+    public static final RegistryObject<Item> SHADOW_DAGGER=ITEMS.register("shadow_dagger",()->new RelicBlade(true));
+    public static final RegistryObject<EntityType<DuneHunter>> DUNE_HUNTER=ENTITIES.register("dune_hunter",()->EntityType.Builder.of(DuneHunter::new,MobCategory.MONSTER)
+        .sized(.7f,1.95f).clientTrackingRange(8).build("mine_rpg:dune_hunter"));
+    public static final RegistryObject<EntityType<CaveWraith>> CAVE_WRAITH=ENTITIES.register("cave_wraith",()->EntityType.Builder.of(CaveWraith::new,MobCategory.MONSTER)
+        .sized(.6f,1.8f).clientTrackingRange(8).build("mine_rpg:cave_wraith"));
+    public static final RegistryObject<Item> DUNE_EGG=ITEMS.register("dune_hunter_spawn_egg",()->new ForgeSpawnEggItem(DUNE_HUNTER,0x9d7540,0x465e42,new Item.Properties()));
+    public static final RegistryObject<Item> WRAITH_EGG=ITEMS.register("cave_wraith_spawn_egg",()->new ForgeSpawnEggItem(CAVE_WRAITH,0x28213b,0xa467ce,new Item.Properties()));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -64,8 +83,10 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
-        e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
+        e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(DUNE_HUNTER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(CAVE_WRAITH.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
 }

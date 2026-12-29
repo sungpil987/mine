@@ -110,3 +110,8 @@
 - PR #18 build success (52442313351), server smoke success (52442313393), main 2e6dc30; artifact 18112057034. 실제 클라이언트/자연 생성/보스 전투는 여전히 미검증.
 - 신규 회귀 검사: TravelData NBT roundtrip/미래 스키마/쿨다운, QuestMath 진행 범위/수령 guard, PNG/레시피. 새 CI 미확인.
 - BagMenu 실제 저장/인벤토리 조작/클릭/shift/drag/number swap/죽음/복제·손실/재접속 및 화면 검증 미실행. 플레이어 소유 공유 보관함, 가방 아이템이 여러 개여도 18칸 하나, vanilla 일반 아이템만 입고, shulker/bundle/잠금/ForgeCaps/컨테이너 NBT 제외. 가방 내용은 사망 후 보존 설계. 기존 손상/미래 schema는 메뉴 열기 거부. 귀환은 같은 차원, 기록된 청크 로드, 안전한 착지 확인, 전투 10초/근처 적 검사, 쿨다운60초; 차원간 귀환 및 지형 안전 보장 실기 미검증. 사망 위치는 좌표 기록만, 바닐라 드롭 동작 유지. 퀘스트는 자동 카운트 3종, 명령으로 1회 XP 수령, UI/NPC 미구현. 월드 백업 권장.
+
+## 엘리트의 시대 0.0.20-alpha
+- PR #19 build success (52443225890), server smoke success (52443225875), main 0ee5eaa; artifact 18111228091.
+- 새 회귀 검사: 엘리트 mask/조합 범위, 퀘스트 패킷 인덱스/snapshot 행 제한, JSON/PNG/NBT 감시탑 좌표·사다리·보물. 신규 CI 미확인.
+- 실제 엘리트 spawn 확률/특성/장비/XP 및 재접속, customName과 despawn, 모델/UV, 몬스터 자연 스폰, 광석/감시탑 생성, 무기 공격 효과, 퀘스트 UI·보상 수령/재접속/사망 보존 미검증. 엘리트 자연 스폰 6% 고정, 그 중 15% 두 특성, 기존 보스 제외. 전용 보스바/설정/네메시스 없음. 흡혈은 실제 최종 피해량이 아니라 LivingHurtEvent 피해 기준. 폭풍검의 주변 공격은 playerAttack 기반이며 진짜 번개 엔티티를 소환하지 않음. 단검은 40틱 회복 제한. 서버 smoke는 플레이 검증이 아님. 새 월드 권장.

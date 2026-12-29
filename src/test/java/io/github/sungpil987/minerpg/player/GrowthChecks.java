@@ -321,6 +321,24 @@ public final class GrowthChecks {
         require(io.github.sungpil987.minerpg.adventure.QuestMath.claimable(5,5,false)
             &&!io.github.sungpil987.minerpg.adventure.QuestMath.claimable(5,5,true)
             &&!io.github.sungpil987.minerpg.adventure.QuestMath.claimable(4,5,false),"quest claim guard");
-        System.out.println("Mine RPG growth, UI, storage, utility and adventure checks passed");
+        require(io.github.sungpil987.minerpg.content.EliteTrait.valid(1)
+            &&io.github.sungpil987.minerpg.content.EliteTrait.valid(129)
+            &&!io.github.sungpil987.minerpg.content.EliteTrait.valid(0)
+            &&!io.github.sungpil987.minerpg.content.EliteTrait.valid(7)
+            &&!io.github.sungpil987.minerpg.content.EliteTrait.valid(256),"elite trait mask bounds");
+        require(io.github.sungpil987.minerpg.content.EliteTrait.mask(2,5)==36,"elite distinct traits");
+        require(new GrowthRequest(GrowthRequest.QUEST_VIEW,0).valid()
+            &&new GrowthRequest(GrowthRequest.QUEST_CLAIM,5).valid()
+            &&!new GrowthRequest(GrowthRequest.QUEST_CLAIM,6).valid(),"quest packet bounds");
+        var questRows=java.util.List.of(new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(5,true),
+            new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(2,false),new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(0,false),
+            new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(3,false),new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(0,false),
+            new io.github.sungpil987.minerpg.adventure.QuestSnapshot.Row(5,true));
+        require(new io.github.sungpil987.minerpg.adventure.QuestSnapshot(true,questRows).rows().size()==6,"quest snapshot size");
+        boolean badQuest=false;
+        try {new io.github.sungpil987.minerpg.adventure.QuestSnapshot(true,java.util.List.of());}
+        catch(IllegalArgumentException expected){badQuest=true;}
+        require(badQuest,"reject incomplete quest snapshot");
+        System.out.println("Mine RPG growth, UI, storage, adventure and elite checks passed");
     }
 }
