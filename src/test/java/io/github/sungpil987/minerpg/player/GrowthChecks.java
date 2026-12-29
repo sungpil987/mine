@@ -285,6 +285,14 @@ public final class GrowthChecks {
         try { new io.github.sungpil987.minerpg.storage.WarehouseSnapshot(0,33,false,java.util.List.of(row)); }
         catch(IllegalArgumentException expected){badWarehouse=true;}
         require(badWarehouse,"warehouse limits");
-        System.out.println("Mine RPG growth, combat, progression, menu, HUD, inventory, lock and warehouse checks passed");
+        require(io.github.sungpil987.minerpg.storage.TransferMath.fits(64,30,20,64,true,true),"partial plain merge");
+        require(!io.github.sungpil987.minerpg.storage.TransferMath.fits(64,50,20,64,true,true),"reject insufficient capacity");
+        require(!io.github.sungpil987.minerpg.storage.TransferMath.fits(8,0,2,64,false,false),"reject protected split");
+        require(io.github.sungpil987.minerpg.storage.TransferMath.fits(1,0,1,1,false,false),"whole custom stack");
+        require(!io.github.sungpil987.minerpg.storage.TransferMath.fits(1,1,1,64,false,false),"reject custom merge");
+        require(new io.github.sungpil987.minerpg.storage.TransferRequest(1,true,31,64).valid()
+            &&!new io.github.sungpil987.minerpg.storage.TransferRequest(1,true,32,1).valid()
+            &&!new io.github.sungpil987.minerpg.storage.TransferRequest(0,false,0,1).valid(),"transfer bounds");
+        System.out.println("Mine RPG all growth, UI, inventory and warehouse transfer checks passed");
     }
 }
