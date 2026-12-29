@@ -1,0 +1,30 @@
+{
+  "parent": "mine_rpg:frontier/root",
+  "display": {
+    "icon": {
+      "item": "mine_rpg:ruin_sigil"
+    },
+    "title": {
+      "translate": "advancements.mine_rpg.frontier.shrine.title"
+    },
+    "description": {
+      "translate": "advancements.mine_rpg.frontier.shrine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "goal": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "mine_rpg:forgotten_shrine"
+          }
+        }
+      }
+    }
+  }
+}

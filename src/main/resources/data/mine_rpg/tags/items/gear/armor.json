@@ -25,6 +25,10 @@
     "minecraft:netherite_chestplate",
     "minecraft:netherite_leggings",
     "minecraft:netherite_boots",
-    "minecraft:turtle_helmet"
+    "minecraft:turtle_helmet",
+    "mine_rpg:frostsilver_helmet",
+    "mine_rpg:frostsilver_chestplate",
+    "mine_rpg:frostsilver_leggings",
+    "mine_rpg:frostsilver_boots"
   ]
 }

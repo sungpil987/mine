@@ -3,32 +3,32 @@
 현재 완전 검증 콘텐츠 0. 아래 실제 열은 완성 콘텐츠만 집계하며, 코드 등록/리소스 연결 수는 별도 기록. 초기 직업 3종 및 기본 스킬 6개는 코드 구현(미검증), 아래 실제 열은 완성 콘텐츠 수만 기록. 아래는 원문 목표, 실제 개별 등록 ID는 구현 시 부여하며 영구 유지한다.
 | 분류 ID | 콘텐츠 | 목표 | 실제 | 상태 |
 |---|---|---|---:|---|
-| CAT-001 | 신규 몬스터 | 100종 이상 | 0 | PARTIAL (등록 1) |
+| CAT-001 | 신규 몬스터 | 100종 이상 | 0 | PARTIAL (등록 2; 보스 별도) |
 | CAT-002 | 신규 동물 및 중립 생물 | 30종 이상 | 0 | TODO |
 | CAT-003 | 필드 엘리트 특성 | 30종 이상 | 0 | TODO |
-| CAT-004 | 지역별 보스 | 20종 이상 | 0 | TODO |
+| CAT-004 | 지역별 보스 | 20종 이상 | 0 | PARTIAL (등록 1) |
 | CAT-005 | 엔더 드래곤 이후 엔드게임 보스 | 5종 | 0 | TODO |
 | CAT-006 | 신규 광물 및 결정 | 40종 이상 | 0 | PARTIAL (등록 2) |
-| CAT-007 | 신규 무기 | 150종 이상 | 0 | PARTIAL (등록 2) |
-| CAT-008 | 신규 방어구 세트 | 40세트 이상 | 0 | TODO |
+| CAT-007 | 신규 무기 | 150종 이상 | 0 | PARTIAL (등록 3) |
+| CAT-008 | 신규 방어구 세트 | 40세트 이상 | 0 | PARTIAL (등록 1, 4부위) |
 | CAT-009 | 신규 장신구 | 60종 이상 | 0 | TODO |
 | CAT-010 | 고대 유물 | 50종 이상 | 0 | TODO |
 | CAT-011 | 신규 도구 | 40종 이상 | 0 | PARTIAL (등록 1) |
-| CAT-012 | 신규 재료 및 소비 아이템 | 200종 이상 | 0 | PARTIAL (등록 5) |
+| CAT-012 | 신규 재료 및 소비 아이템 | 200종 이상 | 0 | PARTIAL (등록 8) |
 | CAT-013 | 신규 작물 | 40종 이상 | 0 | TODO |
 | CAT-014 | 신규 물고기 | 80종 이상 | 0 | TODO |
 | CAT-015 | 신규 음식 | 80종 이상 | 0 | TODO |
 | CAT-016 | 신규 물약 및 비약 | 40종 이상 | 0 | TODO |
 | CAT-017 | 신규 바이옴 | 30종 이상 | 0 | TODO |
 | CAT-018 | 신규 차원 | 8개 이상 | 0 | TODO |
-| CAT-019 | 신규 구조물 및 유적 | 80종 이상 | 0 | TODO |
+| CAT-019 | 신규 구조물 및 유적 | 80종 이상 | 0 | PARTIAL (등록 1) |
 | CAT-020 | 던전 테마 | 20종 이상 | 0 | TODO |
 | CAT-021 | 던전 방 및 구조물 모듈 | 100종 이상 | 0 | TODO |
 | CAT-022 | 기본 직업 | 10종 이상 | 0 | PARTIAL (초기 3종) |
 | CAT-023 | 상위 전직 | 20종 이상 | 0 | TODO |
 | CAT-024 | 액티브 및 패시브 스킬 | 150종 이상 | 0 | PARTIAL (기본 6개) |
 | CAT-025 | 숨겨진 특성 | 50종 이상 | 0 | TODO |
-| CAT-026 | 업적 및 칭호 | 150종 이상 | 0 | TODO |
+| CAT-026 | 업적 및 칭호 | 150종 이상 | 0 | PARTIAL (advancement 4) |
 | CAT-027 | 건축 설계도 | 100종 이상 | 0 | TODO |
 | CAT-028 | 펫 및 길들일 수 있는 생물 | 40종 이상 | 0 | TODO |
 | CAT-029 | 월드 이벤트 | 20종 이상 | 0 | TODO |
@@ -83,3 +83,12 @@
 | mine_rpg:frostsilver_pickaxe | 서리은 주괴3+막대2, 다이아급 도구 |
 | mine_rpg:frost_revenant | 눈 지역 자연 생성, HP28, 공격5, 방어3, 둔화 I 4초, 화염 피해 1.5배 |
 | mine_rpg:frost_revenant_spawn_egg | 크리에이티브 테스트 전용 |
+
+## 신전 확장 0.0.18-alpha (CI/실기 미검증)
+- mine_rpg:ash_crawler: 네더, 벽타기, 독, 화염 면역, 동결 약점, ash_fang 드롭.
+- mine_rpg:ruin_guardian: 인장 소환, HP140, 방어7, 2단계 광역 공격, guardian_heart 보상.
+- mine_rpg:forgotten_shrine: 자연 생성 13×7×11 신전, 보물 상자 및 제단.
+- mine_rpg:ruin_sigil: 상자 또는 잿불 송곳니+서리의 핵+잿불석 주괴 제작, 조각된 석재 벽돌 제단 사용.
+- mine_rpg:guardian_axe: 심장1+서리은 주괴2+막대2, 나약함 I 5초.
+- mine_rpg:frostsilver_helmet/chestplate/leggings/boots: 풀세트 신속 I 및 동결 틱 초기화.
+- mine_rpg:frontier/root, ash, shrine, guardian: advancement 4개.

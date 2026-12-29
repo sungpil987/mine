@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    " R ",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "mine_rpg:ash_fang"
+    },
+    "R": {
+      "item": "mine_rpg:rime_core"
+    },
+    "E": {
+      "item": "mine_rpg:emberstone_ingot"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:ruin_sigil",
+    "count": 1
+  }
+}

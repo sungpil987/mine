@@ -37,6 +37,20 @@ public final class FrontierContent {
     public static final RegistryObject<EntityType<FrostRevenant>> REVENANT=ENTITIES.register("frost_revenant",()->EntityType.Builder.of(FrostRevenant::new,MobCategory.MONSTER)
         .sized(.68f,2.05f).clientTrackingRange(8).build("mine_rpg:frost_revenant"));
     public static final RegistryObject<Item> REVENANT_EGG=ITEMS.register("frost_revenant_spawn_egg",()->new ForgeSpawnEggItem(REVENANT,0x253344,0x91e8f7,new Item.Properties()));
+    public static final RegistryObject<Item> ASH_FANG=ITEMS.register("ash_fang",()->new Item(new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> GUARDIAN_HEART=ITEMS.register("guardian_heart",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> RUIN_SIGIL=ITEMS.register("ruin_sigil",()->new GuardianSigil());
+    public static final RegistryObject<Item> GUARDIAN_AXE=ITEMS.register("guardian_axe",()->new GuardianAxe());
+    public static final RegistryObject<Item> FROST_HELMET=ITEMS.register("frostsilver_helmet",()->new ArmorItem(FrontierArmor.FROSTSILVER,ArmorItem.Type.HELMET,new Item.Properties()));
+    public static final RegistryObject<Item> FROST_CHEST=ITEMS.register("frostsilver_chestplate",()->new ArmorItem(FrontierArmor.FROSTSILVER,ArmorItem.Type.CHESTPLATE,new Item.Properties()));
+    public static final RegistryObject<Item> FROST_LEGS=ITEMS.register("frostsilver_leggings",()->new ArmorItem(FrontierArmor.FROSTSILVER,ArmorItem.Type.LEGGINGS,new Item.Properties()));
+    public static final RegistryObject<Item> FROST_BOOTS=ITEMS.register("frostsilver_boots",()->new ArmorItem(FrontierArmor.FROSTSILVER,ArmorItem.Type.BOOTS,new Item.Properties()));
+    public static final RegistryObject<EntityType<AshCrawler>> CRAWLER=ENTITIES.register("ash_crawler",()->EntityType.Builder.of(AshCrawler::new,MobCategory.MONSTER)
+        .sized(1.45f,.72f).fireImmune().clientTrackingRange(8).build("mine_rpg:ash_crawler"));
+    public static final RegistryObject<EntityType<RuinGuardian>> GUARDIAN=ENTITIES.register("ruin_guardian",()->EntityType.Builder.of(RuinGuardian::new,MobCategory.MONSTER)
+        .sized(1.35f,2.9f).clientTrackingRange(10).build("mine_rpg:ruin_guardian"));
+    public static final RegistryObject<Item> CRAWLER_EGG=ITEMS.register("ash_crawler_spawn_egg",()->new ForgeSpawnEggItem(CRAWLER,0x3a2429,0xffa047,new Item.Properties()));
+    public static final RegistryObject<Item> GUARDIAN_EGG=ITEMS.register("ruin_guardian_spawn_egg",()->new ForgeSpawnEggItem(GUARDIAN,0x4c514d,0xd9b76b,new Item.Properties()));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -45,7 +59,8 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
-        Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
+        Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
 }

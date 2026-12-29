@@ -1,0 +1,31 @@
+{
+  "parent": "mine_rpg:frontier/root",
+  "display": {
+    "icon": {
+      "item": "mine_rpg:guardian_heart"
+    },
+    "title": {
+      "translate": "advancements.mine_rpg.frontier.guardian.title"
+    },
+    "description": {
+      "translate": "advancements.mine_rpg.frontier.guardian.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "goal": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "mine_rpg:ruin_guardian"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

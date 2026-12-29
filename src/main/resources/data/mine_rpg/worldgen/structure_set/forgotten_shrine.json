@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mine_rpg:forgotten_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 12,
+    "salt": 18274013
+  }
+}

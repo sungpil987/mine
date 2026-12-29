@@ -17,7 +17,16 @@ import net.minecraftforge.fml.common.Mod;
 public final class FrontierRenderers {
     private static final ModelLayerLocation LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"frost_revenant"),"main");
     private static final ResourceLocation TEXTURE=new ResourceLocation(MineRpg.MOD_ID,"textures/entity/frost_revenant.png");
+    private static final ModelLayerLocation GUARDIAN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"ruin_guardian"),"main");
+    private static final ResourceLocation GUARDIAN_TEXTURE=new ResourceLocation(MineRpg.MOD_ID,"textures/entity/ruin_guardian.png");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        e.registerLayerDefinition(GUARDIAN_LAYER,()->{
+            MeshDefinition mesh=HumanoidModel.createMesh(new CubeDeformation(.5f),0);
+            var root=mesh.getRoot();
+            root.getChild("body").addOrReplaceChild("core",CubeListBuilder.create().texOffs(0,48).addBox(-3,2,-4,6,7,2),PartPose.ZERO);
+            root.getChild("head").addOrReplaceChild("crest",CubeListBuilder.create().texOffs(24,48).addBox(-2,-13,-1,4,5,3),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
         e.registerLayerDefinition(LAYER,()->{
             MeshDefinition mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
             mesh.getRoot().getChild("head").addOrReplaceChild("ice_crown",CubeListBuilder.create()
@@ -26,7 +35,17 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);}
+    private static final class CrawlerRenderer extends MobRenderer<AshCrawler,net.minecraft.client.model.SpiderModel<AshCrawler>>{
+        private static final ResourceLocation TEX=new ResourceLocation(MineRpg.MOD_ID,"textures/entity/ash_crawler.png");
+        CrawlerRenderer(EntityRendererProvider.Context ctx){super(ctx,new net.minecraft.client.model.SpiderModel<>(ctx.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SPIDER)),.8f);}
+        @Override public ResourceLocation getTextureLocation(AshCrawler entity){return TEX;}
+    }
+    private static final class GuardianRenderer extends MobRenderer<RuinGuardian,HumanoidModel<RuinGuardian>>{
+        GuardianRenderer(EntityRendererProvider.Context ctx){super(ctx,new HumanoidModel<>(ctx.bakeLayer(GUARDIAN_LAYER)),.9f);}
+        @Override protected void scale(RuinGuardian entity,com.mojang.blaze3d.vertex.PoseStack pose,float tick){pose.scale(1.45f,1.45f,1.45f);}
+        @Override public ResourceLocation getTextureLocation(RuinGuardian entity){return GUARDIAN_TEXTURE;}
+    }
     private static final class Renderer extends MobRenderer<FrostRevenant,HumanoidModel<FrostRevenant>>{
         Renderer(EntityRendererProvider.Context ctx){super(ctx,new HumanoidModel<>(ctx.bakeLayer(LAYER)),.45f);}
         @Override public ResourceLocation getTextureLocation(FrostRevenant entity){return TEXTURE;}

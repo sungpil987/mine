@@ -100,3 +100,8 @@
 - 편의성 PR #16 CI success (52439956174), main 병합 921c234. artifact 18111241631 확인.
 - 신규 Python resource 검사: JSON syntax, PNG CRC/zlib/size, 필수 model/worldgen/loot/recipe/translation 경로 및 recipe ID. CI 미확인.
 - 실제 Forge 시작, 데이터팩 registry codec, 광석 신규 청크 생성, 드롭/행운/섬세한 손길, 제련/레시피, 아이템 수리/공격 효과, 망령 자연 스폰/AI/화염 약점/드롭/XP, 모델 UV/애니메이션 및 게임 실행 모두 미검증. 제작 장비에는 현재 등급 자동 부여 없음(등급 태그 등록, 드롭 시 적용). 다이아급 곡괭이의 초기 밸런스 검증 필요. 월드 백업 권장.
+
+## 잊혀진 신전 0.0.18-alpha
+- PR #17 CI success (52440856732), main 5c9096b; artifact 18111142422.
+- 신규 리소스 검사: JSON, PNG CRC/dimensions, gzip NBT root/size/palette/좌표/loot chest/altar. 별도 Forge development server smoke workflow 작성. 결과 미확인.
+- 신전 자연 생성/회전/loot, advancement codec, 보스 소환/중복/보스바/충격파/드롭, 갑옷 UV/풀세트, 거미 스폰/독/동결 약점, 공격 효과 및 레시피 실제 미검증. 인장은 모든 조각된 석재 벽돌에 사용 가능. 보스는 체력 절반 아래 충전 간격만 빨라짐. 신전은 새 청크 생성. 풀세트 해제 후 효과 최대 45틱. 기본 애니메이션/사운드 참조, 신규 독자 모션 후속. 새 테스트 월드 권장.
