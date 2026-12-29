@@ -23,8 +23,8 @@ public final class MarketScreen extends AbstractContainerScreen<MarketMenu>{
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();clearWidgets();
-        addRenderableWidget(Button.builder(tr("shop"),b->{page=0;init();}).bounds(leftPos+8,topPos+21,100,20).build());
-        addRenderableWidget(Button.builder(tr("forge"),b->{page=1;init();}).bounds(leftPos+112,topPos+21,112,20).build());
+        addRenderableWidget(Button.builder(tr("shop"),b->{send(MarketMenu.CANCEL);page=0;init();}).bounds(leftPos+8,topPos+21,100,20).build());
+        addRenderableWidget(Button.builder(tr("forge"),b->{send(MarketMenu.CANCEL);page=1;init();}).bounds(leftPos+112,topPos+21,112,20).build());
         action=addRenderableWidget(Button.builder(tr(page==0?"buy":"reforge"),b->send(page==0?MarketMenu.BUY+offer:MarketMenu.REFORGE)).bounds(leftPos+151,topPos+55,73,20).build());
         confirm=addRenderableWidget(Button.builder(tr(page==0?"sell":"prepare"),b->send(page==0?MarketMenu.SELL+sale:menu.pending()==1?MarketMenu.SALVAGE:MarketMenu.PREPARE)).bounds(leftPos+151,topPos+87,73,20).build());
         nextOffer=addRenderableWidget(Button.builder(Component.literal(">"),b->offer=(offer+1)%ForgeMarket.Offer.values().length).bounds(leftPos+123,topPos+55,23,20).build());

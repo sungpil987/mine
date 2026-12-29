@@ -12,7 +12,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkHooks;
 public final class MarketMenu extends AbstractContainerMenu{
-    public static final int REFORGE=0,PREPARE=1,SALVAGE=2,BUY=10,SELL=20;
+    public static final int REFORGE=0,PREPARE=1,SALVAGE=2,CANCEL=3,BUY=10,SELL=20;
     private int gold=-1,pending,level,held;
     private CompoundTag expected;private long expires,last=-100;private int expectedSlot=-1;
     public int gold(){return gold;}public int pending(){return pending;}public int level(){return level;}
@@ -37,13 +37,14 @@ public final class MarketMenu extends AbstractContainerMenu{
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
     @Override public void clicked(int slot,int button,ClickType type,Player p){
         clear();
-        if(type==ClickType.PICKUP_ALL||type==ClickType.QUICK_MOVE||type==ClickType.THROW)return;
+        if(type==ClickType.PICKUP_ALL||type==ClickType.QUICK_MOVE||type==ClickType.THROW||type==ClickType.QUICK_CRAFT)return;
         if(slot>=0&&slot<slots.size()&&ItemLocks.locked(slots.get(slot).getItem())||ItemLocks.locked(getCarried()))return;
         if(type==ClickType.SWAP&&((button>=0&&button<9&&ItemLocks.locked(p.getInventory().getItem(button)))||(button==40&&ItemLocks.locked(p.getOffhandItem()))))return;
         super.clicked(slot,button,type,p);
     }
     @Override public boolean clickMenuButton(Player player,int id){
         if(!(player instanceof ServerPlayer p)||p.containerMenu!=this||!stillValid(p)||!ActivityEvents.eligible(p)||!getCarried().isEmpty()||p.getInventory().selected!=held)return false;
+        if(id==CANCEL){clear();broadcastChanges();return true;}
         long now=JobSkills.now(p);if(now>=last&&now-last<8)return false;last=now;
         boolean success=false;
         if(id==PREPARE){clear();if(ForgeMarket.salvageable(p.getMainHandItem())){expected=p.getMainHandItem().save(new CompoundTag());expectedSlot=held;expires=now+200;success=true;}}

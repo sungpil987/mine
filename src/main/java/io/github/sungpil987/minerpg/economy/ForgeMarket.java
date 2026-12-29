@@ -12,7 +12,7 @@ public final class ForgeMarket {
     private ForgeMarket(){}
     public enum Offer {
         BREAD(5,1,()->Items.BREAD,4), TORCH(4,1,()->Items.TORCH,8), STONE(18,5,()->FrontierContent.UPGRADE_STONE.get(),1),
-        FROSTSILVER(14,5,()->FrontierContent.FROSTSILVER_INGOT.get(),1), STORM(22,10,()->FrontierContent.STORM_CRYSTAL.get(),1);
+        FROSTSILVER(14,5,()->FrontierContent.FROST_INGOT.get(),1), STORM(22,10,()->FrontierContent.STORM_CRYSTAL.get(),1);
         public final int price,level,count;private final Supplier<Item> item;
         Offer(int price,int level,Supplier<Item> item,int count){this.price=price;this.level=level;this.item=item;this.count=count;}
         public ItemStack stack(){return new ItemStack(item.get(),count);}
