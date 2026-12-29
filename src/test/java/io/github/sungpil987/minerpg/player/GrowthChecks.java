@@ -240,6 +240,21 @@ public final class GrowthChecks {
         require(customHud.with(2,999).scale()==150 && customHud.with(3,-1).opacity()==25,"HUD clamps");
         var brokenPrefs=new java.util.Properties();brokenPrefs.setProperty("scale","broken");
         require(io.github.sungpil987.minerpg.client.HudOptions.decode(brokenPrefs).scale()==100,"HUD malformed fallback");
-        System.out.println("Mine RPG growth, combat, progression, menu and HUD regression checks passed");
+        var stacks=java.util.List.of(
+            new io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<>("stone A","minecraft:stone",4,0,40,64,true),
+            new io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<>("stone B","minecraft:stone",4,0,40,64,true),
+            new io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<>("enchanted A","minecraft:iron_sword",0,2,1,1,false),
+            new io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<>("enchanted B","minecraft:iron_sword",0,5,1,1,false),
+            new io.github.sungpil987.minerpg.inventory.InventoryPlan.Entry<>("custom","mod:stone",4,0,50,64,false));
+        var sort=io.github.sungpil987.minerpg.inventory.InventoryPlan.plan(stacks,io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.CATEGORY);
+        require(sort.size()==5 && sort.get(0).value().equals("enchanted A") && sort.get(1).value().equals("enchanted B"),"stable protected stacks");
+        require(sort.get(2).count()==64 && sort.get(3).count()==16 && sort.get(4).count()==50,"bounded merge");
+        require(sort.stream().mapToInt(e->e.count()).sum()==132 && stacks.get(0).count()==40,"no loss and no input mutation");
+        var raritySort=io.github.sungpil987.minerpg.inventory.InventoryPlan.plan(stacks,io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.RARITY);
+        require(raritySort.get(0).rarity()==5,"rarity descending");
+        var countSort=io.github.sungpil987.minerpg.inventory.InventoryPlan.plan(stacks,io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.COUNT);
+        require(countSort.get(0).count()==64,"count descending");
+        require(new GrowthRequest(GrowthRequest.SORT,3).valid()&&!new GrowthRequest(GrowthRequest.SORT,4).valid(),"sort packet validation");
+        System.out.println("Mine RPG growth, combat, progression, menu, HUD and inventory regression checks passed");
     }
 }

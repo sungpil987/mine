@@ -75,6 +75,9 @@ public final class ProfileScreen extends Screen {
                 b.setTooltip(Tooltip.create(Component.translatable(job.descriptionKey())));
                 jobs.put(job,b);
             }
+        } else if(page==Page.GEAR) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.inventory.sort"),b ->
+                GrowthNetwork.request(GrowthRequest.SORT,0)).bounds(x+10,layout.footerY(),100,20).build());
         } else if(page==Page.SKILLS) {
             cast=addRenderableWidget(Button.builder(tr("cast"), b -> {
                 if(minecraft!=null && minecraft.player!=null) {

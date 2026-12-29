@@ -28,3 +28,5 @@
 - PHASE 02 ProfileScreen: Page enum 5개 탭, MenuLayout 순수 좌표 계산, vanilla InventoryScreen 모델 렌더러, 클라이언트 실제 장착 스택/동기화된 attribute 읽기. 직업 확인/스탯/스킬 동작은 기존 GrowthRequest를 사용, 스키마 6·protocol 3 변경 없음. 비클라이언트 코드에서 GUI 참조하지 않음.
 
 - HUD: 클라이언트 전용 HudOptions 순수 옵션/기하, HudPreferences 로컬 config/mine_rpg-hud.properties 버전 1 및 원자적 교체(지원 시), HudRenderer 실데이터 표시, HudSettingsScreen draft 저장/취소 및 HudPreviewScreen. 미래 설정 버전은 덮어쓰지 않음. 서버 성장 NBT v6/protocol 3 유지.
+
+- 인벤토리: InventoryPlan 순수 bounded planner, SmartInventory 서버 스레드 9..35 슬롯만 처리, 스택 계획 완성 후 반영. vanilla 무태그·직렬화 ForgeCaps 없는 stackable 아이템만 동일 registry ID로 합치기. 나머지 원본 스택 유지. 컨테이너/커서/생존 검사, 10틱 제한, broadcastChanges. GrowthRequest SORT 액션 4 / protocol 4. 기존 NBT v6 유지.

@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.11-alpha | P: RPG, R: skill, H: HUD",
+  "command.mine_rpg.status": "Mine RPG 0.0.12-alpha | P: RPG, R: skill, H: HUD, J: sort",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -93,5 +93,14 @@
   "mine_rpg.hud.preview": "미리보기",
   "mine_rpg.hud.preview_back": "ESC: 설정으로 돌아가기",
   "mine_rpg.hud.save_failed": "HUD 설정 저장 실패",
-  "mine_rpg.hud.health_label": "체력"
+  "mine_rpg.hud.health_label": "체력",
+  "key.mine_rpg.sort": "인벤토리 정렬",
+  "mine_rpg.inventory.sort": "가방 정렬",
+  "mine_rpg.inventory.denied": "상자를 닫고 커서에 든 아이템을 내려놓은 뒤 정렬하세요.",
+  "mine_rpg.inventory.failed": "인벤토리 정렬 중단: 원본 데이터 유지.",
+  "mine_rpg.inventory.sorted": "인벤토리 정렬 완료: %s",
+  "mine_rpg.inventory.mode.category": "종류",
+  "mine_rpg.inventory.mode.name": "이름(ID)",
+  "mine_rpg.inventory.mode.rarity": "등급",
+  "mine_rpg.inventory.mode.count": "수량"
 }

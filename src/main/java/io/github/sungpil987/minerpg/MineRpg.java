@@ -64,6 +64,7 @@ public final class MineRpg {
             })
             .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
             .then(statCommands())
+            .then(sortCommands())
             .then(jobCommands())
             .then(Commands.literal("skill").executes(context -> castJobSkill(context.getSource())))
             .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
@@ -74,6 +75,16 @@ public final class MineRpg {
                         context.getSource().sendSuccess(() -> Component.translatable("mine_rpg.growth.debug_grant", gained), false);
                         return gained > 0 ? Command.SINGLE_SUCCESS : 0;
                     }))));
+    }
+
+    private LiteralArgumentBuilder<CommandSourceStack> sortCommands() {
+        var root=Commands.literal("sort").executes(c ->
+            io.github.sungpil987.minerpg.inventory.SmartInventory.sort(c.getSource().getPlayerOrException(),
+                io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.CATEGORY)?1:0);
+        for(var mode:io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.values())
+            root.then(Commands.literal(mode.name().toLowerCase(java.util.Locale.ROOT)).executes(c ->
+                io.github.sungpil987.minerpg.inventory.SmartInventory.sort(c.getSource().getPlayerOrException(),mode)?1:0));
+        return root;
     }
 
     private LiteralArgumentBuilder<CommandSourceStack> jobCommands() {
