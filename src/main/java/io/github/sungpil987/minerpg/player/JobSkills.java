@@ -16,7 +16,7 @@ import java.util.Comparator;
 /** Starter abilities: explicit server command, no client-provided target or damage. */
 public final class JobSkills {
     private JobSkills() {}
-    public enum Result { SUCCESS, NO_JOB, COOLDOWN, NO_TARGET, UNAVAILABLE }
+    public enum Result { SUCCESS, NO_JOB, COOLDOWN, NO_MANA, NO_TARGET, UNAVAILABLE }
 
     public static long now(ServerPlayer player) {
         return player.serverLevel().getServer().overworld().getGameTime();
@@ -29,6 +29,7 @@ public final class JobSkills {
         if (job == Job.NONE) return Result.NO_JOB;
         long now = now(player);
         if (data.skillRemaining(now) > 0) return Result.COOLDOWN;
+        if (data.mana() < job.manaCost()) return Result.NO_MANA;
         ServerLevel level = player.serverLevel();
         LivingEntity target = null;
         if (job == Job.MAGE) {

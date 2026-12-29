@@ -1,6 +1,10 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import io.github.sungpil987.minerpg.combat.CombatMath;
+import io.github.sungpil987.minerpg.config.GrowthConfig;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -23,8 +27,16 @@ public final class JobEvents {
         boolean arrow = source.getDirectEntity() instanceof AbstractArrow && source.is(DamageTypeTags.IS_PROJECTILE);
         boolean magic = source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC);
         player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
-            if (data.writable())
-                event.setAmount(event.getAmount() * data.job().damageMultiplier(melee, arrow, magic));
+            if (!data.writable() || !(melee || arrow || magic)) return;
+            boolean critical = GrowthConfig.CRIT_ENABLED.get() && CombatMath.critical(player.getRandom().nextInt(10000),
+                CombatMath.critChance(data.stat(Stat.DEXTERITY), data.stat(Stat.LUCK), GrowthConfig.CRIT_BASE.get()));
+            event.setAmount(CombatMath.damage(event.getAmount(), data.job().damageMultiplier(melee, arrow, magic),
+                critical, GrowthConfig.CRIT_DAMAGE.get()));
+            if (critical && event.getEntity().level() instanceof ServerLevel level) {
+                var target = event.getEntity();
+                level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY()+target.getBbHeight()*.6,
+                    target.getZ(), 12, .25, .35, .25, .12);
+            }
         });
     }
 }

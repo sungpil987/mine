@@ -6,6 +6,8 @@ import java.util.EnumMap;
 
 public final class GrowthConfig {
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.IntValue CRIT_BASE, CRIT_DAMAGE, MANA_REGEN;
+    public static final ForgeConfigSpec.BooleanValue CRIT_ENABLED;
     private static final EnumMap<Activity, ForgeConfigSpec.IntValue> REWARDS = new EnumMap<>(Activity.class);
     private static final EnumMap<Activity, ForgeConfigSpec.IntValue> CAPS = new EnumMap<>(Activity.class);
     static {
@@ -20,6 +22,12 @@ public final class GrowthConfig {
                 .defineInRange("cap_per_minute", activity.defaultCap, 0, 10000));
             builder.pop();
         }
+        builder.pop();
+        builder.push("combat");
+        CRIT_ENABLED = builder.comment("Enable RPG critical hits, separate from vanilla critical hits.").define("critical_enabled", true);
+        CRIT_BASE = builder.comment("Base RPG critical chance in basis points; 100 = 1%.").defineInRange("critical_base_bps", 500, 0, 5000);
+        CRIT_DAMAGE = builder.comment("RPG critical damage percent of normal damage.").defineInRange("critical_damage_percent", 150, 100, 300);
+        MANA_REGEN = builder.comment("Base mana per 20 active player ticks; 0 disables regeneration.").defineInRange("mana_regen", 2, 0, 100);
         builder.pop();
         SPEC = builder.build();
     }

@@ -18,8 +18,9 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P01-04 | 성장 설정 및 생활 XP | PARTIAL | CI 성공 / 인게임 미검증 | ActivityEvents, GrowthConfig, ActivityBudget, PlacedCapability; 네 생활 XP, per-source 상한, 청크 저장; 설정 레벨 곡선·기타 활동 미구현 |
 | P01-05 | 직업 기반 | PARTIAL | CI 성공 / 인게임 미검증 | 전사/궁수/마법사, 기본 패시브·액티브, 선택·저장·쿨다운; 전직/전용 장비/GUI 미구현 |
 | P01-06 | 장비 등급 기반 | PARTIAL | 수정 CI 성공 / 인게임 미검증 | GearRarity, GearData, GearLoot, GearEvents; 7등급, 기존 드롭, 고정 속성, 툴팁; 랜덤 옵션·연출 후속 |
-| P01-07 | 공통 네트워크·GUI 동기화 | PARTIAL | CI/인게임 미검증 | 스냅샷, 서버 검증 C2S, 캐릭터 화면/버튼/단축키/HUD 초기판 |
-| P01-08 | 공통 전투 계산·설정 | TODO | 미실행 | P01-07 CI 선행 |
+| P01-07 | 공통 네트워크·GUI 동기화 | PARTIAL | CI 성공 / 인게임 미검증 | 스냅샷, 서버 검증 C2S, 캐릭터 화면/버튼/단축키/HUD 초기판 |
+| P01-08 | 공통 전투 계산·설정 | PARTIAL | CI/인게임 미검증 | CombatMath, 마나 v5, 치명타, 재생·소비, HUD 및 서버 설정; 레벨 곡선 설정 후속 |
+| P01-09 | 레벨 곡선·포인트 설정 및 데이터 안정성 | TODO | 미실행 | 기존 저장 보존과 성장/네트워크 일관성 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)
 
@@ -38,7 +39,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-011 | 채광 진행도 | TODO | 미검증 | ROADMAP §11; 해당 단계에서 기록 |
 | REQ-012 | 제작 및 가공 시설 | TODO | 미검증 | ROADMAP §12; 해당 단계에서 기록 |
 | REQ-013 | 캐릭터 레벨 | PARTIAL | CI 성공 / 인게임 미검증 | 전투/채광/벌목/농사/낚시 XP, 활동별 설정·상한; 보스/던전/탐험/퀘스트 등 미구현 |
-| REQ-014 | 스탯 시스템 | PARTIAL | CI 성공 / 인게임 미검증 | 6스탯 기본 효과, 서버 투자, v2 저장; 세부 능력·마나·GUI 미구현 |
+| REQ-014 | 스탯 시스템 | PARTIAL | CI 성공 / 인게임 미검증 | 6스탯 기본 효과, 서버 투자, v2 저장; 마나/치명타 초기판, 기타 세부 능력 후속 |
 | REQ-015 | 직업 시스템 | PARTIAL | CI 성공 / 인게임 미검증 | 3/10 직업 기반, 전용 효과 및 기본 스킬, 직업 선택·저장 |
 | REQ-016 | 전직 및 각성 | TODO | 미검증 | ROADMAP §16; 해당 단계에서 기록 |
 | REQ-017 | 스킬 트리 | PARTIAL | CI 성공 / 인게임 미검증 | 직업별 기본 액티브/패시브 3+3, 쿨다운 저장; 스킬 트리, 포인트 투자 미구현 |
@@ -60,7 +61,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-033 | 보석 소켓 | TODO | 미검증 | ROADMAP §33; 해당 단계에서 기록 |
 | REQ-034 | 직업 전용 무기 | TODO | 미검증 | ROADMAP §34; 해당 단계에서 기록 |
 | REQ-035 | 고대 유물 | TODO | 미검증 | ROADMAP §35; 해당 단계에서 기록 |
-| REQ-036 | 전투 개선 | TODO | 미검증 | ROADMAP §36; 해당 단계에서 기록 |
+| REQ-036 | 전투 개선 | PARTIAL | 미검증 | 공통 직업/치명타 계산, 치명타 파티클, 마나 소비; 콤보/무기 모션 후속 |
 | REQ-037 | 회피 시스템 | TODO | 미검증 | ROADMAP §37; 해당 단계에서 기록 |
 | REQ-038 | 패링 및 반격 | TODO | 미검증 | ROADMAP §38; 해당 단계에서 기록 |
 | REQ-039 | 속성 시스템 | TODO | 미검증 | ROADMAP §39; 해당 단계에서 기록 |
@@ -141,14 +142,14 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-114 | 장비 강화 및 관리창 | TODO | 미검증 | ROADMAP §114; 해당 단계에서 기록 |
 | REQ-115 | 스킬 트리 | TODO | 미검증 | ROADMAP §115; 해당 단계에서 기록 |
 | REQ-116 | 유물 및 도감 UI | TODO | 미검증 | ROADMAP §116; 해당 단계에서 기록 |
-| REQ-117 | 인게임 HUD | PARTIAL | 미검증 | 경험치/레벨/직업/스킬 CD HUD 초기판, H 전환; 기타 HUD 설정 미구현 |
+| REQ-117 | 인게임 HUD | PARTIAL | 미검증 | 경험치/마나/레벨/직업/스킬 CD HUD 초기판, H 전환; 기타 HUD 설정 미구현 |
 | REQ-118 | 아이템 등급별 디자인 | PARTIAL | CI 성공 / 인게임 미검증 | 한/영 등급 컬러 툴팁; 이름/테두리/발광/획득 연출 미구현 |
 | REQ-119 | 전체 UI 적용 대상 | TODO | 미검증 | ROADMAP §119; 해당 단계에서 기록 |
 | REQ-120 | UI 구현 기술 요구사항 | PARTIAL | 미검증 | GuiGraphics 독립 요소/키 매핑/서버 동기화 초기판 |
 | REQ-121 | 사운드 | TODO | 미검증 | ROADMAP §121; 해당 단계에서 기록 |
 | REQ-122 | 특수 연출 | TODO | 미검증 | ROADMAP §122; 해당 단계에서 기록 |
 | REQ-123 | 게임 밸런스 | TODO | 미검증 | ROADMAP §123; 해당 단계에서 기록 |
-| REQ-124 | 통합 설정 | PARTIAL | CI 성공 / 인게임 미검증 | GrowthConfig 활동별 XP 보상/상한; 나머지 설정 미구현 |
+| REQ-124 | 통합 설정 | PARTIAL | CI 성공 / 인게임 미검증 | GrowthConfig 활동별 XP 보상/상한, 치명타·마나 재생 설정; 나머지 설정 미구현 |
 | REQ-125 | 최적화 | TODO | 미검증 | ROADMAP §125; 해당 단계에서 기록 |
 | REQ-126 | 데이터 안정성 | PARTIAL | 미검증 | 플레이어 capability NBT v1; 실제 저장/사망 테스트 필요 |
 | REQ-127 | 호환성 | TODO | 미검증 | ROADMAP §127; 해당 단계에서 기록 |
@@ -162,7 +163,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 
 ## 단계 상태
 - PHASE 00: PARTIAL (빌드·실행 확인 필요)
-- PHASE 01: PARTIAL (성장·스탯·활동 XP·직업·등급 CI 통과, 네트워크/GUI 초안)
+- PHASE 01: PARTIAL (성장·직업·등급·네트워크/GUI CI 통과, 전투 자원 초안)
 - PHASE 02: TODO
 - PHASE 03: TODO
 - PHASE 04: TODO

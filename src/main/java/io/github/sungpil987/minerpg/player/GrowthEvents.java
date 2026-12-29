@@ -6,6 +6,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.TickEvent;
+import io.github.sungpil987.minerpg.combat.CombatMath;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -73,6 +75,16 @@ public final class GrowthEvents {
             StatAttributes.apply(player);
             GrowthNetwork.sync(player);
         }
+    }
+
+    @SubscribeEvent
+    public static void regen(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
+                || !ActivityEvents.eligible(player) || !player.isAlive() || player.tickCount % 20 != 0) return;
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
+            if (data.regenerateMana(CombatMath.manaRegen(data.stat(Stat.SPIRIT), GrowthConfig.MANA_REGEN.get())))
+                GrowthNetwork.sync(player);
+        });
     }
 
     public static int grant(ServerPlayer player, int amount) {

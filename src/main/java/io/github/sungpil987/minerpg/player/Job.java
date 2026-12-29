@@ -4,11 +4,12 @@ import java.util.Locale;
 
 /** Stable class IDs. NONE is the unrestricted starting state. */
 public enum Job {
-    NONE(0), WARRIOR(200), RANGER(160), MAGE(100);
+    NONE(0, 0), WARRIOR(200, 10), RANGER(160, 8), MAGE(100, 12);
 
     public static final int MIN_LEVEL = 3;
-    private final int cooldownTicks;
-    Job(int cooldownTicks) { this.cooldownTicks = cooldownTicks; }
+    private final int cooldownTicks, manaCost;
+    Job(int cooldownTicks, int manaCost) { this.cooldownTicks = cooldownTicks; this.manaCost = manaCost; }
+    public int manaCost() { return manaCost; }
     public String id() { return name().toLowerCase(Locale.ROOT); }
     public String key() { return "mine_rpg.job." + id(); }
     public String descriptionKey() { return key() + ".description"; }
