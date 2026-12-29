@@ -42,6 +42,7 @@ public final class MineRpg {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
         GrowthNetwork.register();
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.content.FrontierEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.HarvestEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.SurvivalEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);

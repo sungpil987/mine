@@ -1,10 +1,6 @@
 # 다음 작업 (PHASE 03~04 병행)
 
-- 야생 편의성 PR #16 CI 성공: 523078e / run 52439956174, main 병합 921c23440265d5b6163cef02a420e194a8cad8b7. artifact 18111241631 확인.
-- 이번 작업 P04-01: 신규 광석2, 재료5, 무기2, 도구1, 서리 망령1, 생성알1, 모델·텍스처·월드 생성·드롭·레시피 및 검사. phase-04-frontier-content CI 확인 필요.
-- 사용자 요청: 여러 연결 기능을 묶어 개발, 실제 설치 JAR과 플레이 콘텐츠 우선. 진행률 부풀리지 않음.
-- 다음 순서:
-  1. PR/main CI 확인, 실패 로그 기반 수정, 통과 후 병합 및 artifact 확인. 실제 새 테스트 월드 부팅, 데이터팩 codec/월드 생성, ore 채굴/제련/레시피, 자연 스폰/AI/피해/드롭/모델·텍스처 검증. 실제 실행 불가능 시 미검증 유지.
-  2. PHASE 04 후속 묶음: 신규 몬스터·광물·장비/보상 콘텐츠 확대와 최초 탐험 구조물·지역 이벤트. 기존 등록 ID 유지, 신규 콘텐츠마다 실제 획득 경로/독립 기능/원본 자산.
-  3. PHASE 03 원격 제작, 가방·묘비·귀환석 등은 안전한 저장/트랜잭션과 함께 묶어 추가. 이전 실기 검증 미완 유지.
-  4. TRACKER/PROGRESS/CONTENT_CATALOG/ASSET_REGISTRY 갱신. 신규 콘텐츠 등록 수와 완전 검증 수 분리.
+- 첫 콘텐츠 PR #17 CI 성공: ca00c927 / run 52440856732, main 병합 5c9096bcc658d31e6130fe95cd0131a490b39ab8, artifact 18111142422 확인.
+- P04-02: 잿불 거미, 유적 수호자, 신전 NBT/월드 생성·loot, 서리은 방어구 세트, 전투도끼/인장/재료, advancement4, PNG12. phase-04-shrine-expansion CI 및 서버 smoke 확인 필요.
+- 다음: PR 빌드/리소스 및 전용 서버 smoke 확인, 실패 수정 후 main 병합 및 artifact 확인. 새 월드 /locate structure mine_rpg:forgotten_shrine, 자연 생성/loot, 인장 소모/보스바/충격파/보상, 풀세트, 거미 스폰/독, 레시피/advancement/모델 검증. 서버 부팅은 클라이언트 플레이 검증과 구분.
+- 후속 묶음: 휴대용 가방·귀환석·사망 위치 기록 등 탐험 편의, 신규 광물/장비/몬스터 보상 확대와 첫 퀘스트. 원격 제작/묘비 안전 트랜잭션 별도. TRACKER/PROGRESS/CONTENT_CATALOG/ASSET_REGISTRY 갱신.

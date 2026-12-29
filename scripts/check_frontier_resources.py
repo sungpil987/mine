@@ -56,3 +56,55 @@ for item in ("frostblade","emberblade","frostsilver_pickaxe"):
     recipe = json.loads((data / "recipes" / (item+".json")).read_text())
     assert recipe["result"]["item"] == "mine_rpg:"+item
 print("Frontier resource and texture checks passed")
+
+import gzip
+import io
+for item in ("ash_fang","guardian_heart","ruin_sigil","guardian_axe","frostsilver_helmet","frostsilver_chestplate","frostsilver_leggings","frostsilver_boots"):
+    png_check(assets / "textures/item" / (item+".png"),16,16)
+    assert (assets / "models/item" / (item+".json")).is_file()
+for n in (1,2):
+    png_check(assets / "textures/models/armor" / f"frostsilver_layer_{n}.png",64,32)
+png_check(assets / "textures/entity/ash_crawler.png",64,32)
+png_check(assets / "textures/entity/ruin_guardian.png",64,64)
+def read_nbt(path):
+    stream = io.BytesIO(gzip.decompress(path.read_bytes()))
+    def read(fmt):
+        n = struct.calcsize(fmt)
+        data = stream.read(n)
+        assert len(data) == n
+        return struct.unpack(fmt,data)[0]
+    def string():
+        return stream.read(read(">H")).decode("utf-8")
+    def payload(t, depth=0):
+        assert depth < 32
+        if t == 3: return read(">i")
+        if t == 8: return string()
+        if t == 9:
+            elem, n = read(">B"), read(">i")
+            assert 0 <= n <= 10000
+            return [payload(elem,depth+1) for _ in range(n)]
+        if t == 10:
+            result = {}
+            while True:
+                tag = read(">B")
+                if tag == 0: return result
+                name = string()
+                result[name] = payload(tag,depth+1)
+        raise AssertionError(f"Unexpected NBT type {t}")
+    assert read(">B") == 10
+    string()
+    result = payload(10)
+    assert not stream.read()
+    return result
+shrine = read_nbt(data / "structures/forgotten_shrine.nbt")
+assert shrine["size"] == [13,7,11] and shrine["DataVersion"] == 3465
+assert len(shrine["blocks"]) == 1001
+assert len({tuple(b["pos"]) for b in shrine["blocks"]}) == 1001
+for b in shrine["blocks"]:
+    assert all(0 <= v < s for v,s in zip(b["pos"],shrine["size"]))
+    assert 0 <= b["state"] < len(shrine["palette"])
+assert any(b.get("nbt",{}).get("LootTable") == "mine_rpg:chests/forgotten_shrine" for b in shrine["blocks"])
+assert any(shrine["palette"][b["state"]]["Name"] == "minecraft:chiseled_stone_bricks" for b in shrine["blocks"])
+for p in ("worldgen/structure/forgotten_shrine.json","worldgen/structure_set/forgotten_shrine.json","worldgen/template_pool/forgotten_shrine/start.json","loot_tables/chests/forgotten_shrine.json","loot_tables/entities/ash_crawler.json","loot_tables/entities/ruin_guardian.json"):
+    assert (data / p).is_file(), p
+print("Shrine NBT, new models, textures and loot resources passed")
