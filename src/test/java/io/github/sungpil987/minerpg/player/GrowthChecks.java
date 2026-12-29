@@ -419,6 +419,10 @@ public final class GrowthChecks {
         require(SecondarySkills.remaining(100,340)==240&&SecondarySkills.remaining(340,340)==0,"secondary cooldown");
         require(new GrowthRequest(GrowthRequest.MARKET,0).valid()&&!new GrowthRequest(GrowthRequest.MARKET,1).valid()
             &&new GrowthRequest(GrowthRequest.SECONDARY,0).valid()&&!new GrowthRequest(GrowthRequest.SECONDARY,1).valid(),"new request bounds");
-        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm, market and labyrinth checks passed");
+        var forestReturn=new CompoundTag();
+        var forestPoint=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(4,70,-8));
+        io.github.sungpil987.minerpg.adventure.TravelData.put(forestReturn,"mine_rpg_spirit_return",forestPoint);
+        require(forestPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_spirit_return")),"spirit return persistence");
+        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm, market, labyrinth and spirit travel checks passed");
     }
 }

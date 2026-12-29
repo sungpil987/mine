@@ -24,7 +24,20 @@ public final class FrontierRenderers {
     private static final ModelLayerLocation SENTINEL_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crypt_sentinel"),"main");
     private static final ModelLayerLocation STALKER_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crystal_stalker"),"main");
     private static final ModelLayerLocation COLOSSUS_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crystal_colossus"),"main");
+    private static final ModelLayerLocation THORN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"thorn_spirit"),"main");
+    private static final ModelLayerLocation WARDEN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"forest_warden"),"main");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        e.registerLayerDefinition(THORN_LAYER,()->{
+            var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
+            mesh.getRoot().getChild("head").addOrReplaceChild("branches",CubeListBuilder.create().texOffs(0,48).addBox(-6,-12,0,2,7,2).texOffs(12,48).addBox(4,-12,0,2,7,2),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
+        e.registerLayerDefinition(WARDEN_LAYER,()->{
+            var mesh=HumanoidModel.createMesh(new CubeDeformation(.7f),0);var root=mesh.getRoot();
+            root.getChild("body").addOrReplaceChild("heart",CubeListBuilder.create().texOffs(0,48).addBox(-3,1,-5,6,8,3),PartPose.ZERO);
+            root.getChild("head").addOrReplaceChild("antlers",CubeListBuilder.create().texOffs(24,48).addBox(-7,-14,0,3,8,3).texOffs(40,48).addBox(4,-14,0,3,8,3),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
         e.registerLayerDefinition(STALKER_LAYER,()->{
             var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
             mesh.getRoot().getChild("head").addOrReplaceChild("shard",CubeListBuilder.create().texOffs(0,48).addBox(-2,-13,-1,4,5,3),PartPose.ZERO);
@@ -68,7 +81,20 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);e.registerEntityRenderer(FrontierContent.THORN_SPIRIT.get(),ThornRenderer::new);e.registerEntityRenderer(FrontierContent.WARDEN.get(),ForestRenderer::new);e.registerEntityRenderer(FrontierContent.SPIRIT_HARE.get(),HareRenderer::new);}
+    private static final class ThornRenderer extends MobRenderer<ThornSpirit,HumanoidModel<ThornSpirit>>{
+        ThornRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(THORN_LAYER)),.5f);}
+        @Override public ResourceLocation getTextureLocation(ThornSpirit e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/thorn_spirit.png");}
+    }
+    private static final class ForestRenderer extends MobRenderer<ForestWarden,HumanoidModel<ForestWarden>>{
+        ForestRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(WARDEN_LAYER)),.9f);}
+        @Override protected void scale(ForestWarden e,com.mojang.blaze3d.vertex.PoseStack pose,float t){pose.scale(1.45f,1.45f,1.45f);}
+        @Override public ResourceLocation getTextureLocation(ForestWarden e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/forest_warden.png");}
+    }
+    private static final class HareRenderer extends MobRenderer<SpiritHare,net.minecraft.client.model.RabbitModel<SpiritHare>>{
+        HareRenderer(EntityRendererProvider.Context c){super(c,new net.minecraft.client.model.RabbitModel<>(c.bakeLayer(net.minecraft.client.model.geom.ModelLayers.RABBIT)),.3f);}
+        @Override public ResourceLocation getTextureLocation(SpiritHare e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/spirit_hare.png");}
+    }
     private static final class StalkerRenderer extends MobRenderer<CrystalStalker,HumanoidModel<CrystalStalker>>{
         StalkerRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(STALKER_LAYER)),.45f);}
         @Override public ResourceLocation getTextureLocation(CrystalStalker e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/crystal_stalker.png");}
