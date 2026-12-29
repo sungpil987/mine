@@ -50,6 +50,8 @@ public final class MineRpg {
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.SurvivalEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
         MinecraftForge.EVENT_BUS.register(JobEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.player.SummonEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.equipment.CharmEvents.class);
         MinecraftForge.EVENT_BUS.register(GearEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.inventory.LockEvents.class);
         GearRegistries.LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -77,6 +79,7 @@ public final class MineRpg {
             .then(storageCommands())
             .then(adventureCommands())
             .then(questCommands())
+            .then(Commands.literal("charms").executes(c->{io.github.sungpil987.minerpg.equipment.CharmMenu.open(c.getSource().getPlayerOrException());return 1;}))
             .then(Commands.literal("upgrade").executes(c->{var p=c.getSource().getPlayerOrException();return io.github.sungpil987.minerpg.equipment.UpgradeService.attempt(p,p.getInventory().selected);}))
             .then(Commands.literal("lock").executes(c -> setLock(c.getSource().getPlayerOrException(),true)))
             .then(Commands.literal("unlock").executes(c -> setLock(c.getSource().getPlayerOrException(),false)))

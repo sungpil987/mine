@@ -73,6 +73,7 @@ public final class ProfileScreen extends Screen {
                 if(minecraft!=null)minecraft.setScreen(new CareerScreen(this));
             }).bounds(x+10,body+44,w-20,24).build());
         } else if(page==Page.GEAR) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.charm.title"),b->GrowthNetwork.request(GrowthRequest.CHARMS,0)).bounds(x+78,y+3,70,18).build());
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.upgrade.title"),b->{if(minecraft!=null)minecraft.setScreen(new UpgradeScreen(this));}).bounds(x+8,y+3,65,18).build());
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.warehouse.title"),b->{
                 if(minecraft!=null)minecraft.setScreen(new WarehouseScreen(this));

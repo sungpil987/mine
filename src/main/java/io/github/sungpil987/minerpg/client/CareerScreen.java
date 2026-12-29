@@ -41,7 +41,7 @@ public final class CareerScreen extends Screen {
             for(Job job:Job.values())if(job!=Job.NONE){
                 int i=job.ordinal()-1;
                 var b=addRenderableWidget(Button.builder(Component.translatable(job.key()),button->confirm(Component.translatable(job.key()),GrowthRequest.CHOOSE,job.ordinal()))
-                    .bounds(x+8+(i%2)*(col+8),y+45+(i/2)*31,col,24).build());
+                    .bounds(x+8+(i%2)*(col+8),y+40+(i/2)*24,col,20).build());
                 b.setTooltip(Tooltip.create(Component.translatable(job.descriptionKey())));choices.put(job,b);
             }
         }else{
