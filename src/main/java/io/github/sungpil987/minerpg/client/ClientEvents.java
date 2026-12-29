@@ -30,6 +30,7 @@ public final class ClientEvents {
         }
         while (ClientKeys.SKILL.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.CAST, 0);
+        while(ClientKeys.SECONDARY.consumeClick())if(mc.screen==null)GrowthNetwork.request(GrowthRequest.SECONDARY,0);
         while(ClientKeys.TOOL.consumeClick())if(mc.screen==null)GrowthNetwork.request(GrowthRequest.TOOL,0);
         while(ClientKeys.TORCH.consumeClick())if(mc.screen==null)GrowthNetwork.request(GrowthRequest.TORCH,0);
         while(ClientKeys.ROUTE_SORT.consumeClick())if(mc.screen==null)GrowthNetwork.request(GrowthRequest.ROUTE_SORT,0);

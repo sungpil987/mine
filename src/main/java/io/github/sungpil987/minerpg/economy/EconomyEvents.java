@@ -1,0 +1,19 @@
+package io.github.sungpil987.minerpg.economy;
+import io.github.sungpil987.minerpg.player.*;
+import io.github.sungpil987.minerpg.content.*;
+import io.github.sungpil987.minerpg.utility.UtilityOptions;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.*;
+public final class EconomyEvents {
+    private EconomyEvents(){}
+    public static int reward(boolean boss,boolean elite){return boss?60:elite?12:3;}
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void kill(LivingDeathEvent e){
+        if(!(e.getEntity() instanceof Enemy)||!(e.getSource().getEntity() instanceof ServerPlayer p)||!ActivityEvents.eligible(p))return;
+        var root=UtilityOptions.persisted(p);long now=JobSkills.now(p);long window=now/1200;
+        int used=root.getLong("mine_rpg_gold_window")==window?Math.max(0,root.getInt("mine_rpg_gold_used")):0;
+        int grant=Math.min(Math.max(0,120-used),reward(e.getEntity() instanceof RuinGuardian,EliteTrait.valid(e.getEntity().getPersistentData().getInt("mine_rpg_elite"))));
+        int added=Wallet.credit(p,grant);if(added>0){root.putLong("mine_rpg_gold_window",window);root.putInt("mine_rpg_gold_used",used+added);}
+    }
+}

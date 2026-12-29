@@ -399,6 +399,25 @@ public final class GrowthChecks {
         var charmTag=new CompoundTag();require(io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"empty charm schema");
         var futureCharm=new CompoundTag();futureCharm.putInt("version",99);charmTag.put("mine_rpg_charms",futureCharm);
         require(!io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"future charm schema rejected");
-        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade and charm checks passed");
+        var wallet=new CompoundTag();
+        require(io.github.sungpil987.minerpg.economy.Wallet.read(wallet)==0,"new wallet");
+        require(io.github.sungpil987.minerpg.economy.Wallet.credit(wallet,120)==120,"earn gold");
+        require(!io.github.sungpil987.minerpg.economy.Wallet.debit(wallet,121)&&io.github.sungpil987.minerpg.economy.Wallet.read(wallet)==120,"insufficient gold no mutation");
+        require(io.github.sungpil987.minerpg.economy.Wallet.debit(wallet,20)&&io.github.sungpil987.minerpg.economy.Wallet.read(wallet)==100,"debit");
+        require(io.github.sungpil987.minerpg.economy.Wallet.credit(wallet,Integer.MAX_VALUE)==29900&&io.github.sungpil987.minerpg.economy.Wallet.read(wallet)==30000,"wallet cap");
+        wallet.getCompound("mine_rpg_wallet").putInt("version",99);var oldWallet=wallet.copy();
+        require(io.github.sungpil987.minerpg.economy.Wallet.credit(wallet,5)==0&&!io.github.sungpil987.minerpg.economy.Wallet.debit(wallet,1)&&oldWallet.equals(wallet),"future wallet preserved");
+        for(int cat=0;cat<3;cat++)for(int roll=0;roll<9;roll++){
+            var affix=io.github.sungpil987.minerpg.equipment.AffixData.roll(cat,roll);
+            require(affix.kind().category==cat&&affix.rank()==roll%3+1,"affix category and rank");
+            var tag=new CompoundTag();tag.putString("foreign","keep");
+            require(io.github.sungpil987.minerpg.equipment.AffixData.write(tag,affix)&&affix.equals(io.github.sungpil987.minerpg.equipment.AffixData.read(tag))&&tag.getString("foreign").equals("keep"),"affix roundtrip");
+        }
+        require(io.github.sungpil987.minerpg.equipment.AffixData.cost(0)==15&&io.github.sungpil987.minerpg.equipment.AffixData.cost(6)==45,"rarity price");
+        require(io.github.sungpil987.minerpg.equipment.AffixData.salvage(0,0)==1&&io.github.sungpil987.minerpg.equipment.AffixData.salvage(6,5)==6,"salvage bounds");
+        require(SecondarySkills.remaining(100,340)==240&&SecondarySkills.remaining(340,340)==0,"secondary cooldown");
+        require(new GrowthRequest(GrowthRequest.MARKET,0).valid()&&!new GrowthRequest(GrowthRequest.MARKET,1).valid()
+            &&new GrowthRequest(GrowthRequest.SECONDARY,0).valid()&&!new GrowthRequest(GrowthRequest.SECONDARY,1).valid(),"new request bounds");
+        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm and market checks passed");
     }
 }

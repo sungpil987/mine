@@ -35,7 +35,8 @@ public final class GearEvents {
         GearRarity rarity = GearData.read(stack);
         var upgrade=UpgradeData.read(stack.getTag());
         int rank=GearData.eligible(stack)&&upgrade!=null?upgrade.rank():0;
-        if (rarity == null && rank==0) return;
+        var affix=GearData.eligible(stack)?AffixData.read(stack.getTag()):null;
+        if (rarity == null && rank==0 && affix==null) return;
         EquipmentSlot slot = event.getSlotType();
         if (stack.is(GearTags.ARMOR) && stack.getItem() instanceof ArmorItem armor
                 && armor.getEquipmentSlot() == slot) {
@@ -44,6 +45,17 @@ public final class GearEvents {
             add(event, Attributes.ATTACK_DAMAGE, (rarity==null?0:rarity.meleeBonus())+rank*.75, AttributeModifier.Operation.ADDITION, "melee");
         } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearTags.RANGED)) {
             add(event, Attributes.MOVEMENT_SPEED, rarity==null?0:rarity.rangedMovementBonus(), AttributeModifier.Operation.MULTIPLY_BASE, "ranged");
+        }
+        if(affix!=null){
+            int category=io.github.sungpil987.minerpg.economy.ForgeMarket.category(stack);
+            boolean equipped=category==1&&stack.getItem() instanceof ArmorItem a&&a.getEquipmentSlot()==slot||category!=1&&slot==EquipmentSlot.MAINHAND;
+            if(equipped&&category==affix.kind().category){
+                Attribute attribute=switch(affix.kind()){
+                    case FORCE -> Attributes.ATTACK_DAMAGE;case HASTE -> Attributes.ATTACK_SPEED;case FORTUNE,HUNTER -> Attributes.LUCK;
+                    case GUARD -> Attributes.ARMOR;case VITALITY,ENDURANCE -> Attributes.MAX_HEALTH;case RESOLVE -> Attributes.KNOCKBACK_RESISTANCE;case WIND -> Attributes.MOVEMENT_SPEED;
+                };
+                add(event,attribute,affix.bonus(),affix.kind()==AffixData.Kind.WIND?AttributeModifier.Operation.MULTIPLY_BASE:AttributeModifier.Operation.ADDITION,"affix");
+            }
         }
     }
 
@@ -64,6 +76,9 @@ public final class GearEvents {
         var upgrade=UpgradeData.read(event.getItemStack().getTag());
         if(GearData.eligible(event.getItemStack())&&upgrade!=null&&upgrade.rank()>0)
             event.getToolTip().add(Component.translatable("mine_rpg.upgrade.rank",upgrade.rank()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        var affix=AffixData.read(event.getItemStack().getTag());
+        if(GearData.eligible(event.getItemStack())&&affix!=null&&affix.kind().category==io.github.sungpil987.minerpg.economy.ForgeMarket.category(event.getItemStack()))
+            event.getToolTip().add(Component.translatable("mine_rpg.affix.label",Component.translatable("mine_rpg.affix."+affix.kind().id()),affix.rank()).withStyle(net.minecraft.ChatFormatting.AQUA));
         if(rarity==null)return;
         event.getToolTip().add(1, Component.translatable("mine_rpg.rarity.label",
             Component.translatable(rarity.key())).withStyle(rarity.color()));

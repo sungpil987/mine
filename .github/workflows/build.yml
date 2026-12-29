@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          file=build/libs/mine-rpg-1.20.1-0.0.23-alpha.jar
+          file=build/libs/mine-rpg-1.20.1-0.0.24-alpha.jar
           test -s "$file"
           jar tf "$file" > jar-contents.txt
           grep -Fx 'META-INF/mods.toml' jar-contents.txt
@@ -94,9 +94,14 @@ jobs:
           grep -Fx 'io/github/sungpil987/minerpg/player/SummonEvents.class' jar-contents.txt
           grep -Fx 'io/github/sungpil987/minerpg/content/RangerBow.class' jar-contents.txt
           grep -Fx 'assets/mine_rpg/textures/item/phoenix_heart.png' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/economy/Wallet.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/economy/MarketMenu.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/client/MarketScreen.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/equipment/AffixData.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/player/SecondarySkills.class' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mine-rpg-1.20.1
-          path: build/libs/mine-rpg-1.20.1-0.0.23-alpha.jar
+          path: build/libs/mine-rpg-1.20.1-0.0.24-alpha.jar
           if-no-files-found: error

@@ -50,6 +50,7 @@ public final class ProfileScreen extends Screen {
             b.active=tab!=page;
         }
         if(page==Page.CHARACTER) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.market.title"),b->GrowthNetwork.request(GrowthRequest.MARKET,0)).bounds(x+8,y+3,72,18).build());
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.quest.title"),b->{if(minecraft!=null)minecraft.setScreen(new QuestScreen(this));}).bounds(x+w-85,y+3,77,18).build());
             addRenderableWidget(Button.builder(Component.literal("-"), b -> zoom=Math.max(20,zoom-4))
                 .bounds(x+12,layout.footerY(),22,20).build());
@@ -83,6 +84,8 @@ public final class ProfileScreen extends Screen {
             lock=addRenderableWidget(Button.builder(Component.translatable("mine_rpg.lock.button_on"),b->ClientEvents.toggleHeldLock())
                 .bounds(x+88,layout.footerY(),78,20).build());
         } else if(page==Page.SKILLS) {
+            var secondary=addRenderableWidget(Button.builder(Component.translatable("mine_rpg.secondary.cast"),b->{if(minecraft!=null){minecraft.setScreen(null);GrowthNetwork.request(GrowthRequest.SECONDARY,0);}}).bounds(x+8,y+3,74,18).build());
+            secondary.setTooltip(Tooltip.create(Component.translatable("mine_rpg.secondary.help")));
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.career.title"),b->{
                 if(minecraft!=null)minecraft.setScreen(new CareerScreen(this));
             }).bounds(x+w-93,y+3,85,18).build());
