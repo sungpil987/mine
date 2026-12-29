@@ -1,12 +1,21 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.logging.LogUtils;
+import io.github.sungpil987.minerpg.player.GrowthCapability;
+import io.github.sungpil987.minerpg.player.GrowthEvents;
+import io.github.sungpil987.minerpg.player.PlayerGrowth;
+import io.github.sungpil987.minerpg.player.Progression;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 @Mod(MineRpg.MOD_ID)
@@ -15,15 +24,42 @@ public final class MineRpg {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public MineRpg() {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
+        MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
-        LOGGER.info("Mine RPG initialized (PHASE 00)");
+        LOGGER.info("Mine RPG initialized (PHASE 01)");
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.register(PlayerGrowth.class);
     }
 
     private void registerCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("mine").executes(context -> {
-            context.getSource().sendSuccess(
-                () -> Component.translatable("command.mine_rpg.status"), false);
-            return Command.SINGLE_SUCCESS;
-        }));
+        event.getDispatcher().register(Commands.literal("mine")
+            .executes(context -> {
+                context.getSource().sendSuccess(() -> Component.translatable("command.mine_rpg.status"), false);
+                return Command.SINGLE_SUCCESS;
+            })
+            .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
+            .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
+                .then(Commands.argument("amount", IntegerArgumentType.integer(1, Progression.maxXp()))
+                    .executes(context -> {
+                        ServerPlayer player = context.getSource().getPlayerOrException();
+                        int gained = GrowthEvents.grant(player, IntegerArgumentType.getInteger(context, "amount"));
+                        context.getSource().sendSuccess(() -> Component.translatable("mine_rpg.growth.debug_grant", gained), false);
+                        return gained > 0 ? Command.SINGLE_SUCCESS : 0;
+                    }))));
+    }
+
+    private int showProfile(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        PlayerGrowth data = source.getPlayerOrException().getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null || !data.writable()) {
+            source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("mine_rpg.growth.profile",
+            data.level(), Progression.xpInLevel(data.xp()), Progression.xpRequired(data.level()),
+            data.statPoints(), data.skillPoints()), false);
+        return Command.SINGLE_SUCCESS;
     }
 }

@@ -1,3 +1,8 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.1-alpha | PHASE 00: Mod foundation loaded."
+  "command.mine_rpg.status": "Mine RPG 0.0.2-alpha | PHASE 01: Use /mine profile.",
+  "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
+  "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
+  "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
+  "mine_rpg.growth.debug_grant": "RPG XP granted: %s",
+  "mine_rpg.growth.unavailable": "Growth data unavailable. Check mod version and save data."
 }

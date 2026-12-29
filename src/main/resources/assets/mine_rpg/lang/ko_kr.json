@@ -1,3 +1,8 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.1-alpha | PHASE 00: 기본 모드가 로드되었습니다."
+  "command.mine_rpg.status": "Mine RPG 0.0.2-alpha | PHASE 01: /mine profile로 성장 정보를 확인하세요.",
+  "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
+  "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
+  "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
+  "mine_rpg.growth.debug_grant": "지급한 RPG 경험치: %s",
+  "mine_rpg.growth.unavailable": "성장 데이터를 사용할 수 없습니다. 모드 버전과 저장 데이터를 확인하세요."
 }

@@ -12,7 +12,9 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P00-05 | JAR 빌드 및 실행 | BLOCKED | 미실행 | CI 빌드 및 실제 게임 실행 확인 필요 |
 | P00-06 | Gradle wrapper | TODO | 미검증 | 공식 Gradle 8.8 wrapper 생성 및 체크섬 확인 |
 | P00-07 | 재개 체크포인트 | IMPLEMENTED | 정적 확인 | NEXT_TASK.md |
-| P01-01 | 플레이어 성장 데이터/NBT | TODO | 미실행 | P00-05 선행 |
+| P01-01 | 플레이어 성장 데이터/NBT | IMPLEMENTED | 미검증 | PlayerGrowth, GrowthCapability, GrowthEvents, GrowthChecks; PR CI 및 사망·재접속 실기 필요 |
+| P01-02 | 몬스터 처치 XP, 레벨 및 포인트 | PARTIAL | 미검증 | Enemy 직접 처치, /mine profile; 생활 XP, 설정, 반복 완화, UI 동기화 미구현 |
+| P01-03 | 스탯 분배 및 실제 능력 적용 | TODO | 미실행 | 성장 데이터 검증 선행 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)
 
@@ -30,7 +32,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-010 | 신규 광물 | TODO | 미검증 | ROADMAP §10; 해당 단계에서 기록 |
 | REQ-011 | 채광 진행도 | TODO | 미검증 | ROADMAP §11; 해당 단계에서 기록 |
 | REQ-012 | 제작 및 가공 시설 | TODO | 미검증 | ROADMAP §12; 해당 단계에서 기록 |
-| REQ-013 | 캐릭터 레벨 | TODO | 미검증 | ROADMAP §13; 해당 단계에서 기록 |
+| REQ-013 | 캐릭터 레벨 | PARTIAL | 미검증 | PlayerGrowth, Progression, GrowthEvents; 생활 XP·설정 미완 |
 | REQ-014 | 스탯 시스템 | TODO | 미검증 | ROADMAP §14; 해당 단계에서 기록 |
 | REQ-015 | 직업 시스템 | TODO | 미검증 | ROADMAP §15; 해당 단계에서 기록 |
 | REQ-016 | 전직 및 각성 | TODO | 미검증 | ROADMAP §16; 해당 단계에서 기록 |
@@ -143,7 +145,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-123 | 게임 밸런스 | TODO | 미검증 | ROADMAP §123; 해당 단계에서 기록 |
 | REQ-124 | 통합 설정 | TODO | 미검증 | ROADMAP §124; 해당 단계에서 기록 |
 | REQ-125 | 최적화 | TODO | 미검증 | ROADMAP §125; 해당 단계에서 기록 |
-| REQ-126 | 데이터 안정성 | TODO | 미검증 | ROADMAP §126; 해당 단계에서 기록 |
+| REQ-126 | 데이터 안정성 | PARTIAL | 미검증 | 플레이어 capability NBT v1; 실제 저장/사망 테스트 필요 |
 | REQ-127 | 호환성 | TODO | 미검증 | ROADMAP §127; 해당 단계에서 기록 |
 | REQ-128 | 사용량 한도 및 작업 중단 대비 | PARTIAL | 미검증 | ROADMAP §128; 해당 단계에서 기록 |
 | REQ-129 | 필수 프로젝트 관리 파일 | PARTIAL | 미검증 | ROADMAP §129; 해당 단계에서 기록 |
@@ -155,7 +157,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 
 ## 단계 상태
 - PHASE 00: PARTIAL (빌드·실행 확인 필요)
-- PHASE 01: TODO
+- PHASE 01: PARTIAL (성장 엔진 초안)
 - PHASE 02: TODO
 - PHASE 03: TODO
 - PHASE 04: TODO
