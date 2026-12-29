@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          file=build/libs/mine-rpg-1.20.1-0.0.25-alpha.jar
+          file=build/libs/mine-rpg-1.20.1-0.0.26-alpha.jar
           test -s "$file"
           jar tf "$file" > jar-contents.txt
           grep -Fx 'META-INF/mods.toml' jar-contents.txt
@@ -104,9 +104,14 @@ jobs:
           grep -Fx 'io/github/sungpil987/minerpg/content/CrystalStalker.class' jar-contents.txt
           grep -Fx 'data/mine_rpg/structures/crystal_labyrinth/boss.nbt' jar-contents.txt
           grep -Fx 'data/mine_rpg/worldgen/template_pool/crystal_labyrinth/stage1.json' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/adventure/SpiritTravel.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/ForestWarden.class' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/SpiritHare.class' jar-contents.txt
+          grep -Fx 'data/mine_rpg/dimension/spirit_forest.json' jar-contents.txt
+          grep -Fx 'data/mine_rpg/structures/spirit_shrine.nbt' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mine-rpg-1.20.1
-          path: build/libs/mine-rpg-1.20.1-0.0.25-alpha.jar
+          path: build/libs/mine-rpg-1.20.1-0.0.26-alpha.jar
           if-no-files-found: error

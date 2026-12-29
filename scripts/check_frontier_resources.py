@@ -230,3 +230,31 @@ for pool,rooms in {"start":["entrance"],"stage1":["combat","treasure"],"stage2":
     assert {e["element"]["location"] for e in obj["elements"]}=={"mine_rpg:crystal_labyrinth/"+r for r in rooms}
     assert all(e["element"]["projection"]=="rigid" and e["weight"]>0 for e in obj["elements"])
 print("Crystal labyrinth modules, connectors, pools and assets passed")
+
+for item in ("spirit_crystal","spirit_key","spirit_essence","warden_heart","spirit_blade","spirit_tea"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for block in ("spirit_crystal_ore","spirit_bloom","spirit_altar"):
+    png_check(assets/"textures/block"/(block+".png"),16,16)
+for mob in ("thorn_spirit","forest_warden"):
+    png_check(assets/"textures/entity"/(mob+".png"),64,64)
+png_check(assets/"textures/entity/spirit_hare.png",64,32)
+dimension=json.loads((data/"dimension/spirit_forest.json").read_text())
+assert dimension["type"]=="mine_rpg:spirit_forest"
+assert {b["biome"] for b in dimension["generator"]["biome_source"]["biomes"]}=={"mine_rpg:spirit_grove","mine_rpg:luminous_wood"}
+for id in ("spirit_grove","luminous_wood"):
+    biome=json.loads((data/"worldgen/biome"/(id+".json")).read_text())
+    assert biome["spawners"]["monster"][0]["type"]=="mine_rpg:thorn_spirit"
+    assert biome["spawners"]["creature"][0]["type"]=="mine_rpg:spirit_hare"
+    assert "mine_rpg:spirit_crystal_ore" in biome["features"][6]
+    assert "mine_rpg:spirit_blooms" in biome["features"][9]
+shrine=read_nbt(data/"structures/spirit_shrine.nbt")
+assert shrine["size"]==[19,8,19] and shrine["DataVersion"]==3465
+assert len(shrine["blocks"])==2581 and len({tuple(b["pos"]) for b in shrine["blocks"]})==2581
+blocks={tuple(b["pos"]):shrine["palette"][b["state"]]["Name"] for b in shrine["blocks"]}
+assert blocks[(9,1,11)]=="mine_rpg:spirit_altar"
+assert all(blocks[(9,y,z)]=="minecraft:air" for y in (1,2) for z in range(0,11))
+assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/spirit_shrine" for b in shrine["blocks"])==2
+print("Spirit Forest dimension, biome, shrine and assets passed")
