@@ -154,3 +154,8 @@
 - PR #26 최종 build 52454013728 success / smoke 52454013771 success (RCON actual Spirit Forest chunk loaded), main e91fd24, artifact 18115114817. 이전 recipe ID 오류 및 Rabbit generic mismatch 해결.
 - 신규 CI: 양 차원 RCON forceload 및 if loaded 확인, NBT 구조물2/통로/보물/제단, PNG/biome/recipe, 귀환 별도 NBT 키. 결과 미확인.
 - 실제 플레이 미검증: 신규 지형/성채·폐허 생성/회전·스폰/보스 제단 및 전투, 열쇠/좌표/사망/전투 제한/다른 모드, 연대기 최초 보상과 저장. 왕국은 vanilla overworld noise 기반, 2개 독립 바이옴, 고정 구조물 2개(실제 거대 도시는 아님), 독자 지형 노이즈/물리 포탈/전용 환경음 미구현. 몬스터 기본 humanoid 모델 기반. 사망 후 귀환 실패 가능(안전 지점 없음). 이전 월드 백업 권장.
+
+## 수정의 심연 0.0.28-alpha
+- PR #27 build 52455293584 success / smoke 52455293570 success (두 차원 실제 청크 로딩), main 8bc41bb, artifact 18115659113.
+- 신규 CI: 세 차원 RCON forceload/if loaded, NBT2 크기/위치/통로/보물/제단, PNG/biome/recipe, 3개 귀환 별도 키. 결과 미확인.
+- 실제 플레이 미검증: 지하 착지 가능률/청크 부하/귀환/사망/저장, 지형 및 광맥 노출/스폰/구조물 접근성/보스 패턴/마나 지팡이 공격·쿨다운·내구도/다른 모드. 기존 caves preset, 광맥형 결정(독립 거대 수정 지형 모델 아님), 고정 지하 구조물 2개이며 입구가 암석에 막힐 수 있음. 지팡이는 별도 마법 아이템이라 등급/강화/재련 태그 연결 안 됨. 보스 패턴 상태는 재로드 시 초기화. 원본 월드 백업 권장. 진행률 기존 REQ 부분 확장이므로 22.4% 유지.

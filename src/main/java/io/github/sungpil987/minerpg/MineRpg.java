@@ -80,6 +80,7 @@ public final class MineRpg {
             .then(storageCommands())
             .then(adventureCommands())
             .then(questCommands())
+            .then(Commands.literal("abyss_return").executes(c->io.github.sungpil987.minerpg.adventure.SpiritTravel.travel(c.getSource().getPlayerOrException(),true,io.github.sungpil987.minerpg.adventure.SpiritTravel.ABYSS)))
             .then(Commands.literal("kingdom_return").executes(c->io.github.sungpil987.minerpg.adventure.SpiritTravel.travel(c.getSource().getPlayerOrException(),true,io.github.sungpil987.minerpg.adventure.SpiritTravel.KINGDOM)))
             .then(Commands.literal("spirit_return").executes(c->io.github.sungpil987.minerpg.adventure.SpiritTravel.travel(c.getSource().getPlayerOrException(),true)))
             .then(Commands.literal("market").executes(c->{io.github.sungpil987.minerpg.economy.MarketMenu.open(c.getSource().getPlayerOrException());return 1;}))

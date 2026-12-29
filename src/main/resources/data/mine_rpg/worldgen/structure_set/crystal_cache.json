@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mine_rpg:crystal_cache",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 7,
+    "salt": 18274052
+  }
+}

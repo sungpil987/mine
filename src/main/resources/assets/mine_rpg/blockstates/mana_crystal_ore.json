@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mine_rpg:block/mana_crystal_ore"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0,
+  "effects": {
+    "fog_color": 2639454,
+    "water_color": 4553645,
+    "water_fog_color": 3165810,
+    "sky_color": 3090505,
+    "ambient_particle": {
+      "options": {
+        "type": "minecraft:enchant"
+      },
+      "probability": 0.006
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 4000,
+      "block_search_extent": 8,
+      "offset": 2
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "mine_rpg:abyss_golem",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "mine_rpg:prism_wraith",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": []
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "mine_rpg:mana_crystal_ore",
+      "mine_rpg:luminous_prism_vein",
+      "mine_rpg:abyss_amethyst"
+    ],
+    [],
+    [],
+    [],
+    []
+  ]
+}

@@ -29,7 +29,7 @@ public final class EliteEvents {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void spawn(MobSpawnEvent.FinalizeSpawn e){
-        if(!(e.getEntity() instanceof Monster mob)||mob instanceof RuinGuardian||mob instanceof CrystalColossus||mob instanceof ForestWarden||mob instanceof FallenKing||mob.isPersistenceRequired()
+        if(!(e.getEntity() instanceof Monster mob)||mob instanceof RuinGuardian||mob instanceof CrystalColossus||mob instanceof ForestWarden||mob instanceof FallenKing||mob instanceof PrismTitan||mob.isPersistenceRequired()
             ||e.getSpawnType()!=MobSpawnType.NATURAL||mob.getPersistentData().contains(KEY)||mob.hasCustomName())return;
         if(mob.getRandom().nextFloat()>=.06f)return;
         int first=mob.getRandom().nextInt(EliteTrait.values().length);

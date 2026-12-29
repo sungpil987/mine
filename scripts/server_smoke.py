@@ -48,7 +48,7 @@ with log.open("wb") as out:
         while time.monotonic()<end and p.poll() is None:
             contents=log.read_text(encoding="utf-8",errors="replace")
             if 'Done (' in contents and 'For help, type "help"' in contents:
-                ready=all(verify_dimension(d) for d in ('spirit_forest','forgotten_kingdom'))
+                ready=all(verify_dimension(d) for d in ('spirit_forest','forgotten_kingdom','crystal_abyss'))
                 break
             time.sleep(2)
     finally:
@@ -63,4 +63,4 @@ print(contents[-16000:])
 if any(marker in contents for marker in ("Parsing error loading recipe mine_rpg:","Failed to parse mine_rpg:","Feature placement failed")):
     raise SystemExit("Mine RPG data or worldgen error")
 if not ready: raise SystemExit("Forge server or actual custom dimension chunk load failed")
-print("Forge development server and both custom dimension chunk loads verified")
+print("Forge development server and three custom dimension chunk loads verified")

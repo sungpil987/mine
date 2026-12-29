@@ -29,10 +29,16 @@ public final class FrontierRenderers {
     private static final ModelLayerLocation FALLEN_KNIGHT_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"fallen_knight"),"main");
     private static final ModelLayerLocation ROYAL_SENTINEL_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"royal_sentinel"),"main");
     private static final ModelLayerLocation KING_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"fallen_king"),"main");
+    private static final ModelLayerLocation ABYSS_GOLEM_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"abyss_golem"),"main");
+    private static final ModelLayerLocation PRISM_WRAITH_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"prism_wraith"),"main");
+    private static final ModelLayerLocation PRISM_TITAN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"prism_titan"),"main");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
         e.registerLayerDefinition(FALLEN_KNIGHT_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.25f),0);mesh.getRoot().getChild("left_arm").addOrReplaceChild("shield",CubeListBuilder.create().texOffs(0,48).addBox(3,0,-5,2,11,10),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
         e.registerLayerDefinition(ROYAL_SENTINEL_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.5f),0);mesh.getRoot().getChild("body").addOrReplaceChild("plating",CubeListBuilder.create().texOffs(0,48).addBox(-4,0,-4,8,10,2),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
         e.registerLayerDefinition(KING_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.6f),0);mesh.getRoot().getChild("head").addOrReplaceChild("crown",CubeListBuilder.create().texOffs(0,48).addBox(-5,-11,-5,10,3,10),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
+        e.registerLayerDefinition(ABYSS_GOLEM_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.5f),0);mesh.getRoot().getChild("body").addOrReplaceChild("prism",CubeListBuilder.create().texOffs(0,48).addBox(-3,0,-6,6,10,4),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
+        e.registerLayerDefinition(PRISM_WRAITH_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0f),0);mesh.getRoot().getChild("head").addOrReplaceChild("crest",CubeListBuilder.create().texOffs(0,48).addBox(-2,-15,-1,4,7,2),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
+        e.registerLayerDefinition(PRISM_TITAN_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.75f),0);mesh.getRoot().getChild("body").addOrReplaceChild("core",CubeListBuilder.create().texOffs(0,48).addBox(-3,1,-6,6,8,4),PartPose.ZERO);mesh.getRoot().getChild("head").addOrReplaceChild("crown",CubeListBuilder.create().texOffs(24,48).addBox(-5,-14,-2,3,6,3).texOffs(40,48).addBox(2,-14,-2,3,6,3),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
         e.registerLayerDefinition(THORN_LAYER,()->{
             var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
             mesh.getRoot().getChild("head").addOrReplaceChild("branches",CubeListBuilder.create().texOffs(0,48).addBox(-6,-12,0,2,7,2).texOffs(12,48).addBox(4,-12,0,2,7,2),PartPose.ZERO);
@@ -87,7 +93,7 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);e.registerEntityRenderer(FrontierContent.THORN_SPIRIT.get(),ThornRenderer::new);e.registerEntityRenderer(FrontierContent.WARDEN.get(),ForestRenderer::new);e.registerEntityRenderer(FrontierContent.SPIRIT_HARE.get(),HareRenderer::new);e.registerEntityRenderer(FrontierContent.FALLEN_KNIGHT.get(),FallenKnightRenderer::new);e.registerEntityRenderer(FrontierContent.ROYAL_SENTINEL.get(),RoyalSentinelRenderer::new);e.registerEntityRenderer(FrontierContent.KING.get(),FallenKingRenderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);e.registerEntityRenderer(FrontierContent.THORN_SPIRIT.get(),ThornRenderer::new);e.registerEntityRenderer(FrontierContent.WARDEN.get(),ForestRenderer::new);e.registerEntityRenderer(FrontierContent.SPIRIT_HARE.get(),HareRenderer::new);e.registerEntityRenderer(FrontierContent.FALLEN_KNIGHT.get(),FallenKnightRenderer::new);e.registerEntityRenderer(FrontierContent.ROYAL_SENTINEL.get(),RoyalSentinelRenderer::new);e.registerEntityRenderer(FrontierContent.KING.get(),FallenKingRenderer::new);e.registerEntityRenderer(FrontierContent.ABYSS_GOLEM.get(),AbyssGolemRenderer::new);e.registerEntityRenderer(FrontierContent.PRISM_WRAITH.get(),PrismWraithRenderer::new);e.registerEntityRenderer(FrontierContent.PRISM_TITAN.get(),PrismTitanRenderer::new);}
     private static final class FallenKnightRenderer extends MobRenderer<FallenKnight,HumanoidModel<FallenKnight>>{
         FallenKnightRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(FALLEN_KNIGHT_LAYER)),.6f);}
         @Override public ResourceLocation getTextureLocation(FallenKnight e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/fallen_knight.png");}
@@ -102,6 +108,21 @@ public final class FrontierRenderers {
         FallenKingRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(KING_LAYER)),.6f);}
         @Override public ResourceLocation getTextureLocation(FallenKing e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/fallen_king.png");}
         @Override protected void scale(FallenKing e,com.mojang.blaze3d.vertex.PoseStack pose,float t){pose.scale(1.45f,1.45f,1.45f);}
+    }
+    private static final class AbyssGolemRenderer extends MobRenderer<AbyssGolem,HumanoidModel<AbyssGolem>>{
+        AbyssGolemRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(ABYSS_GOLEM_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(AbyssGolem e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/abyss_golem.png");}
+        
+    }
+    private static final class PrismWraithRenderer extends MobRenderer<PrismWraith,HumanoidModel<PrismWraith>>{
+        PrismWraithRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(PRISM_WRAITH_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(PrismWraith e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/prism_wraith.png");}
+        
+    }
+    private static final class PrismTitanRenderer extends MobRenderer<PrismTitan,HumanoidModel<PrismTitan>>{
+        PrismTitanRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(PRISM_TITAN_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(PrismTitan e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/prism_titan.png");}
+        @Override protected void scale(PrismTitan e,com.mojang.blaze3d.vertex.PoseStack pose,float t){pose.scale(1.5f,1.5f,1.5f);}
     }
     private static final class ThornRenderer extends MobRenderer<ThornSpirit,HumanoidModel<ThornSpirit>>{
         ThornRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(THORN_LAYER)),.5f);}

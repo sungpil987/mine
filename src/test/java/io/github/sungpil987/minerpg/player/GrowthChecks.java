@@ -426,6 +426,9 @@ public final class GrowthChecks {
         var kingdomPoint=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(-40,80,23));
         io.github.sungpil987.minerpg.adventure.TravelData.put(forestReturn,"mine_rpg_kingdom_return",kingdomPoint);
         require(kingdomPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_kingdom_return"))&&forestPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_spirit_return")),"independent return positions");
-        System.out.println("Mine RPG growth, adventure, market and two-realm travel checks passed");
+        var abyssPoint=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(19,63,77));
+        io.github.sungpil987.minerpg.adventure.TravelData.put(forestReturn,"mine_rpg_abyss_return",abyssPoint);
+        require(abyssPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_abyss_return"))&&kingdomPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_kingdom_return"))&&forestPoint.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(forestReturn,"mine_rpg_spirit_return")),"three independent return positions");
+        System.out.println("Mine RPG growth, adventure, market and three-realm travel checks passed");
     }
 }

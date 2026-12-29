@@ -291,3 +291,36 @@ for id,size,count in (("royal_citadel",[25,12,25],5253),("ruined_quarter",[21,7,
         assert all(blocks[(10,y,z)]=="minecraft:air" for y in (1,2) for z in range(19))
 assert json.loads((data/"recipes/upgrade_stone_royal.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
 print("Forgotten Kingdom dimension, biome, citadel, quarter, and resources passed")
+
+for item in ("mana_crystal","prism_gem","titan_core","abyss_key","prism_staff"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for block in ("mana_crystal_ore","luminous_prism","prism_altar"):
+    png_check(assets/"textures/block"/(block+".png"),16,16)
+for mob in ("abyss_golem","prism_wraith","prism_titan"):
+    png_check(assets/"textures/entity"/(mob+".png"),64,64)
+abyss=json.loads((data/"dimension/crystal_abyss.json").read_text())
+assert abyss["type"]=="mine_rpg:crystal_abyss" and abyss["generator"]["settings"]=="minecraft:caves"
+assert {b["biome"] for b in abyss["generator"]["biome_source"]["biomes"]}=={"mine_rpg:prism_caverns","mine_rpg:mana_depths"}
+dtype=json.loads((data/"dimension_type/crystal_abyss.json").read_text())
+assert dtype["has_ceiling"] and not dtype["has_skylight"] and dtype["min_y"]==-64 and dtype["height"]==192
+for id in ("prism_caverns","mana_depths"):
+    biome=json.loads((data/"worldgen/biome"/(id+".json")).read_text())
+    assert {s["type"] for s in biome["spawners"]["monster"]}=={"mine_rpg:abyss_golem","mine_rpg:prism_wraith"}
+    assert set(biome["features"][6])=={"mine_rpg:mana_crystal_ore","mine_rpg:luminous_prism_vein","mine_rpg:abyss_amethyst"}
+for id,size,count in (("prism_sanctum",[23,10,23],5290),("crystal_cache",[11,6,13],858)):
+    template=read_nbt(data/"structures"/(id+".nbt"))
+    assert template["size"]==size and template["DataVersion"]==3465
+    assert len(template["blocks"])==count and len({tuple(b["pos"]) for b in template["blocks"]})==count
+    assert all(0<=v<s for b in template["blocks"] for v,s in zip(b["pos"],size))
+    assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/"+id for b in template["blocks"])==2
+    blocks={tuple(b["pos"]):template["palette"][b["state"]]["Name"] for b in template["blocks"]}
+    mid=size[0]//2
+    assert all(blocks[(mid,y,z)]=="minecraft:air" for y in (1,2) for z in range(0,5))
+    if id=="prism_sanctum":
+        assert blocks[(11,1,18)]=="mine_rpg:prism_altar"
+        assert all(blocks[(11,y,z)]=="minecraft:air" for y in (1,2) for z in range(18))
+assert json.loads((data/"recipes/upgrade_stone_prism.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
+print("Crystal Abyss dimension, caves, sanctum, cache and resources passed")
