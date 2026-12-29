@@ -51,12 +51,17 @@ public final class FrontierContent {
         .sized(1.35f,2.9f).clientTrackingRange(10).build("mine_rpg:ruin_guardian"));
     public static final RegistryObject<Item> CRAWLER_EGG=ITEMS.register("ash_crawler_spawn_egg",()->new ForgeSpawnEggItem(CRAWLER,0x3a2429,0xffa047,new Item.Properties()));
     public static final RegistryObject<Item> GUARDIAN_EGG=ITEMS.register("ruin_guardian_spawn_egg",()->new ForgeSpawnEggItem(GUARDIAN,0x4c514d,0xd9b76b,new Item.Properties()));
+    public static final RegistryObject<Item> BAG=ITEMS.register("adventurer_bag",io.github.sungpil987.minerpg.adventure.BagItem::new);
+    public static final RegistryObject<Item> RETURN_STONE=ITEMS.register("return_stone",io.github.sungpil987.minerpg.adventure.ReturnStone::new);
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(ForgeRegistries.MENU_TYPES,MineRpg.MOD_ID);
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.adventure.BagMenu>> BAG_MENU=MENUS.register("adventurer_bag",
+        ()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.adventure.BagMenu::new));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
     private FrontierContent(){}
     public static void register(IEventBus bus){
-        BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);
+        BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
     private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());}

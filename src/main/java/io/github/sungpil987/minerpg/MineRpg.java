@@ -42,6 +42,8 @@ public final class MineRpg {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
         GrowthNetwork.register();
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.adventure.TravelEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.adventure.QuestEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.content.FrontierEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.HarvestEvents.class);
         MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.SurvivalEvents.class);
@@ -72,6 +74,8 @@ public final class MineRpg {
             .then(sortCommands())
             .then(utilityCommands())
             .then(storageCommands())
+            .then(adventureCommands())
+            .then(questCommands())
             .then(Commands.literal("lock").executes(c -> setLock(c.getSource().getPlayerOrException(),true)))
             .then(Commands.literal("unlock").executes(c -> setLock(c.getSource().getPlayerOrException(),false)))
             .then(jobCommands())
@@ -86,6 +90,18 @@ public final class MineRpg {
                     }))));
     }
 
+    private LiteralArgumentBuilder<CommandSourceStack> adventureCommands(){
+        return Commands.literal("travel")
+            .then(Commands.literal("home").executes(c->io.github.sungpil987.minerpg.adventure.TravelEvents.show(c.getSource().getPlayerOrException(),false)))
+            .then(Commands.literal("death").executes(c->io.github.sungpil987.minerpg.adventure.TravelEvents.show(c.getSource().getPlayerOrException(),true)));
+    }
+    private LiteralArgumentBuilder<CommandSourceStack> questCommands(){
+        var root=Commands.literal("quest").executes(c->io.github.sungpil987.minerpg.adventure.QuestEvents.show(c.getSource().getPlayerOrException()));
+        var claim=Commands.literal("claim");
+        for(var q:io.github.sungpil987.minerpg.adventure.QuestEvents.Quest.values())
+            claim.then(Commands.literal(q.id()).executes(c->io.github.sungpil987.minerpg.adventure.QuestEvents.claim(c.getSource().getPlayerOrException(),q)));
+        return root.then(claim);
+    }
     private LiteralArgumentBuilder<CommandSourceStack> utilityCommands(){
         var root=Commands.literal("utility");
         for(var feature:io.github.sungpil987.minerpg.utility.UtilityOptions.Feature.values()){
