@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mine_rpg:elite_shard"
+    },
+    {
+      "item": "mine_rpg:stormcrystal"
+    }
+  ],
+  "result": {
+    "item": "mine_rpg:upgrade_stone",
+    "count": 2
+  }
+}

@@ -17,6 +17,11 @@
     "mine_rpg:emberblade",
     "mine_rpg:guardian_axe",
     "mine_rpg:storm_sword",
-    "mine_rpg:shadow_dagger"
+    "mine_rpg:shadow_dagger",
+    "mine_rpg:warrior_cleaver",
+    "mine_rpg:knight_hammer",
+    "mine_rpg:venom_knife",
+    "mine_rpg:arcane_staff",
+    "mine_rpg:holy_scepter"
   ]
 }

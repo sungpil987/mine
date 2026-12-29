@@ -33,15 +33,17 @@ public final class GearEvents {
     public static void attributes(ItemAttributeModifierEvent event) {
         var stack = event.getItemStack();
         GearRarity rarity = GearData.read(stack);
-        if (rarity == null) return;
+        var upgrade=UpgradeData.read(stack.getTag());
+        int rank=GearData.eligible(stack)&&upgrade!=null?upgrade.rank():0;
+        if (rarity == null && rank==0) return;
         EquipmentSlot slot = event.getSlotType();
         if (stack.is(GearTags.ARMOR) && stack.getItem() instanceof ArmorItem armor
                 && armor.getEquipmentSlot() == slot) {
-            add(event, Attributes.ARMOR, rarity.armorBonus(), AttributeModifier.Operation.ADDITION, "armor");
+            add(event, Attributes.ARMOR, (rarity==null?0:rarity.armorBonus())+rank*.4, AttributeModifier.Operation.ADDITION, "armor");
         } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearTags.MELEE)) {
-            add(event, Attributes.ATTACK_DAMAGE, rarity.meleeBonus(), AttributeModifier.Operation.ADDITION, "melee");
+            add(event, Attributes.ATTACK_DAMAGE, (rarity==null?0:rarity.meleeBonus())+rank*.75, AttributeModifier.Operation.ADDITION, "melee");
         } else if (slot == EquipmentSlot.MAINHAND && stack.is(GearTags.RANGED)) {
-            add(event, Attributes.MOVEMENT_SPEED, rarity.rangedMovementBonus(), AttributeModifier.Operation.MULTIPLY_BASE, "ranged");
+            add(event, Attributes.MOVEMENT_SPEED, rarity==null?0:rarity.rangedMovementBonus(), AttributeModifier.Operation.MULTIPLY_BASE, "ranged");
         }
     }
 
@@ -58,7 +60,11 @@ public final class GearEvents {
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
         GearRarity rarity = GearData.read(event.getItemStack());
-        if (rarity == null || event.getToolTip().isEmpty()) return;
+        if(event.getToolTip().isEmpty())return;
+        var upgrade=UpgradeData.read(event.getItemStack().getTag());
+        if(GearData.eligible(event.getItemStack())&&upgrade!=null&&upgrade.rank()>0)
+            event.getToolTip().add(Component.translatable("mine_rpg.upgrade.rank",upgrade.rank()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if(rarity==null)return;
         event.getToolTip().add(1, Component.translatable("mine_rpg.rarity.label",
             Component.translatable(rarity.key())).withStyle(rarity.color()));
     }

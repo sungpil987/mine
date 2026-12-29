@@ -77,6 +77,7 @@ public final class MineRpg {
             .then(storageCommands())
             .then(adventureCommands())
             .then(questCommands())
+            .then(Commands.literal("upgrade").executes(c->{var p=c.getSource().getPlayerOrException();return io.github.sungpil987.minerpg.equipment.UpgradeService.attempt(p,p.getInventory().selected);}))
             .then(Commands.literal("lock").executes(c -> setLock(c.getSource().getPlayerOrException(),true)))
             .then(Commands.literal("unlock").executes(c -> setLock(c.getSource().getPlayerOrException(),false)))
             .then(jobCommands())

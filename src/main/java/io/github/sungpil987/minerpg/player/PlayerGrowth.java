@@ -53,6 +53,10 @@ public final class PlayerGrowth {
     }
     public int maxMana() { return CombatMath.maxMana(stat(Stat.INTELLIGENCE), stat(Stat.SPIRIT)); }
     public int mana() { return Math.min(mana, maxMana()); }
+    public boolean spendMana(int amount){
+        if(!writable()||amount<=0||mana()<amount)return false;
+        mana=mana()-amount;return true;
+    }
     public boolean regenerateMana(int amount) {
         if (!writable() || amount <= 0 || mana() >= maxMana()) return false;
         mana = (int)Math.min(maxMana(), (long)mana() + amount);

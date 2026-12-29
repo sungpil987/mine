@@ -75,6 +75,12 @@ public final class FrontierContent {
         .sized(.6f,1.8f).clientTrackingRange(8).build("mine_rpg:cave_wraith"));
     public static final RegistryObject<Item> DUNE_EGG=ITEMS.register("dune_hunter_spawn_egg",()->new ForgeSpawnEggItem(DUNE_HUNTER,0x9d7540,0x465e42,new Item.Properties()));
     public static final RegistryObject<Item> WRAITH_EGG=ITEMS.register("cave_wraith_spawn_egg",()->new ForgeSpawnEggItem(CAVE_WRAITH,0x28213b,0xa467ce,new Item.Properties()));
+    public static final RegistryObject<Item> UPGRADE_STONE=ITEMS.register("upgrade_stone",()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> WARRIOR_CLEAVER=ITEMS.register("warrior_cleaver",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.WARRIOR,5,-2.7f));
+    public static final RegistryObject<Item> KNIGHT_HAMMER=ITEMS.register("knight_hammer",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.KNIGHT,5,-3.1f));
+    public static final RegistryObject<Item> VENOM_KNIFE=ITEMS.register("venom_knife",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.ASSASSIN,2,-1.6f));
+    public static final RegistryObject<Item> ARCANE_STAFF=ITEMS.register("arcane_staff",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.MAGE,2,-2.7f));
+    public static final RegistryObject<Item> HOLY_SCEPTER=ITEMS.register("holy_scepter",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.PRIEST,2,-2.6f));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
