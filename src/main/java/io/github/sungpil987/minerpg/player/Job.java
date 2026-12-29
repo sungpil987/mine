@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** Stable class IDs. NONE is the unrestricted starting state. */
 public enum Job {
-    NONE(0, 0), WARRIOR(200, 10), RANGER(160, 8), MAGE(100, 12);
+    NONE(0, 0), WARRIOR(200, 10), RANGER(160, 8), MAGE(100, 12), KNIGHT(220, 12), ASSASSIN(140, 10), PRIEST(180, 14);
 
     public static final int MIN_LEVEL = 3;
     private final int cooldownTicks, manaCost;
@@ -25,6 +25,9 @@ public enum Job {
             case WARRIOR -> melee ? 1.15F : 1F;
             case RANGER -> arrow ? 1.20F : 1F;
             case MAGE -> magic ? 1.25F : 1F;
+            case KNIGHT -> melee ? 1.08F : 1F;
+            case ASSASSIN -> melee ? 1.18F : 1F;
+            case PRIEST -> magic ? 1.15F : 1F;
             default -> 1F;
         };
     }

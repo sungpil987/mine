@@ -38,14 +38,15 @@ public final class JobSkills {
         }
         // Consume once, before effects, to avoid reentrant duplicate casts.
         if (!data.startJobSkill(now)) return Result.COOLDOWN;
+        int rank=data.activeRank();Promotion promotion=data.promotion();
         switch (job) {
             case WARRIOR -> {
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80+rank*20, 0));
                 level.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1, player.getZ(), 18, .5, .55, .5, .12);
                 level.playSound(null, player.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, .8F, .8F);
             }
             case RANGER -> {
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100+rank*20, 1));
                 level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + .2, player.getZ(), 16, .4, .15, .4, .05);
                 level.playSound(null, player.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, .65F, 1.3F);
             }
@@ -56,14 +57,52 @@ public final class JobSkills {
                     Vec3 point = from.add(delta.scale(i / 16.0));
                     level.sendParticles(ParticleTypes.END_ROD, point.x, point.y, point.z, 1, 0, 0, 0, 0);
                 }
-                target.hurt(level.damageSources().indirectMagic(player, player), job.arcaneDamage(data.stat(Stat.INTELLIGENCE)));
+                target.hurt(level.damageSources().indirectMagic(player, player), job.arcaneDamage(data.stat(Stat.INTELLIGENCE))+rank*1.2f+(promotion==Promotion.ARCHMAGE?4:0));
                 level.playSound(null, player.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, .75F, 1.15F);
             }
+            case KNIGHT -> {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,120+rank*20,1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120+rank*20,0));
+                level.playSound(null,player.blockPosition(),SoundEvents.SHIELD_BLOCK,SoundSource.PLAYERS,1,.7f);
+            }
+            case ASSASSIN -> {
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80+rank*20,1));
+                player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,60+rank*10,0));
+                level.sendParticles(ParticleTypes.SMOKE,player.getX(),player.getY()+.8,player.getZ(),22,.4,.5,.4,.04);
+            }
+            case PRIEST -> {
+                player.heal(4+rank*1.5f);
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,80+rank*20,0));
+                pulse(player,4,3+rank);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER,player.getX(),player.getY()+1,player.getZ(),20,.5,.6,.5,.08);
+            }
             default -> { return Result.NO_JOB; }
+        }
+        switch(promotion){
+            case BERSERKER -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,100+rank*20,0));
+            case SWORDMASTER -> pulse(player,3,4+rank);
+            case MARKSMAN -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80+rank*15,2));
+            case BEAST_HUNTER -> nearby(player,5).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,1),player));
+            case ELEMENTALIST -> {if(target!=null){target.setSecondsOnFire(4);target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),player);}}
+            case PALADIN -> player.heal(6+rank);
+            case DARK_KNIGHT -> pulse(player,4,5+rank);
+            case SHADOW_LORD -> player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,160+rank*20,0));
+            case POISONER -> nearby(player,4).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.POISON,100+rank*10,0),player));
+            case INQUISITOR -> pulse(player,5,5+rank);
+            case LIGHT_GUARDIAN -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,120+rank*20,1));
+            default -> {}
         }
         return Result.SUCCESS;
     }
 
+    private static java.util.List<LivingEntity> nearby(ServerPlayer p,int range){
+        var list=p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(range),e->e instanceof Enemy&&e.isAlive()&&p.distanceToSqr(e)<=range*range&&p.hasLineOfSight(e));
+        list.sort(Comparator.comparingDouble(p::distanceToSqr));return list.subList(0,Math.min(6,list.size()));
+    }
+    private static void pulse(ServerPlayer p,int range,float damage){
+        for(var e:nearby(p,range))e.hurt(p.serverLevel().damageSources().indirectMagic(p,p),damage);
+        p.serverLevel().sendParticles(ParticleTypes.END_ROD,p.getX(),p.getY()+.6,p.getZ(),28,range*.45,.4,range*.45,.06);
+    }
     private static LivingEntity target(ServerPlayer player) {
         Vec3 start = player.getEyePosition(), end = start.add(player.getLookAngle().scale(12));
         return player.serverLevel().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().expandTowards(end.subtract(start)).inflate(1),

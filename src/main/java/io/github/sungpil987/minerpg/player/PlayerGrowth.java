@@ -7,12 +7,15 @@ import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 6;
+    public static final int SCHEMA = 7;
     private int xp, statPoints, skillPoints;
     private int level = 1, levelXp, requiredXp = 100, earnedStats, earnedSkills;
     private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
     private Job job = Job.NONE;
+    private Promotion promotion=Promotion.NONE;
+    private int activeRank,passiveRank;
+    public static final int MAX_SKILL_RANK=5;
     private long jobSkillReadyAt;
     private int mana = CombatMath.maxMana(0, 0);
     private final ActivityBudget activityBudget = new ActivityBudget();
@@ -35,6 +38,19 @@ public final class PlayerGrowth {
     public int spentStatPoints() { return stats.values().stream().mapToInt(Integer::intValue).sum(); }
 
     public Job job() { return job; }
+    public Promotion promotion(){return promotion;}
+    public int activeRank(){return activeRank;}
+    public int passiveRank(){return passiveRank;}
+    public boolean train(boolean passive){
+        if(!writable()||job==Job.NONE||skillPoints<=0)return false;
+        if(passive){if(activeRank<1||passiveRank>=MAX_SKILL_RANK)return false;passiveRank++;}
+        else{if(activeRank>=MAX_SKILL_RANK)return false;activeRank++;}
+        skillPoints--;return true;
+    }
+    public boolean promote(Promotion next){
+        if(!writable()||promotion!=Promotion.NONE||next==null||!next.available(job,level(),activeRank))return false;
+        promotion=next;return true;
+    }
     public int maxMana() { return CombatMath.maxMana(stat(Stat.INTELLIGENCE), stat(Stat.SPIRIT)); }
     public int mana() { return Math.min(mana, maxMana()); }
     public boolean regenerateMana(int amount) {
@@ -119,6 +135,8 @@ public final class PlayerGrowth {
         tag.put("stats", ranks);
         tag.put("activity_budget", activityBudget.save());
         tag.putString("job", job.id());
+        tag.putString("promotion",promotion.id());
+        tag.putInt("active_rank",activeRank);tag.putInt("passive_rank",passiveRank);
         tag.putLong("job_skill_ready_at", jobSkillReadyAt);
         tag.putInt("mana", mana());
         return tag;
@@ -128,6 +146,7 @@ public final class PlayerGrowth {
         stats.clear();
         level = 1; levelXp = earnedStats = earnedSkills = 0; requiredXp = 100;
         job = Job.NONE;
+        promotion=Promotion.NONE;activeRank=passiveRank=0;
         jobSkillReadyAt = 0;
         mana = 0;
         activityBudget.load(new CompoundTag());
@@ -171,7 +190,13 @@ public final class PlayerGrowth {
         mana = tag.getInt("schema_version") >= 5 && tag.contains("mana", Tag.TAG_ANY_NUMERIC)
             ? (int)Math.max(0L, Math.min((long)maxMana(), tag.getLong("mana"))) : maxMana();
         statPoints = boundedPoints(tag, "stat_points", budget);
-        skillPoints = boundedPoints(tag, "skill_points", earnedSkills);
+        if(tag.getInt("schema_version")>=7&&job!=Job.NONE){
+            activeRank=GrowthRules.bounded(tag.getLong("active_rank"),0,Math.min(MAX_SKILL_RANK,earnedSkills));
+            passiveRank=activeRank==0?0:GrowthRules.bounded(tag.getLong("passive_rank"),0,Math.min(MAX_SKILL_RANK,earnedSkills-activeRank));
+            var savedPromotion=Promotion.fromId(tag.getString("promotion"));
+            if(savedPromotion.available(job,level(),activeRank))promotion=savedPromotion;
+        }
+        skillPoints = boundedPoints(tag, "skill_points", earnedSkills-activeRank-passiveRank);
     }
 
     private static int boundedPoints(CompoundTag tag, String key, int maximum) {

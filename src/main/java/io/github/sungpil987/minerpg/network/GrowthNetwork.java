@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "9";
+    private static final String PROTOCOL = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -98,6 +98,12 @@ public final class GrowthNetwork {
                 case GrowthRequest.CHOOSE -> {
                     if (!data.chooseJob(Job.values()[request.argument()]))
                         player.displayClientMessage(Component.translatable("mine_rpg.job.denied", Job.MIN_LEVEL), true);
+                }
+                case GrowthRequest.TRAIN -> {
+                    if(!data.train(request.argument()==1))player.displayClientMessage(Component.translatable("mine_rpg.career.denied"),true);
+                }
+                case GrowthRequest.PROMOTE -> {
+                    if(!data.promote(Promotion.values()[request.argument()]))player.displayClientMessage(Component.translatable("mine_rpg.career.denied"),true);
                 }
                 case GrowthRequest.CAST -> {
                     JobSkills.Result result = JobSkills.cast(player, data);

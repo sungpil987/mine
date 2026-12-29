@@ -16,6 +16,15 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public final class JobEvents {
     private JobEvents() {}
 
+    @SubscribeEvent(priority=EventPriority.LOW)
+    public static void defense(LivingHurtEvent e){
+        if(!(e.getEntity() instanceof ServerPlayer p)||!ActivityEvents.eligible(p)||e.getAmount()<=0||!Float.isFinite(e.getAmount()))return;
+        p.getCapability(GrowthCapability.TYPE).ifPresent(data->{
+            if(!data.writable()||data.job()!=Job.KNIGHT)return;
+            float reduction=.08f+.015f*data.passiveRank()+(data.promotion()==Promotion.PALADIN?.07f:0);
+            e.setAmount(e.getAmount()*(1-reduction));
+        });
+    }
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void outgoingDamage(LivingHurtEvent event) {
         if (event.getEntity().level().isClientSide) return;
@@ -30,7 +39,13 @@ public final class JobEvents {
             if (!data.writable() || !(melee || arrow || magic)) return;
             boolean critical = GrowthConfig.CRIT_ENABLED.get() && CombatMath.critical(player.getRandom().nextInt(10000),
                 CombatMath.critChance(data.stat(Stat.DEXTERITY), data.stat(Stat.LUCK), GrowthConfig.CRIT_BASE.get()));
-            event.setAmount(CombatMath.damage(event.getAmount(), data.job().damageMultiplier(melee, arrow, magic),
+            float multiplier=data.job().damageMultiplier(melee,arrow,magic);
+            if(multiplier>1)multiplier+=data.passiveRank()*.025f;
+            if(data.promotion()==Promotion.MARKSMAN&&arrow)multiplier+=.15f;
+            if(data.promotion()==Promotion.ARCHMAGE&&magic)multiplier+=.10f;
+            if(data.promotion()==Promotion.BERSERKER&&melee&&player.getHealth()<player.getMaxHealth()*.5f)multiplier+=.2f;
+            if(data.job()==Job.ASSASSIN&&melee&&event.getEntity().getHealth()<event.getEntity().getMaxHealth()*.35f)multiplier+=.15f;
+            event.setAmount(CombatMath.damage(event.getAmount(), multiplier,
                 critical, GrowthConfig.CRIT_DAMAGE.get()));
             if (critical && event.getEntity().level() instanceof ServerLevel level) {
                 var target = event.getEntity();

@@ -143,9 +143,23 @@ public final class MineRpg {
             if (job != Job.NONE) choose.then(Commands.literal(job.id())
                 .executes(context -> chooseJob(context.getSource(), job)));
         }
-        return root.then(choose);
+        var promote=Commands.literal("promote");
+        for(var path:io.github.sungpil987.minerpg.player.Promotion.values())if(path!=io.github.sungpil987.minerpg.player.Promotion.NONE)
+            promote.then(Commands.literal(path.id()).executes(c->career(c.getSource().getPlayerOrException(),path,-1)));
+        var train=Commands.literal("train")
+            .then(Commands.literal("active").executes(c->career(c.getSource().getPlayerOrException(),null,0)))
+            .then(Commands.literal("passive").executes(c->career(c.getSource().getPlayerOrException(),null,1)));
+        return root.then(choose).then(promote).then(train);
     }
 
+    private int career(ServerPlayer p,io.github.sungpil987.minerpg.player.Promotion path,int train){
+        var data=p.getCapability(GrowthCapability.TYPE).orElse(null);
+        if(!ActivityEvents.eligible(p)||!p.isAlive()||data==null)return 0;
+        boolean ok=path!=null?data.promote(path):data.train(train==1);
+        GrowthNetwork.sync(p);
+        p.sendSystemMessage(Component.translatable(ok?"mine_rpg.career.updated":"mine_rpg.career.denied"));
+        return ok?1:0;
+    }
     private int showJobs(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         PlayerGrowth data = source.getPlayerOrException().getCapability(GrowthCapability.TYPE).orElse(null);
         if (data == null || !data.writable()) {
