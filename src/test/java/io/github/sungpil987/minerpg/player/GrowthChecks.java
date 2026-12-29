@@ -228,6 +228,18 @@ public final class GrowthChecks {
             }
         }
         require(!io.github.sungpil987.minerpg.client.MenuLayout.fit(200,160).usable(), "compact fallback");
-        System.out.println("Mine RPG all growth, combat, progression and menu geometry regression checks passed");
+        var hud=io.github.sungpil987.minerpg.client.HudOptions.DEFAULT;
+        require(hud.equals(io.github.sungpil987.minerpg.client.HudOptions.decode(hud.encode())), "HUD settings roundtrip");
+        var customHud=hud.with(0,100).with(1,100).with(2,150).with(3,25).toggle(io.github.sungpil987.minerpg.client.HudOptions.XP);
+        require(!customHud.has(io.github.sungpil987.minerpg.client.HudOptions.XP) && customHud.height()==hud.height()-17, "HUD field toggle");
+        for(int[] size:new int[][]{{320,240},{854,480},{160,100}}){
+            var pos=customHud.fit(size[0],size[1]);
+            require(pos.x()>=0 && pos.y()>=0 && pos.x()+Math.ceil(164*pos.scale())<=size[0]
+                && pos.y()+Math.ceil(customHud.height()*pos.scale())<=size[1],"HUD fits screen");
+        }
+        require(customHud.with(2,999).scale()==150 && customHud.with(3,-1).opacity()==25,"HUD clamps");
+        var brokenPrefs=new java.util.Properties();brokenPrefs.setProperty("scale","broken");
+        require(io.github.sungpil987.minerpg.client.HudOptions.decode(brokenPrefs).scale()==100,"HUD malformed fallback");
+        System.out.println("Mine RPG growth, combat, progression, menu and HUD regression checks passed");
     }
 }

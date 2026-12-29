@@ -23,3 +23,5 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 성장 설정: 월드 serverconfig의 mine_rpg-server.toml [progression]에서 base_xp, xp_step, stat_points_per_level, skill_points_per_level 조절(서버 재시작 권장). 기존 레벨·포인트 및 진행 중 레벨 목표 유지. protocol 3 동일 버전 클라이언트/서버 필요. 기존 월드 백업 후 업그레이드.
 
 - P 통합 RPG 메뉴: 캐릭터(실제 모델/줌), 스탯(+ 투자), 직업(최초 1회 선택 확인), 스킬(마나/쿨다운/발동), 장비(실제 착용 현황과 툴팁). 장비 강화/장착 변경 및 스킬 트리는 아직 미구현. 작은 화면에서 GUI scale을 낮추세요. 인게임 검증 전.
+
+- P → 캐릭터 → HUD 설정에서 위치·크기·불투명도·레벨/직업·체력·XP·마나·스킬 표시 조정, 미리보기 및 완료로 저장. ESC/취소는 저장하지 않음. H 전체 표시 토글도 저장. config/mine_rpg-hud.properties에 클라이언트별 보관. vanilla HUD는 유지하며 실제 인게임 검증 필요.
