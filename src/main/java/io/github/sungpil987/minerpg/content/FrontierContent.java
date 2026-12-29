@@ -131,6 +131,21 @@ public final class FrontierContent {
     public static final RegistryObject<EntityType<ForestWarden>> WARDEN=ENTITIES.register("forest_warden",()->EntityType.Builder.of(ForestWarden::new,MobCategory.MONSTER).sized(1.2f,3f).clientTrackingRange(12).build("mine_rpg:forest_warden"));
     public static final RegistryObject<Item> THORN_EGG=ITEMS.register("thorn_spirit_spawn_egg",()->new ForgeSpawnEggItem(THORN_SPIRIT,0x253f29,0x9fe8ad,new Item.Properties()));
     public static final RegistryObject<Item> HARE_EGG=ITEMS.register("spirit_hare_spawn_egg",()->new ForgeSpawnEggItem(SPIRIT_HARE,0x9fdec4,0x266c55,new Item.Properties()));
+    public static final RegistryObject<Block> ANCIENT_ORE=BLOCKS.register("ancient_metal_ore",()->new Block(BlockBehaviour.Properties.of().strength(5,7).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final RegistryObject<Block> ROYAL_ALTAR=BLOCKS.register("royal_altar",()->new RoyalAltar(BlockBehaviour.Properties.of().strength(-1,3600000).lightLevel(s->6).noLootTable()));
+    public static final RegistryObject<Item> ANCIENT_ORE_ITEM=ITEMS.register("ancient_metal_ore",()->new BlockItem(ANCIENT_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> RAW_ANCIENT=ITEMS.register("raw_ancient_metal",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ANCIENT_INGOT=ITEMS.register("ancient_ingot",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ROYAL_SEAL=ITEMS.register("royal_seal",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> KING_CROWN=ITEMS.register("king_crown",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> KINGDOM_KEY=ITEMS.register("kingdom_key",KingdomKey::new);
+    public static final RegistryObject<Item> CURSED_BLADE=ITEMS.register("cursed_blade",CursedBlade::new);
+    public static final RegistryObject<Item> ROYAL_CHRONICLE=ITEMS.register("royal_chronicle",RoyalChronicle::new);
+    public static final RegistryObject<EntityType<FallenKnight>> FALLEN_KNIGHT=ENTITIES.register("fallen_knight",()->EntityType.Builder.of(FallenKnight::new,MobCategory.MONSTER).sized(.8f,2.2f).clientTrackingRange(12).build("mine_rpg:fallen_knight"));
+    public static final RegistryObject<EntityType<RoyalSentinel>> ROYAL_SENTINEL=ENTITIES.register("royal_sentinel",()->EntityType.Builder.of(RoyalSentinel::new,MobCategory.MONSTER).sized(.9f,2.4f).clientTrackingRange(12).build("mine_rpg:royal_sentinel"));
+    public static final RegistryObject<EntityType<FallenKing>> KING=ENTITIES.register("fallen_king",()->EntityType.Builder.of(FallenKing::new,MobCategory.MONSTER).sized(1.25f,3f).clientTrackingRange(12).build("mine_rpg:fallen_king"));
+    public static final RegistryObject<Item> KNIGHT_EGG=ITEMS.register("fallen_knight_spawn_egg",()->new ForgeSpawnEggItem(FALLEN_KNIGHT,0x3d4148,0xb88b47,new Item.Properties()));
+    public static final RegistryObject<Item> ROYAL_EGG=ITEMS.register("royal_sentinel_spawn_egg",()->new ForgeSpawnEggItem(ROYAL_SENTINEL,0x333d49,0x8ba1ae,new Item.Properties()));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -139,11 +154,13 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());e.put(STALKER.get(),CrystalStalker.attributes().build());e.put(COLOSSUS.get(),CrystalColossus.attributes().build());e.put(THORN_SPIRIT.get(),ThornSpirit.attributes().build());e.put(SPIRIT_HARE.get(),net.minecraft.world.entity.animal.Rabbit.createAttributes().build());e.put(WARDEN.get(),ForestWarden.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());e.put(STALKER.get(),CrystalStalker.attributes().build());e.put(COLOSSUS.get(),CrystalColossus.attributes().build());e.put(THORN_SPIRIT.get(),ThornSpirit.attributes().build());e.put(SPIRIT_HARE.get(),net.minecraft.world.entity.animal.Rabbit.createAttributes().build());e.put(WARDEN.get(),ForestWarden.attributes().build());e.put(FALLEN_KNIGHT.get(),FallenKnight.attributes().build());e.put(ROYAL_SENTINEL.get(),RoyalSentinel.attributes().build());e.put(KING.get(),FallenKing.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(DUNE_HUNTER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(FALLEN_KNIGHT.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(ROYAL_SENTINEL.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(THORN_SPIRIT.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(SPIRIT_HARE.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(type,level,reason,pos,random)->net.minecraft.world.entity.animal.Rabbit.checkRabbitSpawnRules(EntityType.RABBIT,level,reason,pos,random),SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CAVE_WRAITH.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}

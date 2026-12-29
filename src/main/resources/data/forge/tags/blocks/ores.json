@@ -7,6 +7,7 @@
     "mine_rpg:shadowstone_ore",
     "mine_rpg:cryptsteel_ore",
     "mine_rpg:mooncrystal_ore",
-    "mine_rpg:spirit_crystal_ore"
+    "mine_rpg:spirit_crystal_ore",
+    "mine_rpg:ancient_metal_ore"
   ]
 }

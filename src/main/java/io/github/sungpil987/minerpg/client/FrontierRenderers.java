@@ -26,7 +26,13 @@ public final class FrontierRenderers {
     private static final ModelLayerLocation COLOSSUS_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crystal_colossus"),"main");
     private static final ModelLayerLocation THORN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"thorn_spirit"),"main");
     private static final ModelLayerLocation WARDEN_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"forest_warden"),"main");
+    private static final ModelLayerLocation FALLEN_KNIGHT_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"fallen_knight"),"main");
+    private static final ModelLayerLocation ROYAL_SENTINEL_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"royal_sentinel"),"main");
+    private static final ModelLayerLocation KING_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"fallen_king"),"main");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        e.registerLayerDefinition(FALLEN_KNIGHT_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.25f),0);mesh.getRoot().getChild("left_arm").addOrReplaceChild("shield",CubeListBuilder.create().texOffs(0,48).addBox(3,0,-5,2,11,10),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
+        e.registerLayerDefinition(ROYAL_SENTINEL_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.5f),0);mesh.getRoot().getChild("body").addOrReplaceChild("plating",CubeListBuilder.create().texOffs(0,48).addBox(-4,0,-4,8,10,2),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
+        e.registerLayerDefinition(KING_LAYER,()->{var mesh=HumanoidModel.createMesh(new CubeDeformation(0.6f),0);mesh.getRoot().getChild("head").addOrReplaceChild("crown",CubeListBuilder.create().texOffs(0,48).addBox(-5,-11,-5,10,3,10),PartPose.ZERO);return LayerDefinition.create(mesh,64,64);});
         e.registerLayerDefinition(THORN_LAYER,()->{
             var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
             mesh.getRoot().getChild("head").addOrReplaceChild("branches",CubeListBuilder.create().texOffs(0,48).addBox(-6,-12,0,2,7,2).texOffs(12,48).addBox(4,-12,0,2,7,2),PartPose.ZERO);
@@ -81,7 +87,22 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);e.registerEntityRenderer(FrontierContent.THORN_SPIRIT.get(),ThornRenderer::new);e.registerEntityRenderer(FrontierContent.WARDEN.get(),ForestRenderer::new);e.registerEntityRenderer(FrontierContent.SPIRIT_HARE.get(),HareRenderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);e.registerEntityRenderer(FrontierContent.THORN_SPIRIT.get(),ThornRenderer::new);e.registerEntityRenderer(FrontierContent.WARDEN.get(),ForestRenderer::new);e.registerEntityRenderer(FrontierContent.SPIRIT_HARE.get(),HareRenderer::new);e.registerEntityRenderer(FrontierContent.FALLEN_KNIGHT.get(),FallenKnightRenderer::new);e.registerEntityRenderer(FrontierContent.ROYAL_SENTINEL.get(),RoyalSentinelRenderer::new);e.registerEntityRenderer(FrontierContent.KING.get(),FallenKingRenderer::new);}
+    private static final class FallenKnightRenderer extends MobRenderer<FallenKnight,HumanoidModel<FallenKnight>>{
+        FallenKnightRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(FALLEN_KNIGHT_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(FallenKnight e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/fallen_knight.png");}
+        
+    }
+    private static final class RoyalSentinelRenderer extends MobRenderer<RoyalSentinel,HumanoidModel<RoyalSentinel>>{
+        RoyalSentinelRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(ROYAL_SENTINEL_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(RoyalSentinel e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/royal_sentinel.png");}
+        
+    }
+    private static final class FallenKingRenderer extends MobRenderer<FallenKing,HumanoidModel<FallenKing>>{
+        FallenKingRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(KING_LAYER)),.6f);}
+        @Override public ResourceLocation getTextureLocation(FallenKing e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/fallen_king.png");}
+        @Override protected void scale(FallenKing e,com.mojang.blaze3d.vertex.PoseStack pose,float t){pose.scale(1.45f,1.45f,1.45f);}
+    }
     private static final class ThornRenderer extends MobRenderer<ThornSpirit,HumanoidModel<ThornSpirit>>{
         ThornRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(THORN_LAYER)),.5f);}
         @Override public ResourceLocation getTextureLocation(ThornSpirit e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/thorn_spirit.png");}
