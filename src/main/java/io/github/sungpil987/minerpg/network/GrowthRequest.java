@@ -6,10 +6,11 @@ import net.minecraft.network.FriendlyByteBuf;
 
 /** Fixed two-byte request, with no player identity, amounts, target, or damage from the client. */
 public record GrowthRequest(int action, int argument) {
-    public static final int REFRESH = 0, INVEST = 1, CHOOSE = 2, CAST = 3, SORT = 4;
+    public static final int REFRESH = 0, INVEST = 1, CHOOSE = 2, CAST = 3, SORT = 4, LOCK = 5, UNLOCK = 6;
     public boolean valid() {
         return switch (action) {
             case REFRESH, CAST -> argument == 0;
+            case LOCK, UNLOCK -> argument >= 0 && argument < 9;
             case SORT -> argument >= 0 && argument < io.github.sungpil987.minerpg.inventory.InventoryPlan.Mode.values().length;
             case INVEST -> argument >= 0 && argument < Stat.values().length;
             case CHOOSE -> argument > 0 && argument < Job.values().length;

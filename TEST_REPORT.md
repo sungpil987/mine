@@ -74,3 +74,9 @@
 - HUD PR #11 CI success (52436731050), main 병합 696efc5.
 - 순수 InventoryPlan 회귀 검사: 합치기 상한, 수량 보존, 원본 미변경, 비합치기 스택 유지, 등급/수량 정렬, 패킷 인덱스. 신규 CI 미확인.
 - 실제 인벤토리/서버/다른 모드 capability/컨테이너/키/동기화 테스트 미실행. 이름 정렬은 언어 독립 등록 ID 기준이며 현지화 표시명 기준 아님. 태그가 있거나 모드 아이템이면 합치지 않고 원본 참조를 옮김. 잠금/자동 판매·분해는 미구현. 저장 스키마 6 유지, 네트워크 protocol 4. 월드 백업 권장.
+
+## 중요 아이템 잠금 0.0.13-alpha
+- 스마트 인벤토리 PR #12 CI success (52437226924), main 병합 1e0fef6.
+- ItemLockData 잠금·해제·원본 NBT·미래 스키마, pinned 정렬 슬롯/합계, 패킷 범위 회귀 검사 작성. 신규 CI 미확인.
+- Forge ItemTossEvent는 인벤토리에서 아이템이 이미 제거된 뒤 발생하므로 취소만 하면 소실 위험(https://lexxie.dev/forge/1.20.1/net/minecraftforge/event/entity/item/ItemTossEvent.html). 빈 슬롯에 원본 참조를 복구한 뒤 취소, 없으면 드롭 유지 및 경고. Q/Ctrl-Q/GUI toss, 빈칸 없음, 다른 이벤트 리스너와의 상호작용, 복제/소실, 키/툴팁/저장 실제 미검증.
+- 잠금은 최대 스택 1인 단일 아이템만 신규 설정 가능. 잠긴 아이템 사용/수동 이동은 허용. 사망 드롭, 내구도 파손, 제작·거래, 다른 모드 처리까지 보장하지 않음. 판매/분해 자체 미구현, mayConsume은 후속 거래에서 반드시 연결할 guard. schema 6 및 protocol 5.

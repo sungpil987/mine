@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.12-alpha | P: RPG, R: skill, H: HUD, J: sort",
+  "command.mine_rpg.status": "Mine RPG 0.0.13-alpha | P: RPG, R: skill, H: HUD, J: sort, K: lock",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -102,5 +102,16 @@
   "mine_rpg.inventory.mode.category": "Category",
   "mine_rpg.inventory.mode.name": "Name (ID)",
   "mine_rpg.inventory.mode.rarity": "Rarity",
-  "mine_rpg.inventory.mode.count": "Count"
+  "mine_rpg.inventory.mode.count": "Count",
+  "key.mine_rpg.lock": "Lock held item",
+  "mine_rpg.lock.on": "Locked: %s",
+  "mine_rpg.lock.off": "Unlocked: %s",
+  "mine_rpg.lock.tooltip": "[Locked] Important item",
+  "mine_rpg.lock.denied": "Select a hotbar item and close other containers.",
+  "mine_rpg.lock.unsupported": "Only single nonstackable items can be locked.",
+  "mine_rpg.lock.unknown": "Unknown lock data; preserved.",
+  "mine_rpg.lock.no_space": "No free slot to return locked item. Retrieve it!",
+  "mine_rpg.lock.toss_blocked": "Locked item returned to inventory.",
+  "mine_rpg.lock.button_on": "Lock held",
+  "mine_rpg.lock.button_off": "Unlock held"
 }
