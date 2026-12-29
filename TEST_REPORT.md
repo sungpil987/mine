@@ -13,3 +13,10 @@
 - GrowthChecks: 레벨별 경계, 음수/과다 XP, 다단계 보상, NBT 왕복, 복사 중복 방지, 잘못된 포인트, 미래 스키마 보존. CI에서 실행 예정; 작성 시점 미실행.
 - 실제 Forge 이벤트와 사망/엔드 귀환/저장 복원/몬스터 경험치 테스트 미실행. 클라이언트 데이터 동기화는 서버 채팅 메시지만 구현; UI 패킷 미구현.
 - 첫 버전의 상수는 조정 가능한 설정으로 전환 필요. 몹팜 반복 XP 감소 미구현.
+
+## CI 검증 및 wrapper 작업
+- 초기 빌드 성공: 1427afb / run 52429831453, JAR artifact 18106476558.
+- 성장 PR 빌드 성공: 9a67b89 / run 52430535878, JAR artifact 18105234116. 로그에 Mine RPG growth regression checks passed 확인.
+- PR #1 main 병합: d942caeebdd29e828898f63734f228ddcf97b9a3; main CI completed/success (작성 시점).
+- 공식 Gradle v8.8.0 태그에서 wrapper 스크립트와 JAR 확보, upstream Git blob SHA 동일 확인. Gradle 공식 공개 SHA-256으로 CI에서 wrapper JAR 검증 후 실행하고 다운로드 ZIP에도 SHA-256 고정. wrapper CI 및 Windows 실행은 아직 미검증.
+- 인게임 실행, 실제 사망/재접속/엔드 복귀는 미검증.

@@ -8,5 +8,5 @@
 - 계산: 서버에서 피해·성장·보상 결정, 클라이언트는 동기화된 상태 표시. 월드 생성은 레지스트리·데이터팩·Forge biome modifiers, 기존 청크 강제 변경 금지.
 - UI: Screen/GuiGraphics, 키 매핑, 공통 패널·9-slice. 클라이언트 전용 분리.
 - 외부 모드: MineColonies 연동 및 GeckoLib/Curios 등은 필요 단계에서 버전·라이선스·호환성 검증 후 선택. 현재 미연동.
-- 빌드: JDK17 + Gradle8.8에서 gradle clean build; gradle runClient; gradle runServer. CI에서 JAR 구조 검사.
+- 빌드: JDK17 + 공식 Gradle 8.8 wrapper에서 ./gradlew clean build; ./gradlew runClient; ./gradlew runServer. Windows는 gradlew.bat 사용. CI에서 wrapper SHA-256 및 JAR 구조 검사.
 - 참고: https://docs.minecraftforge.net/en/1.20.1/gettingstarted/ ; https://docs.minecraftforge.net/en/fg-6.x/ ; https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html

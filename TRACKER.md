@@ -9,11 +9,11 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P00-02 | 버전 고정 및 프로젝트 생성 | IMPLEMENTED | 미검증 | build.gradle, settings.gradle, gradle.properties |
 | P00-03 | 모드 등록, 진단 명령 | IMPLEMENTED | 미검증 | MineRpg.java, mods.toml, lang, pack.mcmeta |
 | P00-04 | 개발 관리 파일 및 요구사항 ID | IMPLEMENTED | 정적 확인 | 프로젝트 문서 및 카탈로그 |
-| P00-05 | JAR 빌드 및 실행 | BLOCKED | 미실행 | CI 빌드 및 실제 게임 실행 확인 필요 |
-| P00-06 | Gradle wrapper | TODO | 미검증 | 공식 Gradle 8.8 wrapper 생성 및 체크섬 확인 |
+| P00-05 | JAR 빌드 및 실행 | PARTIAL | CI 성공 / 인게임 미실행 | 초기 및 성장 PR CI 성공; 실제 게임 실행 확인 필요 |
+| P00-06 | Gradle wrapper | IMPLEMENTED | CI 미검증 | 공식 v8.8.0 파일 및 공개 SHA-256을 CI에서 검사 |
 | P00-07 | 재개 체크포인트 | IMPLEMENTED | 정적 확인 | NEXT_TASK.md |
-| P01-01 | 플레이어 성장 데이터/NBT | IMPLEMENTED | 미검증 | PlayerGrowth, GrowthCapability, GrowthEvents, GrowthChecks; PR CI 및 사망·재접속 실기 필요 |
-| P01-02 | 몬스터 처치 XP, 레벨 및 포인트 | PARTIAL | 미검증 | Enemy 직접 처치, /mine profile; 생활 XP, 설정, 반복 완화, UI 동기화 미구현 |
+| P01-01 | 플레이어 성장 데이터/NBT | IMPLEMENTED | CI/회귀 통과 | PlayerGrowth, GrowthCapability, GrowthEvents, GrowthChecks; PR CI/회귀 통과, 사망·재접속 실기 필요 |
+| P01-02 | 몬스터 처치 XP, 레벨 및 포인트 | PARTIAL | CI/회귀 통과; 이벤트 실기 미검증 | Enemy 직접 처치, /mine profile; 생활 XP, 설정, 반복 완화, UI 동기화 미구현 |
 | P01-03 | 스탯 분배 및 실제 능력 적용 | TODO | 미실행 | 성장 데이터 검증 선행 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)
