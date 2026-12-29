@@ -1,6 +1,11 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import io.github.sungpil987.minerpg.config.GrowthConfig;
+import io.github.sungpil987.minerpg.player.ActivityEvents;
+import io.github.sungpil987.minerpg.player.PlacedBlocks;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.sungpil987.minerpg.player.Stat;
 import io.github.sungpil987.minerpg.player.StatAttributes;
@@ -29,12 +34,15 @@ public final class MineRpg {
     public MineRpg() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
+        MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GrowthConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
         LOGGER.info("Mine RPG initialized (PHASE 01)");
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.register(PlayerGrowth.class);
+        event.register(PlacedBlocks.class);
     }
 
     private void registerCommands(RegisterCommandsEvent event) {

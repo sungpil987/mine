@@ -6,10 +6,11 @@ import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 2;
+    public static final int SCHEMA = 3;
     private int xp, statPoints, skillPoints;
     private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
+    private final ActivityBudget activityBudget = new ActivityBudget();
 
     public int xp() { return xp; }
     public int level() { return Progression.levelFor(xp); }
@@ -18,6 +19,10 @@ public final class PlayerGrowth {
     public boolean writable() { return futureData == null; }
     public int stat(Stat stat) { return stats.getOrDefault(stat, 0); }
     public int spentStatPoints() { return stats.values().stream().mapToInt(Integer::intValue).sum(); }
+
+    public int consumeActivity(Activity activity, long now, int requested, int cap) {
+        return writable() ? activityBudget.consume(activity, now, requested, cap) : 0;
+    }
 
     /** All or nothing; callers must be on the logical server thread. */
     public boolean invest(Stat stat, int amount) {
@@ -48,11 +53,13 @@ public final class PlayerGrowth {
         CompoundTag ranks = new CompoundTag();
         for (Stat stat : Stat.values()) ranks.putInt(stat.id(), stat(stat));
         tag.put("stats", ranks);
+        tag.put("activity_budget", activityBudget.save());
         return tag;
     }
 
     public void load(CompoundTag tag) {
         stats.clear();
+        activityBudget.load(new CompoundTag());
         if (tag.getInt("schema_version") > SCHEMA) {
             futureData = tag.copy();
             xp = statPoints = skillPoints = 0;
@@ -70,6 +77,7 @@ public final class PlayerGrowth {
                 budget -= rank;
             }
         }
+        if (tag.getInt("schema_version") >= 3) activityBudget.load(tag.getCompound("activity_budget"));
         statPoints = boundedPoints(tag, "stat_points", budget);
         skillPoints = boundedPoints(tag, "skill_points", earned * Progression.SKILL_POINTS_PER_LEVEL);
     }

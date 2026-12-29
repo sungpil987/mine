@@ -14,8 +14,9 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P00-07 | 재개 체크포인트 | IMPLEMENTED | 정적 확인 | NEXT_TASK.md |
 | P01-01 | 플레이어 성장 데이터/NBT | IMPLEMENTED | CI/회귀 통과 | PlayerGrowth, GrowthCapability, GrowthEvents, GrowthChecks; PR CI/회귀 통과, 사망·재접속 실기 필요 |
 | P01-02 | 몬스터 처치 XP, 레벨 및 포인트 | PARTIAL | CI/회귀 통과; 이벤트 실기 미검증 | Enemy 직접 처치, /mine profile; 생활 XP, 설정, 반복 완화, UI 동기화 미구현 |
-| P01-03 | 스탯 분배 및 실제 능력 적용 | PARTIAL | CI/인게임 미검증 | Stat, StatAttributes, PlayerGrowth v2, /mine stat; 6스탯 기본 효과; 세부 능력과 GUI 미구현 |
-| P01-04 | 성장 설정 및 생활 XP | TODO | 미실행 | P01-03 CI 검증 선행 |
+| P01-03 | 스탯 분배 및 실제 능력 적용 | PARTIAL | CI 성공 / 인게임 미검증 | Stat, StatAttributes, PlayerGrowth v2, /mine stat; 6스탯 기본 효과; 세부 능력과 GUI 미구현 |
+| P01-04 | 성장 설정 및 생활 XP | PARTIAL | CI/인게임 미검증 | ActivityEvents, GrowthConfig, ActivityBudget, PlacedCapability; 네 생활 XP, per-source 상한, 청크 저장; 설정 레벨 곡선·기타 활동 미구현 |
+| P01-05 | 직업 기반 | TODO | 미실행 | P01-04 CI 검증 선행 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)
 
@@ -33,8 +34,8 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-010 | 신규 광물 | TODO | 미검증 | ROADMAP §10; 해당 단계에서 기록 |
 | REQ-011 | 채광 진행도 | TODO | 미검증 | ROADMAP §11; 해당 단계에서 기록 |
 | REQ-012 | 제작 및 가공 시설 | TODO | 미검증 | ROADMAP §12; 해당 단계에서 기록 |
-| REQ-013 | 캐릭터 레벨 | PARTIAL | 미검증 | PlayerGrowth, Progression, GrowthEvents; 생활 XP·설정 미완 |
-| REQ-014 | 스탯 시스템 | PARTIAL | 미검증 | 6스탯 기본 효과, 서버 투자, v2 저장; 세부 능력·마나·GUI 미구현 |
+| REQ-013 | 캐릭터 레벨 | PARTIAL | 미검증 | 전투/채광/벌목/농사/낚시 XP, 활동별 설정·상한; 보스/던전/탐험/퀘스트 등 미구현 |
+| REQ-014 | 스탯 시스템 | PARTIAL | CI 성공 / 인게임 미검증 | 6스탯 기본 효과, 서버 투자, v2 저장; 세부 능력·마나·GUI 미구현 |
 | REQ-015 | 직업 시스템 | TODO | 미검증 | ROADMAP §15; 해당 단계에서 기록 |
 | REQ-016 | 전직 및 각성 | TODO | 미검증 | ROADMAP §16; 해당 단계에서 기록 |
 | REQ-017 | 스킬 트리 | TODO | 미검증 | ROADMAP §17; 해당 단계에서 기록 |
@@ -144,7 +145,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-121 | 사운드 | TODO | 미검증 | ROADMAP §121; 해당 단계에서 기록 |
 | REQ-122 | 특수 연출 | TODO | 미검증 | ROADMAP §122; 해당 단계에서 기록 |
 | REQ-123 | 게임 밸런스 | TODO | 미검증 | ROADMAP §123; 해당 단계에서 기록 |
-| REQ-124 | 통합 설정 | TODO | 미검증 | ROADMAP §124; 해당 단계에서 기록 |
+| REQ-124 | 통합 설정 | PARTIAL | 미검증 | GrowthConfig 활동별 XP 보상/상한; 나머지 설정 미구현 |
 | REQ-125 | 최적화 | TODO | 미검증 | ROADMAP §125; 해당 단계에서 기록 |
 | REQ-126 | 데이터 안정성 | PARTIAL | 미검증 | 플레이어 capability NBT v1; 실제 저장/사망 테스트 필요 |
 | REQ-127 | 호환성 | TODO | 미검증 | ROADMAP §127; 해당 단계에서 기록 |
@@ -158,7 +159,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 
 ## 단계 상태
 - PHASE 00: PARTIAL (빌드·실행 확인 필요)
-- PHASE 01: PARTIAL (성장 엔진 CI 통과, 스탯 투자 초안)
+- PHASE 01: PARTIAL (성장·스탯 CI 통과, 활동 XP 초안)
 - PHASE 02: TODO
 - PHASE 03: TODO
 - PHASE 04: TODO
