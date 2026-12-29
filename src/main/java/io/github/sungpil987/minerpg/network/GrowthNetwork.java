@@ -17,7 +17,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "6";
+    private static final String PROTOCOL = "7";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -35,6 +35,12 @@ public final class GrowthNetwork {
         CHANNEL.messageBuilder(WarehouseSnapshot.class,2,NetworkDirection.PLAY_TO_CLIENT)
             .encoder(WarehouseSnapshot::encode).decoder(WarehouseSnapshot::decode)
             .consumerMainThread((value,context)->{ClientWarehouse.accept(value);context.get().setPacketHandled(true);}).add();
+        CHANNEL.messageBuilder(TransferRequest.class,3,NetworkDirection.PLAY_TO_SERVER)
+            .encoder(TransferRequest::encode).decoder(TransferRequest::decode)
+            .consumerMainThread((request,context)->{
+                var ctx=context.get();ctx.setPacketHandled(true);var player=ctx.getSender();
+                if(player!=null)CHANNEL.send(PacketDistributor.PLAYER.with(()->player),WarehouseTransfers.transfer(player,request));
+            }).add();
     }
 
     public static void sync(ServerPlayer player) {

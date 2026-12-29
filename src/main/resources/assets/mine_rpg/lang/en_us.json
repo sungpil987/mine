@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.14-alpha | P: RPG, B: warehouse, J: sort, K: lock",
+  "command.mine_rpg.status": "Mine RPG 0.0.15-alpha | P: RPG, B: warehouse, J: sort, K: lock",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -131,5 +131,15 @@
   "mine_rpg.warehouse.denied": "Available to the singleplayer owner only.",
   "mine_rpg.warehouse.summary": "Containers %s | Results %s/%s",
   "mine_rpg.warehouse.limited": "(limited)",
-  "mine_rpg.warehouse.location": "X:%s Y:%s Z:%s · Slot %s"
+  "mine_rpg.warehouse.location": "X:%s Y:%s Z:%s · Slot %s",
+  "mine_rpg.warehouse.deposit": "Deposit held",
+  "mine_rpg.warehouse.withdraw": "Withdraw",
+  "mine_rpg.warehouse.amount": "Amount",
+  "mine_rpg.warehouse.all": "Max",
+  "mine_rpg.warehouse.stale": "Storage changed. Select again.",
+  "mine_rpg.warehouse.protected": "Locked items cannot be moved.",
+  "mine_rpg.warehouse.amount_invalid": "Invalid transfer amount.",
+  "mine_rpg.warehouse.no_capacity": "Not enough space in one slot.",
+  "mine_rpg.warehouse.moved": "Warehouse transfer complete",
+  "mine_rpg.warehouse.failed": "Warehouse transfer failed"
 }
