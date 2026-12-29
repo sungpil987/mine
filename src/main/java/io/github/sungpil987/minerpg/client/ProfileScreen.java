@@ -76,6 +76,9 @@ public final class ProfileScreen extends Screen {
                 jobs.put(job,b);
             }
         } else if(page==Page.GEAR) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.warehouse.title"),b->{
+                if(minecraft!=null)minecraft.setScreen(new WarehouseScreen(this));
+            }).bounds(x+w-86,y+3,78,18).build());
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.inventory.sort"),b ->
                 GrowthNetwork.request(GrowthRequest.SORT,0)).bounds(x+8,layout.footerY(),76,20).build());
             lock=addRenderableWidget(Button.builder(Component.translatable("mine_rpg.lock.button_on"),b->ClientEvents.toggleHeldLock())

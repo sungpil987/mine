@@ -14,7 +14,7 @@ import java.util.*;
 public final class SmartInventory {
     private static final WeakHashMap<ServerPlayer,Long> LAST_SORT=new WeakHashMap<>();
     private SmartInventory(){}
-    private static int category(ItemStack stack){
+    public static int category(ItemStack stack){
         Item item=stack.getItem();
         if(item instanceof SwordItem || item instanceof BowItem || item instanceof CrossbowItem || item instanceof TridentItem)return 0;
         if(item instanceof ArmorItem || item instanceof ShieldItem)return 1;

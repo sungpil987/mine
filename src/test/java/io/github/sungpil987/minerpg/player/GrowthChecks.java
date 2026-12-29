@@ -275,6 +275,16 @@ public final class GrowthChecks {
         require(pinned.get(5)==slots.get(5)&&pinned.get(0).count()==64&&pinned.get(1).count()==16&&pinned.get(20)==null,"pinned slot and merge");
         require(pinned.stream().filter(java.util.Objects::nonNull).mapToInt(e->e.count()).sum()==81,"pinned count conservation");
         require(new GrowthRequest(GrowthRequest.LOCK,8).valid()&&!new GrowthRequest(GrowthRequest.UNLOCK,9).valid(),"lock packet bounds");
-        System.out.println("Mine RPG growth, combat, progression, menu, HUD, inventory and lock checks passed");
+        require(new GrowthRequest(GrowthRequest.WAREHOUSE,0).valid()&&!new GrowthRequest(GrowthRequest.WAREHOUSE,1).valid(),"warehouse request bounds");
+        var row=new io.github.sungpil987.minerpg.storage.WarehouseSnapshot.Row(new net.minecraft.resources.ResourceLocation("minecraft","diamond"),"Gem",32,5,0,false,new net.minecraft.core.BlockPos(1,2,3),4);
+        require(row.matches("DIAMOND","다이아몬드",5,0)&&row.matches("다이아몬드","다이아몬드",-1,-1)
+            &&!row.matches("Gem","다이아몬드",0,-1),"warehouse search and filter");
+        var view=new io.github.sungpil987.minerpg.storage.WarehouseSnapshot(0,1,false,java.util.List.of(row));
+        require(view.rows().size()==1&&view.rows().get(0).count()==32,"warehouse immutable view");
+        boolean badWarehouse=false;
+        try { new io.github.sungpil987.minerpg.storage.WarehouseSnapshot(0,33,false,java.util.List.of(row)); }
+        catch(IllegalArgumentException expected){badWarehouse=true;}
+        require(badWarehouse,"warehouse limits");
+        System.out.println("Mine RPG growth, combat, progression, menu, HUD, inventory, lock and warehouse checks passed");
     }
 }

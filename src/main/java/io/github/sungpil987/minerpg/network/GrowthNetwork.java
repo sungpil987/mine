@@ -3,6 +3,7 @@ package io.github.sungpil987.minerpg.network;
 import io.github.sungpil987.minerpg.MineRpg;
 import io.github.sungpil987.minerpg.config.GrowthConfig;
 import io.github.sungpil987.minerpg.player.*;
+import io.github.sungpil987.minerpg.storage.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,7 +17,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "5";
+    private static final String PROTOCOL = "6";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -31,6 +32,9 @@ public final class GrowthNetwork {
         CHANNEL.messageBuilder(GrowthRequest.class, 1, NetworkDirection.PLAY_TO_SERVER)
             .encoder(GrowthRequest::encode).decoder(GrowthRequest::decode)
             .consumerMainThread(GrowthNetwork::handle).add();
+        CHANNEL.messageBuilder(WarehouseSnapshot.class,2,NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(WarehouseSnapshot::encode).decoder(WarehouseSnapshot::decode)
+            .consumerMainThread((value,context)->{ClientWarehouse.accept(value);context.get().setPacketHandled(true);}).add();
     }
 
     public static void sync(ServerPlayer player) {
@@ -54,6 +58,9 @@ public final class GrowthNetwork {
         if (last != null && now >= last && now - last < 4) return;
         LAST_REQUEST.put(player, now);
         if (request.action() == GrowthRequest.REFRESH) { sync(player); return; }
+        if(request.action()==GrowthRequest.WAREHOUSE){
+            CHANNEL.send(PacketDistributor.PLAYER.with(()->player),WarehouseScan.scan(player));return;
+        }
         if (!ActivityEvents.eligible(player) || !player.isAlive()) return;
         if(request.action()==GrowthRequest.LOCK||request.action()==GrowthRequest.UNLOCK){
             io.github.sungpil987.minerpg.inventory.ItemLocks.setSelected(player,request.argument(),request.action()==GrowthRequest.LOCK);

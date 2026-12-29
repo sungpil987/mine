@@ -21,7 +21,7 @@ public final class ClientEvents {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.getConnection() == null) {
-            ClientGrowth.clear(); return;
+            ClientGrowth.clear(); io.github.sungpil987.minerpg.storage.ClientWarehouse.clear(); return;
         }
         if (!mc.isPaused()) ClientGrowth.tick();
         while (ClientKeys.PROFILE.consumeClick()) if (mc.screen == null) {
@@ -30,6 +30,7 @@ public final class ClientEvents {
         }
         while (ClientKeys.SKILL.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.CAST, 0);
+        while(ClientKeys.WAREHOUSE.consumeClick())if(mc.screen==null)mc.setScreen(new WarehouseScreen(null));
         while(ClientKeys.LOCK.consumeClick())if(mc.screen==null)toggleHeldLock();
         while (ClientKeys.SORT.consumeClick()) if (mc.screen == null)
             GrowthNetwork.request(GrowthRequest.SORT,0);
@@ -49,6 +50,7 @@ public final class ClientEvents {
 
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientGrowth.clear();
+        io.github.sungpil987.minerpg.storage.ClientWarehouse.clear();
     }
 
     @SubscribeEvent public static void hud(RenderGuiOverlayEvent.Post event) {

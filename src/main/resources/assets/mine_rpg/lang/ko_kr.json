@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.13-alpha | P: RPG, R: skill, H: HUD, J: sort, K: lock",
+  "command.mine_rpg.status": "Mine RPG 0.0.14-alpha | P: RPG, B: warehouse, J: sort, K: lock",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -113,5 +113,23 @@
   "mine_rpg.lock.no_space": "잠긴 아이템을 돌려놓을 빈칸이 없습니다. 아이템을 회수하세요!",
   "mine_rpg.lock.toss_blocked": "잠긴 아이템을 가방에 돌려놓았습니다.",
   "mine_rpg.lock.button_on": "주 손 잠금",
-  "mine_rpg.lock.button_off": "잠금 해제"
+  "mine_rpg.lock.button_off": "잠금 해제",
+  "key.mine_rpg.warehouse": "통합 창고",
+  "mine_rpg.warehouse.title": "통합 창고",
+  "mine_rpg.warehouse.search": "아이템 검색",
+  "mine_rpg.warehouse.refresh": "새로고침",
+  "mine_rpg.warehouse.all_categories": "모든 종류",
+  "mine_rpg.warehouse.all_rarities": "모든 등급",
+  "mine_rpg.warehouse.cat.0": "무기",
+  "mine_rpg.warehouse.cat.1": "방어구",
+  "mine_rpg.warehouse.cat.2": "도구",
+  "mine_rpg.warehouse.cat.3": "음식",
+  "mine_rpg.warehouse.cat.4": "블록",
+  "mine_rpg.warehouse.cat.5": "기타",
+  "mine_rpg.warehouse.waiting": "창고 조회 중…",
+  "mine_rpg.warehouse.busy": "1초 후 새로고침하세요.",
+  "mine_rpg.warehouse.denied": "싱글플레이 소유자만 조회할 수 있습니다.",
+  "mine_rpg.warehouse.summary": "상자/통 %s개 | 결과 %s/%s",
+  "mine_rpg.warehouse.limited": "(제한)",
+  "mine_rpg.warehouse.location": "X:%s Y:%s Z:%s · 슬롯 %s"
 }
