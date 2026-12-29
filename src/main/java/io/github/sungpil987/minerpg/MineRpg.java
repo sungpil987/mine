@@ -1,6 +1,8 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import io.github.sungpil987.minerpg.equipment.GearEvents;
+import io.github.sungpil987.minerpg.equipment.GearRegistries;
 import io.github.sungpil987.minerpg.player.Job;
 import io.github.sungpil987.minerpg.player.JobEvents;
 import io.github.sungpil987.minerpg.player.JobSkills;
@@ -39,6 +41,8 @@ public final class MineRpg {
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
         MinecraftForge.EVENT_BUS.register(JobEvents.class);
+        MinecraftForge.EVENT_BUS.register(GearEvents.class);
+        GearRegistries.LOOT.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GrowthConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
         LOGGER.info("Mine RPG initialized (PHASE 01)");
