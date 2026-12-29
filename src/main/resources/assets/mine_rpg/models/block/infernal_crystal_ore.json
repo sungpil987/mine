@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "mine_rpg:block/infernal_crystal_ore"
+  }
+}

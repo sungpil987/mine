@@ -324,3 +324,48 @@ for id,size,count in (("prism_sanctum",[23,10,23],5290),("crystal_cache",[11,6,1
         assert all(blocks[(11,y,z)]=="minecraft:air" for y in (1,2) for z in range(18))
 assert json.loads((data/"recipes/upgrade_stone_prism.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
 print("Crystal Abyss dimension, caves, sanctum, cache and resources passed")
+
+for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_blade", "infernal_ingot", "infernal_helmet", "infernal_chestplate", "infernal_leggings", "infernal_boots"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for lang in ("ko_kr","en_us"):
+    assert "mine_rpg.firelands.heat_warning" in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+    assert "mine_rpg.firelands.discovery_reward" in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+discovery=json.loads((data/"advancements/firelands_discovery.json").read_text(encoding="utf-8"))
+assert discovery["criteria"]["arrive"]["trigger"]=="minecraft:changed_dimension"
+assert discovery["criteria"]["arrive"]["conditions"]["to"]=="mine_rpg:immortal_firelands"
+png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
+png_check(assets/"textures/block/fire_altar.png",16,16)
+png_check(assets/"textures/entity/fire_lord.png",64,64)
+for layer in (1,2): png_check(assets/"textures/models/armor"/f"infernal_layer_{layer}.png",64,32)
+assert (assets/"models/item/fire_altar.json").is_file()
+assert (data/"loot_tables/entities/fire_lord.json").is_file()
+assert json.loads((data/"recipes/fire_altar.json").read_text())["result"]["item"]=="mine_rpg:fire_altar"
+assert json.loads((data/"recipes/firebrand_blade.json").read_text())["result"]["item"]=="mine_rpg:firebrand_blade"
+for item in ("infernal_helmet","infernal_chestplate","infernal_leggings","infernal_boots"):
+    assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
+sanctum=read_nbt(data/"structures/infernal_sanctum.nbt")
+assert sanctum["size"]==[15,9,15] and sanctum["DataVersion"]==3465
+assert len(sanctum["blocks"])==len({tuple(b["pos"]) for b in sanctum["blocks"]})
+assert all(all(0<=v<s for v,s in zip(b["pos"],sanctum["size"])) and 0<=b["state"]<len(sanctum["palette"]) for b in sanctum["blocks"])
+assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/infernal_sanctum" for b in sanctum["blocks"])==2
+blocks={tuple(b["pos"]):sanctum["palette"][b["state"]]["Name"] for b in sanctum["blocks"]}
+assert blocks[(7,1,7)]=="mine_rpg:fire_altar"
+assert all(blocks[(7,y,14)]=="minecraft:air" for y in (1,2))
+assert all(blocks[(7,y,z)]=="minecraft:air" for y in (1,2) for z in range(1,7))
+for path in ("worldgen/structure/infernal_sanctum.json","worldgen/structure_set/infernal_sanctum.json","worldgen/template_pool/infernal_sanctum/start.json","loot_tables/chests/infernal_sanctum.json"):
+    assert (data/path).is_file(), path
+assert json.loads((data/"advancements/fire_lord.json").read_text())["criteria"]["kill"]["conditions"]["entity"]["type"]=="mine_rpg:fire_lord"
+firelands=json.loads((data/"dimension/immortal_firelands.json").read_text())
+assert firelands["type"]=="mine_rpg:immortal_firelands" and firelands["generator"]["settings"]=="minecraft:nether"
+assert {b["biome"] for b in firelands["generator"]["biome_source"]["biomes"]}=={"mine_rpg:ember_wastes","mine_rpg:molten_reach"}
+firetype=json.loads((data/"dimension_type/immortal_firelands.json").read_text())
+assert firetype["ultrawarm"] and firetype["has_ceiling"] and firetype["min_y"]==0 and firetype["height"]==256
+for biome_id in ("ember_wastes","molten_reach"):
+    biome=json.loads((data/"worldgen/biome"/(biome_id+".json")).read_text())
+    assert biome["temperature"]>=2 and "mine_rpg:infernal_crystal_ore" in biome["features"][6]
+    assert any(spawn["type"]=="minecraft:magma_cube" for spawn in biome["spawners"]["monster"])
+assert json.loads((data/"recipes/firelands_key.json").read_text())["result"]["item"]=="mine_rpg:firelands_key"
+print("Immortal Firelands dimension, biomes, ore, key and assets passed")

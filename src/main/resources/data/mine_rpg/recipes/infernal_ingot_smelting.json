@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "mine_rpg:infernal_shard"
+  },
+  "result": "mine_rpg:infernal_ingot",
+  "experience": 1.0,
+  "cookingtime": 200
+}
