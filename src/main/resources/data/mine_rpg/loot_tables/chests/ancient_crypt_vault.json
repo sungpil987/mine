@@ -48,6 +48,11 @@
           "type": "minecraft:item",
           "name": "mine_rpg:holy_scepter",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:wind_bow",
+          "weight": 1
         }
       ]
     },
@@ -73,6 +78,27 @@
           "type": "minecraft:item",
           "name": "mine_rpg:elite_shard",
           "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:phoenix_heart",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:star_fragment",
+          "weight": 1
         }
       ]
     }

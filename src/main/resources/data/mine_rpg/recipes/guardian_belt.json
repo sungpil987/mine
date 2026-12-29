@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "LHL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "H": {
+      "item": "mine_rpg:guardian_heart"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:guardian_belt",
+    "count": 1
+  }
+}

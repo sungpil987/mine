@@ -36,6 +36,8 @@ public final class JobSkills {
             target = target(player);
             if (target == null) return Result.NO_TARGET;
         }
+        var summon=job==Job.SUMMONER?SummonEvents.prepare(player,data):null;
+        if(job==Job.SUMMONER&&summon==null)return Result.NO_TARGET;
         // Consume once, before effects, to avoid reentrant duplicate casts.
         if (!data.startJobSkill(now)) return Result.COOLDOWN;
         int rank=data.activeRank();Promotion promotion=data.promotion();
@@ -76,6 +78,21 @@ public final class JobSkills {
                 pulse(player,4,3+rank);
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER,player.getX(),player.getY()+1,player.getZ(),20,.5,.6,.5,.08);
             }
+            case SUMMONER -> {level.addFreshEntity(summon);level.sendParticles(ParticleTypes.SOUL, summon.getX(),summon.getY()+1,summon.getZ(),30,.4,.5,.4,.04);}
+            case SPIRITUALIST -> {
+                nearby(player,6).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100+rank*20,1),player));
+                pulse(player,6,4+rank);player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,100,0));
+            }
+            case ALCHEMIST -> {
+                player.removeEffect(MobEffects.POISON);player.removeEffect(MobEffects.WITHER);
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,100+rank*20,0));
+                nearby(player,4).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.POISON,100+rank*20,0),player));
+                level.sendParticles(ParticleTypes.WITCH,player.getX(),player.getY()+1,player.getZ(),24,.5,.5,.5,.06);
+            }
+            case SPELLBLADE -> {
+                pulse(player,4,5+rank*1.5f);player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,100+rank*20,1));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,80+rank*10,0));
+            }
             default -> { return Result.NO_JOB; }
         }
         switch(promotion){
@@ -89,6 +106,14 @@ public final class JobSkills {
             case SHADOW_LORD -> player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,160+rank*20,0));
             case POISONER -> nearby(player,4).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.POISON,100+rank*10,0),player));
             case INQUISITOR -> pulse(player,5,5+rank);
+            case NECROMANCER -> nearby(player,5).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.WITHER,80,0),player));
+            case BEAST_MASTER -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,140,0));
+            case SPIRIT_KING -> pulse(player,6,4+rank);
+            case NATURE_GUARDIAN -> player.heal(5+rank);
+            case BLAST_ALCHEMIST -> pulse(player,4,6+rank);
+            case SAGE -> {player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,200+rank*20,0));player.heal(4);}
+            case RUNE_KNIGHT -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,100+rank*20,1));
+            case VOID_SWORDSMAN -> nearby(player,5).forEach(e->e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,1),player));
             case LIGHT_GUARDIAN -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,120+rank*20,1));
             default -> {}
         }

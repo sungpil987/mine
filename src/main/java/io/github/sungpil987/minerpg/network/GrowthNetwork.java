@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "11";
+    private static final String PROTOCOL = "12";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -76,6 +76,7 @@ public final class GrowthNetwork {
             CHANNEL.send(PacketDistributor.PLAYER.with(()->player),QuestEvents.snapshot(player));return;
         }
         if (!ActivityEvents.eligible(player) || !player.isAlive()) return;
+        if(request.action()==GrowthRequest.CHARMS){io.github.sungpil987.minerpg.equipment.CharmMenu.open(player);return;}
         if(request.action()==GrowthRequest.UPGRADE){io.github.sungpil987.minerpg.equipment.UpgradeService.attempt(player,request.argument());return;}
         if(request.action()==GrowthRequest.TOOL){io.github.sungpil987.minerpg.utility.SurvivalEvents.tool(player);return;}
         if(request.action()==GrowthRequest.TORCH){io.github.sungpil987.minerpg.utility.SurvivalEvents.torch(player);return;}

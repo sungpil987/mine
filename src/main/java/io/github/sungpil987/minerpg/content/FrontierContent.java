@@ -87,6 +87,17 @@ public final class FrontierContent {
     public static final RegistryObject<Item> CRYPT_INGOT=ITEMS.register("cryptsteel_ingot",()->new Item(new Item.Properties()));
     public static final RegistryObject<EntityType<CryptSentinel>> SENTINEL=ENTITIES.register("crypt_sentinel",()->EntityType.Builder.of(CryptSentinel::new,MobCategory.MONSTER).sized(.8f,2.2f).clientTrackingRange(8).build("mine_rpg:crypt_sentinel"));
     public static final RegistryObject<Item> SENTINEL_EGG=ITEMS.register("crypt_sentinel_spawn_egg",()->new ForgeSpawnEggItem(SENTINEL,0x37343e,0xc3a256,new Item.Properties()));
+    public static final RegistryObject<Item> IRON_RING=ITEMS.register("iron_ring",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.IRON_RING));
+    public static final RegistryObject<Item> RIME_NECKLACE=ITEMS.register("rime_necklace",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.RIME_NECKLACE));
+    public static final RegistryObject<Item> STORM_BRACELET=ITEMS.register("storm_bracelet",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.STORM_BRACELET));
+    public static final RegistryObject<Item> WIND_EARRING=ITEMS.register("wind_earring",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.WIND_EARRING));
+    public static final RegistryObject<Item> CRYPT_TALISMAN=ITEMS.register("crypt_talisman",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.CRYPT_TALISMAN));
+    public static final RegistryObject<Item> GUARDIAN_BELT=ITEMS.register("guardian_belt",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.GUARDIAN_BELT));
+    public static final RegistryObject<Item> PHOENIX_HEART=ITEMS.register("phoenix_heart",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.PHOENIX_HEART));
+    public static final RegistryObject<Item> ABYSS_PEARL=ITEMS.register("abyss_pearl",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.ABYSS_PEARL));
+    public static final RegistryObject<Item> STAR_FRAGMENT=ITEMS.register("star_fragment",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.STAR_FRAGMENT));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.equipment.CharmMenu>> CHARM_MENU=MENUS.register("charms",()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.equipment.CharmMenu::new));
+    public static final RegistryObject<Item> WIND_BOW=ITEMS.register("wind_bow",RangerBow::new);
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());

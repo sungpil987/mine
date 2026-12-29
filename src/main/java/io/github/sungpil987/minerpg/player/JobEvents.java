@@ -41,6 +41,11 @@ public final class JobEvents {
                 CombatMath.critChance(data.stat(Stat.DEXTERITY), data.stat(Stat.LUCK), GrowthConfig.CRIT_BASE.get()));
             float multiplier=data.job().damageMultiplier(melee,arrow,magic);
             if(multiplier>1)multiplier+=data.passiveRank()*.025f;
+            if(magic&&io.github.sungpil987.minerpg.equipment.CharmData.equipped(player,io.github.sungpil987.minerpg.equipment.CharmKind.STAR_FRAGMENT))multiplier+=.15f;
+            if(arrow&&data.job()==Job.RANGER&&data.level()>=10&&source.getDirectEntity().getPersistentData().getBoolean("mine_rpg_windshot")&&event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy){
+                multiplier+=.12f;
+                event.getEntity().addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,60,0),player);
+            }
             if(data.promotion()==Promotion.MARKSMAN&&arrow)multiplier+=.15f;
             if(data.promotion()==Promotion.ARCHMAGE&&magic)multiplier+=.10f;
             if(data.promotion()==Promotion.BERSERKER&&melee&&player.getHealth()<player.getMaxHealth()*.5f)multiplier+=.2f;
