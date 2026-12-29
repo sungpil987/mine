@@ -1,6 +1,9 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import io.github.sungpil987.minerpg.player.Job;
+import io.github.sungpil987.minerpg.player.JobEvents;
+import io.github.sungpil987.minerpg.player.JobSkills;
 import io.github.sungpil987.minerpg.config.GrowthConfig;
 import io.github.sungpil987.minerpg.player.ActivityEvents;
 import io.github.sungpil987.minerpg.player.PlacedBlocks;
@@ -35,6 +38,7 @@ public final class MineRpg {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
+        MinecraftForge.EVENT_BUS.register(JobEvents.class);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GrowthConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(this::registerCommands);
         LOGGER.info("Mine RPG initialized (PHASE 01)");
@@ -53,6 +57,8 @@ public final class MineRpg {
             })
             .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
             .then(statCommands())
+            .then(jobCommands())
+            .then(Commands.literal("skill").executes(context -> castJobSkill(context.getSource())))
             .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("amount", IntegerArgumentType.integer(1, Progression.maxXp()))
                     .executes(context -> {
@@ -61,6 +67,59 @@ public final class MineRpg {
                         context.getSource().sendSuccess(() -> Component.translatable("mine_rpg.growth.debug_grant", gained), false);
                         return gained > 0 ? Command.SINGLE_SUCCESS : 0;
                     }))));
+    }
+
+    private LiteralArgumentBuilder<CommandSourceStack> jobCommands() {
+        var root = Commands.literal("job").executes(context -> showJobs(context.getSource()));
+        var choose = Commands.literal("choose");
+        for (Job job : Job.values()) {
+            if (job != Job.NONE) choose.then(Commands.literal(job.id())
+                .executes(context -> chooseJob(context.getSource(), job)));
+        }
+        return root.then(choose);
+    }
+
+    private int showJobs(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        PlayerGrowth data = source.getPlayerOrException().getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null || !data.writable()) {
+            source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("mine_rpg.job.current", Component.translatable(data.job().key())), false);
+        for (Job job : Job.values()) if (job != Job.NONE)
+            source.sendSuccess(() -> Component.translatable(job.descriptionKey()), false);
+        source.sendSuccess(() -> Component.translatable("mine_rpg.job.help", Job.MIN_LEVEL), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int chooseJob(CommandSourceStack source, Job job) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        PlayerGrowth data = player.getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null || !data.writable() || !ActivityEvents.eligible(player)
+                || !data.chooseJob(job)) {
+            source.sendFailure(Component.translatable("mine_rpg.job.denied", Job.MIN_LEVEL));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("mine_rpg.job.chosen", Component.translatable(job.key())), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int castJobSkill(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        PlayerGrowth data = player.getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null) {
+            source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
+            return 0;
+        }
+        JobSkills.Result result = JobSkills.cast(player, data);
+        if (result == JobSkills.Result.SUCCESS) {
+            source.sendSuccess(() -> Component.translatable("mine_rpg.skill.success", Component.translatable(data.job().key())), false);
+            return Command.SINGLE_SUCCESS;
+        }
+        if (result == JobSkills.Result.COOLDOWN)
+            source.sendFailure(Component.translatable("mine_rpg.skill.cooldown", (data.skillRemaining(JobSkills.now(player)) + 19) / 20));
+        else source.sendFailure(Component.translatable("mine_rpg.skill." + result.name().toLowerCase(java.util.Locale.ROOT)));
+        return 0;
     }
 
     private LiteralArgumentBuilder<CommandSourceStack> statCommands() {
