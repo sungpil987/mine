@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MHM",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "mine_rpg:cryptsteel_ingot"
+    },
+    "H": {
+      "item": "mine_rpg:guardian_heart"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:knight_hammer",
+    "count": 1
+  }
+}

@@ -21,7 +21,15 @@ public final class FrontierRenderers {
     private static final ResourceLocation GUARDIAN_TEXTURE=new ResourceLocation(MineRpg.MOD_ID,"textures/entity/ruin_guardian.png");
     private static final ModelLayerLocation DUNE_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"dune_hunter"),"main");
     private static final ModelLayerLocation WRAITH_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"cave_wraith"),"main");
+    private static final ModelLayerLocation SENTINEL_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crypt_sentinel"),"main");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        e.registerLayerDefinition(SENTINEL_LAYER,()->{
+            var mesh=HumanoidModel.createMesh(new CubeDeformation(.25f),0);
+            var root=mesh.getRoot();
+            root.getChild("left_arm").addOrReplaceChild("guard",CubeListBuilder.create().texOffs(0,48).addBox(1,0,-4,2,10,8),PartPose.ZERO);
+            root.getChild("head").addOrReplaceChild("helmet",CubeListBuilder.create().texOffs(32,48).addBox(-4,-10,-4,8,2,8),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
         e.registerLayerDefinition(DUNE_LAYER,()->{
             var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
             mesh.getRoot().getChild("head").addOrReplaceChild("hood",CubeListBuilder.create().texOffs(0,32).addBox(-4.5f,-8.5f,-4.5f,9,4,9),PartPose.ZERO);
@@ -47,7 +55,11 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);}
+    private static final class SentinelRenderer extends MobRenderer<CryptSentinel,HumanoidModel<CryptSentinel>>{
+        SentinelRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(SENTINEL_LAYER)),.55f);}
+        @Override public ResourceLocation getTextureLocation(CryptSentinel e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/crypt_sentinel.png");}
+    }
     private static final class DuneRenderer extends MobRenderer<DuneHunter,HumanoidModel<DuneHunter>>{
         DuneRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(DUNE_LAYER)),.45f);}
         @Override public ResourceLocation getTextureLocation(DuneHunter e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/dune_hunter.png");}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mine_rpg:ancient_crypt",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 13,
+    "salt": 18274015
+  }
+}

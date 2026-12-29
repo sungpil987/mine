@@ -1,6 +1,6 @@
 # 다음 작업 (PHASE 04~05 병행)
 
-- 엘리트 PR #20 CI success (52444420899), smoke success (52444420750), main c93210df2ed1c2dec2f09b145a3ce9a062b9d5c4, artifact 18111359508.
-- P05-01: 기본 직업6, 전직12, 액티브/패시브 강화 최대5, 선행 조건·스킬 포인트 소비, CareerScreen, 명령 및 schema7/protocol10. phase-05-career-expansion CI 및 smoke 확인 필요.
-- 다음: 빌드/부팅 실패 수정 후 병합. 실기에서 schema6 migration, 직업별 공격/방어/회복/버프, 전직 효과, 포인트 소비/저장/재접속/죽음, P UI/확인창 및 서버 검증. 실제 플레이 미검증 유지.
-- 다음 묶음: 첫 던전과 실제 보상, 신규 광물/몬스터/장비, 직업 전용 무기 및 독립 액티브 스킬 확대. 원격 제작/묘비 등은 별도 안전 트랜잭션. TRACKER/PROGRESS/CONTENT_CATALOG 갱신.
+- 직업 PR #21 CI success (52445272902), smoke success (52445272880), main 185a62eb268cd65af96754224b3a569f2d3f841a, artifact 18112953165.
+- P05-02/P04-06: 장비 강화 +5/실패 보정/석 소비/UI, 직업 무기5 및 우클릭 기술2, 고대 묘실 3방/스포너3/상자2, 파수병/묘철/재료, PNG10/NBT1. protocol11/schema7 유지. phase-05-crypt-forge 빌드/부팅 확인.
+- 다음: 실패 수정 및 정상 CI 후 병합/다운로드 확인. 플레이에서 강화 재료 수량/장비 NBT/속성 갱신/잠금/재접속, 직업 Lv10 효과/마나/CD, 묘실 실제 표면 입구/월드 생성/스포너/loot/회전 검증. 실제 플레이 미검증 유지.
+- 후속: 남은 직업4와 궁수 전용 무기, 독립 기술 슬롯, 장신구/유물/재련, 랜덤 던전 모듈 및 보스, 신규 콘텐츠. 실제 구현·검증 단위 구분 및 진행률 부풀리지 않음. TRACKER/PROGRESS/CONTENT_CATALOG 갱신.

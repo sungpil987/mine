@@ -360,6 +360,25 @@ public final class GrowthChecks {
             &&new GrowthRequest(GrowthRequest.PROMOTE,12).valid()&&!new GrowthRequest(GrowthRequest.PROMOTE,13).valid(),"career request bounds");
         require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE).count()==12,"promotion count");
         for(var job:Job.values())if(job!=Job.NONE)require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE&&p.job()==job).count()==2,"two promotion paths");
-        System.out.println("Mine RPG growth, UI, storage, adventure, elite and career checks passed");
+        var upgrade=new io.github.sungpil987.minerpg.equipment.UpgradeData.State(0,0);
+        require(upgrade.chance()==100&&upgrade.cost()==1,"initial upgrade");
+        upgrade=upgrade.attempt(99);
+        require(upgrade.rank()==1&&upgrade.chance()==90&&upgrade.cost()==2,"rank one upgrade");
+        upgrade=upgrade.attempt(99);
+        require(upgrade.rank()==1&&upgrade.failures()==1&&upgrade.chance()==100,"pity");
+        upgrade=upgrade.attempt(99);
+        require(upgrade.rank()==2&&upgrade.failures()==0&&upgrade.chance()==80,"pity reset");
+        var upgradeTag=new CompoundTag();upgradeTag.putString("foreign","keep");
+        require(io.github.sungpil987.minerpg.equipment.UpgradeData.write(upgradeTag,upgrade)
+            &&upgrade.equals(io.github.sungpil987.minerpg.equipment.UpgradeData.read(upgradeTag))
+            &&upgradeTag.getString("foreign").equals("keep"),"upgrade NBT roundtrip");
+        upgradeTag.getCompound("mine_rpg_upgrade").putInt("version",99);
+        var beforeUpgrade=upgradeTag.copy();
+        require(io.github.sungpil987.minerpg.equipment.UpgradeData.read(upgradeTag)==null
+            &&!io.github.sungpil987.minerpg.equipment.UpgradeData.write(upgradeTag,upgrade)&&beforeUpgrade.equals(upgradeTag),"preserve unknown upgrade");
+        require(new GrowthRequest(GrowthRequest.UPGRADE,8).valid()&&!new GrowthRequest(GrowthRequest.UPGRADE,9).valid(),"upgrade slot bounds");
+        var weaponMana=new PlayerGrowth();
+        require(weaponMana.spendMana(8)&&weaponMana.mana()==32&&!weaponMana.spendMana(33)&&weaponMana.mana()==32&&!weaponMana.spendMana(-1),"weapon skill mana atomicity");
+        System.out.println("Mine RPG growth, career, adventure, crypt and upgrade checks passed");
     }
 }

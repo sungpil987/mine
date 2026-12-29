@@ -77,6 +77,7 @@ def read_nbt(path):
         return stream.read(read(">H")).decode("utf-8")
     def payload(t, depth=0):
         assert depth < 32
+        if t == 2: return read(">h")
         if t == 3: return read(">i")
         if t == 8: return string()
         if t == 9:
@@ -143,3 +144,32 @@ assert sum(tower["palette"][b["state"]]["Name"]=="minecraft:ladder" for b in tow
 for item in ("storm_sword","shadow_dagger"):
     assert json.loads((data/"recipes"/(item+".json")).read_text())["result"]["item"]=="mine_rpg:"+item
 print("Elite expansion JSON, texture and tower NBT checks passed")
+
+for item in ("warrior_cleaver","knight_hammer","venom_knife","arcane_staff","holy_scepter","upgrade_stone","raw_cryptsteel","cryptsteel_ingot"):
+    png_check(assets / "textures/item" / (item+".png"),16,16)
+    assert (assets / "models/item" / (item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets / "lang" / (lang+".json")).read_text(encoding="utf-8"))
+png_check(assets / "textures/block/cryptsteel_ore.png",16,16)
+png_check(assets / "textures/entity/crypt_sentinel.png",64,64)
+crypt=read_nbt(data/"structures/ancient_crypt.nbt")
+assert crypt["size"]==[15,10,25] and crypt["DataVersion"]==3465
+assert len(crypt["blocks"])==1852 and len({tuple(b["pos"]) for b in crypt["blocks"]})==1852
+blocks={}
+for b in crypt["blocks"]:
+    assert all(0<=v<s for v,s in zip(b["pos"],crypt["size"]))
+    assert 0<=b["state"]<len(crypt["palette"])
+    blocks[tuple(b["pos"])]=crypt["palette"][b["state"]]["Name"]
+assert sum(b.get("nbt",{}).get("id")=="minecraft:mob_spawner" for b in crypt["blocks"])==3
+assert {b["nbt"]["SpawnData"]["entity"]["id"] for b in crypt["blocks"] if b.get("nbt",{}).get("id")=="minecraft:mob_spawner"}=={"mine_rpg:cave_wraith","mine_rpg:crypt_sentinel"}
+assert {b["nbt"]["LootTable"] for b in crypt["blocks"] if "LootTable" in b.get("nbt",{})}=={"mine_rpg:chests/ancient_crypt","mine_rpg:chests/ancient_crypt_vault"}
+# Validate continuous stair treads and two-block clearance along the central route.
+for z in range(8):
+    y=8-z
+    assert blocks[(7,y,z)]=="minecraft:deepslate_brick_stairs"
+    if y+1<10: assert blocks[(7,y+1,z)]=="minecraft:air"
+for z in range(8,23):
+    assert blocks[(7,1,z)]=="minecraft:air" and blocks[(7,2,z)]=="minecraft:air"
+for id in ("warrior_cleaver","knight_hammer","venom_knife","arcane_staff","holy_scepter","upgrade_stone"):
+    assert json.loads((data/"recipes"/(id+".json")).read_text())["result"]["item"]=="mine_rpg:"+id
+print("Crypt geometry, spawner NBT, class equipment and enhancement resources passed")
