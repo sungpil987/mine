@@ -23,15 +23,15 @@ public final class CharmScreen extends AbstractContainerScreen<CharmMenu>{
         g.drawString(font,title,8,6,RpgPalette.GOLD);
         for(int i=0;i<7;i++)g.drawCenteredString(font,Component.translatable("mine_rpg.charm.slot."+i),25+i*22,17,RpgPalette.MUTED);
         int mask=menu.discovered();
-        g.drawString(font,Component.translatable("mine_rpg.charm.collection",Integer.bitCount(mask),9),8,51,RpgPalette.TEXT);
-        for(int i=0;i<9;i++){int x=8+i*18;g.fill(x,64,x+14,68,(mask&(1<<i))!=0?RpgPalette.GOLD:RpgPalette.PANEL);}
+        g.drawString(font,Component.translatable("mine_rpg.charm.collection",Integer.bitCount(mask),CharmKind.values().length),8,51,RpgPalette.TEXT);
+        for(int i=0;i<CharmKind.values().length;i++){int x=8+i*16;g.fill(x,64,x+14,68,(mask&(1<<i))!=0?RpgPalette.GOLD:RpgPalette.PANEL);}
         g.drawString(font,playerInventoryTitle,8,81,RpgPalette.TEXT);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float pt){
         renderBackground(g);super.render(g,mx,my,pt);renderTooltip(g,mx,my);
         if(my>=topPos+62&&my<=topPos+70&&mx>=leftPos+8&&mx<leftPos+170){
-            int i=(mx-leftPos-8)/18;
-            if(i<9)g.renderTooltip(font,(menu.discovered()&(1<<i))!=0?Component.translatable("item.mine_rpg."+CharmKind.values()[i].id()):Component.translatable("mine_rpg.charm.unknown"),mx,my);
+            int i=(mx-leftPos-8)/16;
+            if(i<CharmKind.values().length)g.renderTooltip(font,(menu.discovered()&(1<<i))!=0?Component.translatable("item.mine_rpg."+CharmKind.values()[i].id()):Component.translatable("mine_rpg.charm.unknown"),mx,my);
         }
     }
 }

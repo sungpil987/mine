@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "mine_rpg:crystal_labyrinth",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 14,
+    "salt": 18274019
+  }
+}

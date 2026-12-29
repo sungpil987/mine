@@ -99,6 +99,22 @@ public final class FrontierContent {
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.equipment.CharmMenu>> CHARM_MENU=MENUS.register("charms",()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.equipment.CharmMenu::new));
     public static final RegistryObject<Item> WIND_BOW=ITEMS.register("wind_bow",RangerBow::new);
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<io.github.sungpil987.minerpg.economy.MarketMenu>> MARKET_MENU=MENUS.register("market",()->net.minecraftforge.common.extensions.IForgeMenuType.create(io.github.sungpil987.minerpg.economy.MarketMenu::new));
+    public static final RegistryObject<Block> CRYSTAL_ORE=BLOCKS.register("mooncrystal_ore",()->new Block(BlockBehaviour.Properties.of().strength(4.5f,6f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE).lightLevel(s->3)));
+    public static final RegistryObject<Item> CRYSTAL_BLOCK=ITEMS.register("mooncrystal_ore",()->new BlockItem(CRYSTAL_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Block> CRYSTAL_ALTAR=BLOCKS.register("crystal_altar",()->new CrystalAltar(BlockBehaviour.Properties.of().strength(-1,3600000).lightLevel(s->7).noLootTable()));
+    public static final RegistryObject<Item> CRYSTAL_RAW=ITEMS.register("raw_mooncrystal",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CRYSTAL_INGOT=ITEMS.register("mooncrystal_ingot",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CRYSTAL_SHARD=ITEMS.register("stalker_shard",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COLOSSUS_CORE=ITEMS.register("colossus_core",()->new Item(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> CRYSTAL_BLADE=ITEMS.register("mooncrystal_blade",CrystalBlade::new);
+    public static final RegistryObject<EntityType<CrystalStalker>> STALKER=ENTITIES.register("crystal_stalker",()->EntityType.Builder.of(CrystalStalker::new,MobCategory.MONSTER).sized(.7f,2f).clientTrackingRange(8).build("mine_rpg:crystal_stalker"));
+    public static final RegistryObject<EntityType<CrystalColossus>> COLOSSUS=ENTITIES.register("crystal_colossus",()->EntityType.Builder.of(CrystalColossus::new,MobCategory.MONSTER).sized(1.1f,3f).clientTrackingRange(12).build("mine_rpg:crystal_colossus"));
+    public static final RegistryObject<Item> STALKER_EGG=ITEMS.register("crystal_stalker_spawn_egg",()->new ForgeSpawnEggItem(STALKER,0x292a4c,0x9e76ef,new Item.Properties()));
+    public static final RegistryObject<Item> MOON_HELMET=ITEMS.register("mooncrystal_helmet",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.HELMET,new Item.Properties()));
+    public static final RegistryObject<Item> MOON_CHESTPLATE=ITEMS.register("mooncrystal_chestplate",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.CHESTPLATE,new Item.Properties()));
+    public static final RegistryObject<Item> MOON_LEGGINGS=ITEMS.register("mooncrystal_leggings",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.LEGGINGS,new Item.Properties()));
+    public static final RegistryObject<Item> MOON_BOOTS=ITEMS.register("mooncrystal_boots",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.BOOTS,new Item.Properties()));
+    public static final RegistryObject<Item> CRYSTAL_AEGIS=ITEMS.register("crystal_aegis",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.CRYSTAL_AEGIS));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -107,7 +123,7 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());e.put(STALKER.get(),CrystalStalker.attributes().build());e.put(COLOSSUS.get(),CrystalColossus.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);

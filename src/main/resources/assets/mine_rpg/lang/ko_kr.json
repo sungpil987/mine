@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.24-alpha | P: RPG / market / U",
+  "command.mine_rpg.status": "Mine RPG 0.0.25-alpha | Crystal Labyrinth",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -428,5 +428,25 @@
   "mine_rpg.affix.resolve": "불굴",
   "mine_rpg.affix.wind": "질풍",
   "mine_rpg.affix.hunter": "사냥꾼",
-  "mine_rpg.affix.endurance": "인내"
+  "mine_rpg.affix.endurance": "인내",
+  "item.mine_rpg.raw_mooncrystal": "월정석 원석",
+  "item.mine_rpg.mooncrystal_ingot": "월정석 주괴",
+  "item.mine_rpg.stalker_shard": "추적자의 파편",
+  "item.mine_rpg.colossus_core": "거신의 핵",
+  "item.mine_rpg.mooncrystal_blade": "월정석 대검",
+  "item.mine_rpg.crystal_aegis": "수정의 방패",
+  "item.mine_rpg.mooncrystal_helmet": "월정석 투구",
+  "item.mine_rpg.mooncrystal_chestplate": "월정석 흉갑",
+  "item.mine_rpg.mooncrystal_leggings": "월정석 각반",
+  "item.mine_rpg.mooncrystal_boots": "월정석 장화",
+  "block.mine_rpg.mooncrystal_ore": "월정석 광석",
+  "block.mine_rpg.crystal_altar": "수정 제단",
+  "entity.mine_rpg.crystal_stalker": "수정 추적자",
+  "entity.mine_rpg.crystal_colossus": "수정 거신",
+  "item.mine_rpg.crystal_stalker_spawn_egg": "수정 추적자 생성 알",
+  "mine_rpg.charm.crystal_aegis.effect": "받는 투사체 피해 20% 감소",
+  "mine_rpg.labyrinth.awaken": "수정 거신이 깨어났다! 표시된 바닥을 피하세요.",
+  "mine_rpg.labyrinth.cleared": "수정 미궁 보스 정복! RPG 경험치 350, 추가 골드 %s (상한 적용)",
+  "mine_rpg.labyrinth.advancement": "수정 미궁의 정복자",
+  "mine_rpg.labyrinth.advancement_desc": "수정 거신을 처치하세요."
 }

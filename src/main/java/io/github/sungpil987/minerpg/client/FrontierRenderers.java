@@ -22,7 +22,20 @@ public final class FrontierRenderers {
     private static final ModelLayerLocation DUNE_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"dune_hunter"),"main");
     private static final ModelLayerLocation WRAITH_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"cave_wraith"),"main");
     private static final ModelLayerLocation SENTINEL_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crypt_sentinel"),"main");
+    private static final ModelLayerLocation STALKER_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crystal_stalker"),"main");
+    private static final ModelLayerLocation COLOSSUS_LAYER=new ModelLayerLocation(new ResourceLocation(MineRpg.MOD_ID,"crystal_colossus"),"main");
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        e.registerLayerDefinition(STALKER_LAYER,()->{
+            var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);
+            mesh.getRoot().getChild("head").addOrReplaceChild("shard",CubeListBuilder.create().texOffs(0,48).addBox(-2,-13,-1,4,5,3),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
+        e.registerLayerDefinition(COLOSSUS_LAYER,()->{
+            var mesh=HumanoidModel.createMesh(new CubeDeformation(.6f),0);var root=mesh.getRoot();
+            root.getChild("body").addOrReplaceChild("crystal",CubeListBuilder.create().texOffs(0,48).addBox(-3,1,-5,6,8,3),PartPose.ZERO);
+            root.getChild("head").addOrReplaceChild("horns",CubeListBuilder.create().texOffs(24,48).addBox(-5,-14,0,3,6,3).texOffs(40,48).addBox(2,-14,0,3,6,3),PartPose.ZERO);
+            return LayerDefinition.create(mesh,64,64);
+        });
         e.registerLayerDefinition(SENTINEL_LAYER,()->{
             var mesh=HumanoidModel.createMesh(new CubeDeformation(.25f),0);
             var root=mesh.getRoot();
@@ -55,7 +68,16 @@ public final class FrontierRenderers {
             return LayerDefinition.create(mesh,64,64);
         });
     }
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(FrontierContent.REVENANT.get(),Renderer::new);e.registerEntityRenderer(FrontierContent.CRAWLER.get(),CrawlerRenderer::new);e.registerEntityRenderer(FrontierContent.GUARDIAN.get(),GuardianRenderer::new);e.registerEntityRenderer(FrontierContent.DUNE_HUNTER.get(),DuneRenderer::new);e.registerEntityRenderer(FrontierContent.CAVE_WRAITH.get(),WraithRenderer::new);e.registerEntityRenderer(FrontierContent.SENTINEL.get(),SentinelRenderer::new);e.registerEntityRenderer(FrontierContent.STALKER.get(),StalkerRenderer::new);e.registerEntityRenderer(FrontierContent.COLOSSUS.get(),ColossusRenderer::new);}
+    private static final class StalkerRenderer extends MobRenderer<CrystalStalker,HumanoidModel<CrystalStalker>>{
+        StalkerRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(STALKER_LAYER)),.45f);}
+        @Override public ResourceLocation getTextureLocation(CrystalStalker e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/crystal_stalker.png");}
+    }
+    private static final class ColossusRenderer extends MobRenderer<CrystalColossus,HumanoidModel<CrystalColossus>>{
+        ColossusRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(COLOSSUS_LAYER)),.8f);}
+        @Override protected void scale(CrystalColossus e,com.mojang.blaze3d.vertex.PoseStack pose,float tick){pose.scale(1.45f,1.45f,1.45f);}
+        @Override public ResourceLocation getTextureLocation(CrystalColossus e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/crystal_colossus.png");}
+    }
     private static final class SentinelRenderer extends MobRenderer<CryptSentinel,HumanoidModel<CryptSentinel>>{
         SentinelRenderer(EntityRendererProvider.Context c){super(c,new HumanoidModel<>(c.bakeLayer(SENTINEL_LAYER)),.55f);}
         @Override public ResourceLocation getTextureLocation(CryptSentinel e){return new ResourceLocation(MineRpg.MOD_ID,"textures/entity/crypt_sentinel.png");}

@@ -42,6 +42,9 @@ public final class CharmEvents{
         for(int i=0;i<36;i++)if(p.getInventory().getItem(i).getItem() instanceof CharmItem c)CharmData.discover(p,c.kind());
         if(p.isUnderWater()&&CharmData.equipped(p,CharmKind.ABYSS_PEARL))p.setAirSupply(p.getMaxAirSupply());
     }
+    @SubscribeEvent public static void aegis(net.minecraftforge.event.entity.living.LivingHurtEvent e){
+        if(e.getEntity() instanceof ServerPlayer p&&ActivityEvents.eligible(p)&&e.getSource().is(DamageTypeTags.IS_PROJECTILE)&&CharmData.equipped(p,CharmKind.CRYSTAL_AEGIS))e.setAmount(e.getAmount()*.8f);
+    }
     @SubscribeEvent(priority=EventPriority.HIGH) public static void phoenix(LivingDeathEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!ActivityEvents.eligible(p)||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)||!CharmData.equipped(p,CharmKind.PHOENIX_HEART))return;
         var data=UtilityOptions.persisted(p);long now=JobSkills.now(p);

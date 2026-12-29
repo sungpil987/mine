@@ -26,7 +26,7 @@ public final class CharmMenu extends AbstractContainerMenu{
         for(int x=0;x<9;x++)addSlot(new Slot(inv,x,8+x*18,150));
         addDataSlot(new DataSlot(){
             @Override public int get(){return inv.player instanceof ServerPlayer p?CharmData.found(p):discovered;}
-            @Override public void set(int value){discovered=value&511;}
+            @Override public void set(int value){discovered=value&CharmKind.MASK;}
         });
     }
     public static void open(ServerPlayer p){

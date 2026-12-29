@@ -29,6 +29,10 @@
     "mine_rpg:frostsilver_helmet",
     "mine_rpg:frostsilver_chestplate",
     "mine_rpg:frostsilver_leggings",
-    "mine_rpg:frostsilver_boots"
+    "mine_rpg:frostsilver_boots",
+    "mine_rpg:mooncrystal_helmet",
+    "mine_rpg:mooncrystal_chestplate",
+    "mine_rpg:mooncrystal_leggings",
+    "mine_rpg:mooncrystal_boots"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "C",
+    "S"
+  ],
+  "key": {
+    "I": {
+      "item": "mine_rpg:mooncrystal_ingot"
+    },
+    "C": {
+      "item": "mine_rpg:colossus_core"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:mooncrystal_blade",
+    "count": 1
+  }
+}
