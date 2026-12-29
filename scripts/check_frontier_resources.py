@@ -258,3 +258,5 @@ assert blocks[(9,1,11)]=="mine_rpg:spirit_altar"
 assert all(blocks[(9,y,z)]=="minecraft:air" for y in (1,2) for z in range(0,11))
 assert sum(b.get("nbt",{}).get("LootTable")=="mine_rpg:chests/spirit_shrine" for b in shrine["blocks"])==2
 print("Spirit Forest dimension, biome, shrine and assets passed")
+
+assert json.loads((data/"recipes/upgrade_stone_crystal.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"

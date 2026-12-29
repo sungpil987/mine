@@ -147,3 +147,5 @@
 - 실제 플레이 미검증: 입장/귀환·사망/재접속/인벤토리/성장 데이터, 안전 위치 검색·다른 모드, 거목/발광꽃/신전·생물/교배, 보스/보상/렌더. vanilla overworld noise 기반 custom biome 2, 독립 noise router/셰이더/전용 환경음 없음. 열쇠 우클릭 이동이며 물리 포탈 미구현. 입장 한 번에 1청크 후보, 귀환 저장 지점 또는 월드 스폰 근처, 부적합 시 거부. 전투 10초 제한. 정령 토끼 기존 AI/모델 기반. 차원2~8/길들이기/던전 후속. 백업 권장.
 
 - 52452861757/52452861765 실패: Rabbit spawn predicate generic mismatch. Vanilla rabbit predicate explicit lambda로 수정 후 재검사.
+
+- 52453234427 build success; 52453234400 reached Done but command via Gradle stdin was not received, so smoke failed. Previous recipe upgrade_stone_crystal output nonexistent ID also logged. Corrected recipe, flat settings, and local authenticated RCON smoke with loaded-chunk check; pending.
