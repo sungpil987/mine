@@ -28,6 +28,10 @@ public final class FrontierEvents {
             &&p.getItemBySlot(EquipmentSlot.FEET).is(FrontierContent.INFERNAL_BOOTS.get())){
             var effect=p.getEffect(MobEffects.FIRE_RESISTANCE);
             if(effect==null||effect.getDuration()<40)p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,45,0,true,false,true));
+        }else if(p.level().dimension().equals(io.github.sungpil987.minerpg.adventure.SpiritTravel.FIRELANDS)
+            &&p.tickCount%600==0&&!p.isCreative()&&!p.isSpectator()&&!p.hasEffect(MobEffects.FIRE_RESISTANCE)){
+            p.setSecondsOnFire(2);
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("mine_rpg.firelands.heat_warning"),true);
         }
     }
 }

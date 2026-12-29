@@ -166,5 +166,6 @@
 - 이그니스/제단/화염인도자 커밋 `19360f9`: GitHub Forge build 52460895254 및 4차원 RCON smoke 52460895261 성공.
 - 화염 갑옷 커밋 `da51256`: GitHub Forge build 52461582326 및 4차원 RCON smoke 52461582324 성공.
 - 최신 infernal_sanctum NBT/structure/loot 변경: 정적 검사 성공(15×9×15, 1736 위치, 입구 공기 공간, altar, 상자 loot table 2개). 통합 Forge build/RCON CI는 push 후 확인.
+- 최신 열기 기믹: 정적 코드/번역 검사 후 CI 대기. 서버 플레이 중 화염 피해 빈도, 풀세트 보호 및 포션 상호작용 밸런스는 실기 확인이 필요.
 - 로컬 `./gradlew --no-daemon clean build`: Gradle 8.8 distribution `services.gradle.org` 연결 거부로 실행 전 실패. JDK21만 발견; 프로젝트 toolchain은 17.
 - 인게임 검증 미완료. 네더 착지와 바이옴 분포, 화염 제단 소모·보스 공격 회피·처치 보상 및 화염 환경 보호 확인 필요.

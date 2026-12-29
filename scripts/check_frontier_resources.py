@@ -330,6 +330,8 @@ for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_bla
     assert (assets/"models/item"/(item+".json")).is_file()
     for lang in ("ko_kr","en_us"):
         assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for lang in ("ko_kr","en_us"):
+    assert "mine_rpg.firelands.heat_warning" in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
 png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
 png_check(assets/"textures/block/fire_altar.png",16,16)
 png_check(assets/"textures/entity/fire_lord.png",64,64)
