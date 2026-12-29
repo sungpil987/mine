@@ -1,6 +1,8 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.nbt.CompoundTag;
+import io.github.sungpil987.minerpg.equipment.GearRarity;
+import io.github.sungpil987.minerpg.equipment.GearData;
 
 /** Executable regression checks, wired into Gradle check without external test dependencies. */
 public final class GrowthChecks {
@@ -131,6 +133,28 @@ public final class GrowthChecks {
         require(Job.MAGE.damageMultiplier(true, false, false) == 1F, "no wrong source bonus");
         require(Job.MAGE.arcaneDamage(100) == 13F && Job.MAGE.arcaneDamage(0) == 5F, "arcane damage");
         require(Job.WARRIOR.arcaneDamage(100) == 0F, "class restriction");
-        System.out.println("Mine RPG growth, stat, activity and job regression checks passed");
+        int[] histogram = new int[GearRarity.values().length];
+        for (int roll = 0; roll < GearRarity.TOTAL_WEIGHT; roll++)
+            histogram[GearRarity.roll(roll).ordinal()]++;
+        for (GearRarity rarity : GearRarity.values())
+            require(histogram[rarity.ordinal()] == rarity.weight(), "exact rarity distribution");
+        require(GearRarity.roll(0) == GearRarity.COMMON && GearRarity.roll(9999) == GearRarity.TRANSCENDENT, "rarity boundaries");
+        boolean invalidRoll = false;
+        try { GearRarity.roll(10000); } catch (IllegalArgumentException expected) { invalidRoll = true; }
+        require(invalidRoll, "invalid roll rejected");
+        CompoundTag gear = new CompoundTag();
+        gear.putString("foreign_key", "keep");
+        require(GearData.write(gear, GearRarity.RARE), "initial rarity");
+        require(!GearData.write(gear, GearRarity.TRANSCENDENT), "no reroll");
+        require(GearData.read(gear.copy()) == GearRarity.RARE && gear.getString("foreign_key").equals("keep"), "rarity copy and foreign data");
+        CompoundTag futureGear = new CompoundTag();
+        CompoundTag unknownGear = new CompoundTag();
+        unknownGear.putInt("schema_version", 99);
+        unknownGear.putString("rarity", "future");
+        futureGear.put(GearData.ROOT, unknownGear);
+        CompoundTag before = futureGear.copy();
+        require(GearData.read(futureGear) == null && !GearData.write(futureGear, GearRarity.COMMON) && futureGear.equals(before), "future gear data safe");
+        require(GearRarity.TRANSCENDENT.meleeBonus() == 3 && GearRarity.COMMON.armorBonus() == 0, "attribute rank");
+        System.out.println("Mine RPG growth, stat, activity, job and rarity regression checks passed");
     }
 }

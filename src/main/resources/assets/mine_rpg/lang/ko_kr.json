@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.5-alpha | /mine profile, /mine stat, /mine job, /mine skill",
+  "command.mine_rpg.status": "Mine RPG 0.0.6-alpha | /mine profile, /mine stat, /mine job, /mine skill",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -30,5 +30,13 @@
   "mine_rpg.skill.cooldown": "재사용 대기: %s초",
   "mine_rpg.skill.no_job": "먼저 직업을 선택하세요.",
   "mine_rpg.skill.no_target": "12블록 이내 시야에 들어오는 적대 몬스터를 조준하세요.",
-  "mine_rpg.skill.unavailable": "현재 기술을 사용할 수 없습니다."
+  "mine_rpg.skill.unavailable": "현재 기술을 사용할 수 없습니다.",
+  "mine_rpg.rarity.common": "일반",
+  "mine_rpg.rarity.uncommon": "고급",
+  "mine_rpg.rarity.rare": "희귀",
+  "mine_rpg.rarity.epic": "영웅",
+  "mine_rpg.rarity.legendary": "전설",
+  "mine_rpg.rarity.mythic": "신화",
+  "mine_rpg.rarity.transcendent": "초월",
+  "mine_rpg.rarity.label": "◆ 장비 등급: %s"
 }

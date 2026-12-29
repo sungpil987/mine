@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.5-alpha | /mine profile, /mine stat, /mine job, /mine skill",
+  "command.mine_rpg.status": "Mine RPG 0.0.6-alpha | /mine profile, /mine stat, /mine job, /mine skill",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -30,5 +30,13 @@
   "mine_rpg.skill.cooldown": "Cooldown: %ss",
   "mine_rpg.skill.no_job": "Choose a job first.",
   "mine_rpg.skill.no_target": "Aim at a visible hostile mob within 12 blocks.",
-  "mine_rpg.skill.unavailable": "Skill unavailable."
+  "mine_rpg.skill.unavailable": "Skill unavailable.",
+  "mine_rpg.rarity.common": "Common",
+  "mine_rpg.rarity.uncommon": "Uncommon",
+  "mine_rpg.rarity.rare": "Rare",
+  "mine_rpg.rarity.epic": "Epic",
+  "mine_rpg.rarity.legendary": "Legendary",
+  "mine_rpg.rarity.mythic": "Mythic",
+  "mine_rpg.rarity.transcendent": "Transcendent",
+  "mine_rpg.rarity.label": "◆ Gear rarity: %s"
 }
