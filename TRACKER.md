@@ -17,8 +17,9 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | P01-03 | 스탯 분배 및 실제 능력 적용 | PARTIAL | CI 성공 / 인게임 미검증 | Stat, StatAttributes, PlayerGrowth v2, /mine stat; 6스탯 기본 효과; 세부 능력과 GUI 미구현 |
 | P01-04 | 성장 설정 및 생활 XP | PARTIAL | CI 성공 / 인게임 미검증 | ActivityEvents, GrowthConfig, ActivityBudget, PlacedCapability; 네 생활 XP, per-source 상한, 청크 저장; 설정 레벨 곡선·기타 활동 미구현 |
 | P01-05 | 직업 기반 | PARTIAL | CI 성공 / 인게임 미검증 | 전사/궁수/마법사, 기본 패시브·액티브, 선택·저장·쿨다운; 전직/전용 장비/GUI 미구현 |
-| P01-06 | 장비 등급 기반 | PARTIAL | 최초 CI 실패, 수정 후 재검증 | GearRarity, GearData, GearLoot, GearEvents; 7등급, 기존 드롭, 고정 속성, 툴팁; 랜덤 옵션·연출 후속 |
-| P01-07 | 공통 네트워크·GUI 동기화 | TODO | 미실행 | 장비 등급 CI 선행 |
+| P01-06 | 장비 등급 기반 | PARTIAL | 수정 CI 성공 / 인게임 미검증 | GearRarity, GearData, GearLoot, GearEvents; 7등급, 기존 드롭, 고정 속성, 툴팁; 랜덤 옵션·연출 후속 |
+| P01-07 | 공통 네트워크·GUI 동기화 | PARTIAL | CI/인게임 미검증 | 스냅샷, 서버 검증 C2S, 캐릭터 화면/버튼/단축키/HUD 초기판 |
+| P01-08 | 공통 전투 계산·설정 | TODO | 미실행 | P01-07 CI 선행 |
 
 ## 기능 요구사항 ID (원문 번호와 대응)
 
@@ -46,7 +47,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-020 | 생활 숙련도 | TODO | 미검증 | ROADMAP §20; 해당 단계에서 기록 |
 | REQ-021 | 숨겨진 특성 | TODO | 미검증 | ROADMAP §21; 해당 단계에서 기록 |
 | REQ-022 | 업적 및 칭호 | TODO | 미검증 | ROADMAP §22; 해당 단계에서 기록 |
-| REQ-023 | 아이템 등급 | PARTIAL | 미검증 | 7등급, 기존 상자/적대 몹 장비 드롭, 등급별 속성 및 NBT; 옵션/강화/가격 등 미구현 |
+| REQ-023 | 아이템 등급 | PARTIAL | CI 성공 / 인게임 미검증 | 7등급, 기존 상자/적대 몹 장비 드롭, 등급별 속성 및 NBT; 옵션/강화/가격 등 미구현 |
 | REQ-024 | 신규 무기 | TODO | 미검증 | ROADMAP §24; 해당 단계에서 기록 |
 | REQ-025 | 신규 방어구 | TODO | 미검증 | ROADMAP §25; 해당 단계에서 기록 |
 | REQ-026 | 랜덤 장비 옵션 | TODO | 미검증 | ROADMAP §26; 해당 단계에서 기록 |
@@ -134,16 +135,16 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 | REQ-108 | 이미지 생성 기능 적극 활용 | TODO | 미검증 | ROADMAP §108; 해당 단계에서 기록 |
 | REQ-109 | 3D 모델 및 애니메이션 | TODO | 미검증 | ROADMAP §109; 해당 단계에서 기록 |
 | REQ-110 | 외부 리소스 및 오픈소스 활용 | TODO | 미검증 | ROADMAP §110; 해당 단계에서 기록 |
-| REQ-111 | UI 디자인 방향 | TODO | 미검증 | ROADMAP §111; 해당 단계에서 기록 |
-| REQ-112 | 통합 RPG 메인 메뉴 | TODO | 미검증 | ROADMAP §112; 해당 단계에서 기록 |
-| REQ-113 | 캐릭터 상태창 | TODO | 미검증 | ROADMAP §113; 해당 단계에서 기록 |
+| REQ-111 | UI 디자인 방향 | PARTIAL | 미검증 | 코드 기반 다크 판타지 팔레트·패널·바 초기판 |
+| REQ-112 | 통합 RPG 메인 메뉴 | PARTIAL | 미검증 | P 키로 상태창 접근; 통합 메뉴 탭 미구현 |
+| REQ-113 | 캐릭터 상태창 | PARTIAL | 미검증 | 캐릭터 성장/직업/스탯 투자 화면 초기판; 3D 모델 및 상세 장비 미구현 |
 | REQ-114 | 장비 강화 및 관리창 | TODO | 미검증 | ROADMAP §114; 해당 단계에서 기록 |
 | REQ-115 | 스킬 트리 | TODO | 미검증 | ROADMAP §115; 해당 단계에서 기록 |
 | REQ-116 | 유물 및 도감 UI | TODO | 미검증 | ROADMAP §116; 해당 단계에서 기록 |
-| REQ-117 | 인게임 HUD | TODO | 미검증 | ROADMAP §117; 해당 단계에서 기록 |
-| REQ-118 | 아이템 등급별 디자인 | PARTIAL | 미검증 | 한/영 등급 컬러 툴팁; 이름/테두리/발광/획득 연출 미구현 |
+| REQ-117 | 인게임 HUD | PARTIAL | 미검증 | 경험치/레벨/직업/스킬 CD HUD 초기판, H 전환; 기타 HUD 설정 미구현 |
+| REQ-118 | 아이템 등급별 디자인 | PARTIAL | CI 성공 / 인게임 미검증 | 한/영 등급 컬러 툴팁; 이름/테두리/발광/획득 연출 미구현 |
 | REQ-119 | 전체 UI 적용 대상 | TODO | 미검증 | ROADMAP §119; 해당 단계에서 기록 |
-| REQ-120 | UI 구현 기술 요구사항 | TODO | 미검증 | ROADMAP §120; 해당 단계에서 기록 |
+| REQ-120 | UI 구현 기술 요구사항 | PARTIAL | 미검증 | GuiGraphics 독립 요소/키 매핑/서버 동기화 초기판 |
 | REQ-121 | 사운드 | TODO | 미검증 | ROADMAP §121; 해당 단계에서 기록 |
 | REQ-122 | 특수 연출 | TODO | 미검증 | ROADMAP §122; 해당 단계에서 기록 |
 | REQ-123 | 게임 밸런스 | TODO | 미검증 | ROADMAP §123; 해당 단계에서 기록 |
@@ -161,7 +162,7 @@ IMPLEMENTED는 코드 작성, TESTED는 빌드와 해당 기능 실제 검증 �
 
 ## 단계 상태
 - PHASE 00: PARTIAL (빌드·실행 확인 필요)
-- PHASE 01: PARTIAL (성장·스탯·활동 XP·직업 CI 통과, 장비 등급 초안)
+- PHASE 01: PARTIAL (성장·스탯·활동 XP·직업·등급 CI 통과, 네트워크/GUI 초안)
 - PHASE 02: TODO
 - PHASE 03: TODO
 - PHASE 04: TODO

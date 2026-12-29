@@ -1,0 +1,20 @@
+package io.github.sungpil987.minerpg.client;
+
+import io.github.sungpil987.minerpg.MineRpg;
+import net.minecraft.client.KeyMapping;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
+
+@Mod.EventBusSubscriber(modid = MineRpg.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+public final class ClientKeys {
+    public static final KeyMapping PROFILE = new KeyMapping("key.mine_rpg.profile", GLFW.GLFW_KEY_P, "key.categories.mine_rpg");
+    public static final KeyMapping SKILL = new KeyMapping("key.mine_rpg.skill", GLFW.GLFW_KEY_R, "key.categories.mine_rpg");
+    public static final KeyMapping HUD = new KeyMapping("key.mine_rpg.hud", GLFW.GLFW_KEY_H, "key.categories.mine_rpg");
+    private ClientKeys() {}
+    @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
+        event.register(PROFILE); event.register(SKILL); event.register(HUD);
+    }
+}

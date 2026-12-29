@@ -1,6 +1,7 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.network.chat.Component;
+import io.github.sungpil987.minerpg.network.GrowthNetwork;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -52,17 +53,26 @@ public final class GrowthEvents {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            StatAttributes.apply(player);
+            GrowthNetwork.sync(player);
+        }
     }
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            StatAttributes.apply(player);
+            GrowthNetwork.sync(player);
+        }
     }
 
     @SubscribeEvent
     public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            StatAttributes.apply(player);
+            GrowthNetwork.sync(player);
+        }
     }
 
     public static int grant(ServerPlayer player, int amount) {
@@ -70,6 +80,7 @@ public final class GrowthEvents {
         if (data == null) return 0;
         int previous = data.level(), gained = data.grantXp(amount);
         if (gained > 0) {
+            GrowthNetwork.sync(player);
             player.displayClientMessage(Component.translatable("mine_rpg.growth.gained", gained, data.level()), true);
             if (data.level() > previous)
                 player.sendSystemMessage(Component.translatable("mine_rpg.growth.level_up", data.level(),
