@@ -317,5 +317,10 @@
   "mine_rpg.upgrade.bonus": "Bonus %s → %s",
   "mine_rpg.upgrade.chance": "Chance %s%% | failures %s",
   "mine_rpg.upgrade.stock": "Stones needed %s / owned %s",
-  "mine_rpg.upgrade.safe_failure": "Failure retains item and rank"
+  "mine_rpg.upgrade.safe_failure": "Failure retains item and rank",
+  "block.mine_rpg.cryptsteel_ore": "Cryptsteel Ore",
+  "item.mine_rpg.raw_cryptsteel": "Raw Cryptsteel",
+  "item.mine_rpg.cryptsteel_ingot": "Cryptsteel Ingot",
+  "entity.mine_rpg.crypt_sentinel": "Crypt Sentinel",
+  "item.mine_rpg.crypt_sentinel_spawn_egg": "Crypt Sentinel Spawn Egg"
 }

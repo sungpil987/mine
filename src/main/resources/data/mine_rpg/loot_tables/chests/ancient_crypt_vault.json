@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:upgrade_stone",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:warrior_cleaver",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:knight_hammer",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:venom_knife",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:arcane_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:holy_scepter",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:cryptsteel_ingot",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:guardian_heart",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mine_rpg:elite_shard",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

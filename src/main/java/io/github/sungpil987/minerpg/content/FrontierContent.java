@@ -81,6 +81,12 @@ public final class FrontierContent {
     public static final RegistryObject<Item> VENOM_KNIFE=ITEMS.register("venom_knife",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.ASSASSIN,2,-1.6f));
     public static final RegistryObject<Item> ARCANE_STAFF=ITEMS.register("arcane_staff",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.MAGE,2,-2.7f));
     public static final RegistryObject<Item> HOLY_SCEPTER=ITEMS.register("holy_scepter",()->new CareerWeapon(io.github.sungpil987.minerpg.player.Job.PRIEST,2,-2.6f));
+    public static final RegistryObject<Block> CRYPT_ORE=BLOCKS.register("cryptsteel_ore",()->new Block(BlockBehaviour.Properties.of().strength(5f,6f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final RegistryObject<Item> CRYPT_BLOCK=ITEMS.register("cryptsteel_ore",()->new BlockItem(CRYPT_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> CRYPT_RAW=ITEMS.register("raw_cryptsteel",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CRYPT_INGOT=ITEMS.register("cryptsteel_ingot",()->new Item(new Item.Properties()));
+    public static final RegistryObject<EntityType<CryptSentinel>> SENTINEL=ENTITIES.register("crypt_sentinel",()->EntityType.Builder.of(CryptSentinel::new,MobCategory.MONSTER).sized(.8f,2.2f).clientTrackingRange(8).build("mine_rpg:crypt_sentinel"));
+    public static final RegistryObject<Item> SENTINEL_EGG=ITEMS.register("crypt_sentinel_spawn_egg",()->new ForgeSpawnEggItem(SENTINEL,0x37343e,0xc3a256,new Item.Properties()));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -89,7 +95,7 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);

@@ -317,5 +317,10 @@
   "mine_rpg.upgrade.bonus": "추가 능력치 %s → %s",
   "mine_rpg.upgrade.chance": "성공률 %s%% | 누적 실패 %s",
   "mine_rpg.upgrade.stock": "강화석 필요 %s / 보유 %s",
-  "mine_rpg.upgrade.safe_failure": "실패해도 장비와 강화 단계 유지"
+  "mine_rpg.upgrade.safe_failure": "실패해도 장비와 강화 단계 유지",
+  "block.mine_rpg.cryptsteel_ore": "묘철 광석",
+  "item.mine_rpg.raw_cryptsteel": "묘철 원석",
+  "item.mine_rpg.cryptsteel_ingot": "묘철 주괴",
+  "entity.mine_rpg.crypt_sentinel": "묘실 파수병",
+  "item.mine_rpg.crypt_sentinel_spawn_egg": "묘실 파수병 생성 알"
 }
