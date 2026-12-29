@@ -192,3 +192,41 @@ shrine_loot=json.loads((data/"loot_tables/chests/forgotten_shrine.json").read_te
 assert {"mine_rpg:phoenix_heart","mine_rpg:star_fragment","mine_rpg:wind_bow"}.issubset({e["name"] for p in vault["pools"] for e in p["entries"]})
 assert "mine_rpg:abyss_pearl" in {e["name"] for p in shrine_loot["pools"] for e in p["entries"]}
 print("Charm, relic and wind bow resources passed")
+
+for item in ("raw_mooncrystal","mooncrystal_ingot","stalker_shard","colossus_core","mooncrystal_blade","crystal_aegis","mooncrystal_helmet","mooncrystal_chestplate","mooncrystal_leggings","mooncrystal_boots"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+for block in ("mooncrystal_ore","crystal_altar"):
+    png_check(assets/"textures/block"/(block+".png"),16,16)
+for mob in ("crystal_stalker","crystal_colossus"):
+    png_check(assets/"textures/entity"/(mob+".png"),64,64)
+for i in (1,2):
+    png_check(assets/"textures/models/armor"/f"mooncrystal_layer_{i}.png",64,32)
+room_pools={"entrance":"stage1","combat":"stage2","treasure":"stage2","ambush":"boss","gallery":"boss","boss":None}
+for room,pool in room_pools.items():
+    template=read_nbt(data/"structures/crystal_labyrinth"/(room+".nbt"))
+    assert template["size"]==[11,7,11] and template["DataVersion"]==3465
+    assert len(template["blocks"])==847 and len({tuple(b["pos"]) for b in template["blocks"]})==847
+    blocks={tuple(b["pos"]):template["palette"][b["state"]]["Name"] for b in template["blocks"]}
+    connectors=[b for b in template["blocks"] if b.get("nbt",{}).get("id")=="minecraft:jigsaw"]
+    if room!="entrance":
+        incoming=next(b for b in connectors if b["nbt"]["name"]=="mine_rpg:labyrinth/in")
+        assert incoming["pos"]==[5,1,0] and template["palette"][incoming["state"]]["Properties"]["orientation"]=="north_up"
+        assert blocks[(5,2,0)]==blocks[(5,3,0)]=="minecraft:air"
+    if pool:
+        outgoing=next(b for b in connectors if b["nbt"]["name"]=="mine_rpg:labyrinth/out")
+        assert outgoing["pos"]==[5,1,10] and outgoing["nbt"]["pool"]=="mine_rpg:crystal_labyrinth/"+pool
+        assert outgoing["nbt"]["target"]=="mine_rpg:labyrinth/in" and outgoing["nbt"]["final_state"]=="minecraft:air"
+        assert template["palette"][outgoing["state"]]["Properties"]["orientation"]=="south_up"
+        assert blocks[(5,2,10)]==blocks[(5,3,10)]=="minecraft:air"
+    for z in range(2,6):
+        assert blocks[(5,1,z)]==blocks[(5,2,z)]=="minecraft:air"
+    if room=="boss": assert blocks[(5,1,6)]=="mine_rpg:crystal_altar"
+    if room=="entrance": assert blocks[(5,6,1)]=="minecraft:ladder"
+for pool,rooms in {"start":["entrance"],"stage1":["combat","treasure"],"stage2":["ambush","gallery"],"boss":["boss"]}.items():
+    obj=json.loads((data/"worldgen/template_pool/crystal_labyrinth"/(pool+".json")).read_text())
+    assert {e["element"]["location"] for e in obj["elements"]}=={"mine_rpg:crystal_labyrinth/"+r for r in rooms}
+    assert all(e["element"]["projection"]=="rigid" and e["weight"]>0 for e in obj["elements"])
+print("Crystal labyrinth modules, connectors, pools and assets passed")

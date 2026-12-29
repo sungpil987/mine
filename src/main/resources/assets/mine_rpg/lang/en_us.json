@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.24-alpha | P: RPG / market / U",
+  "command.mine_rpg.status": "Mine RPG 0.0.25-alpha | Crystal Labyrinth",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -428,5 +428,25 @@
   "mine_rpg.affix.resolve": "Resolve",
   "mine_rpg.affix.wind": "Wind",
   "mine_rpg.affix.hunter": "Hunter",
-  "mine_rpg.affix.endurance": "Endurance"
+  "mine_rpg.affix.endurance": "Endurance",
+  "item.mine_rpg.raw_mooncrystal": "Raw Mooncrystal",
+  "item.mine_rpg.mooncrystal_ingot": "Mooncrystal Ingot",
+  "item.mine_rpg.stalker_shard": "Stalker Shard",
+  "item.mine_rpg.colossus_core": "Colossus Core",
+  "item.mine_rpg.mooncrystal_blade": "Mooncrystal Blade",
+  "item.mine_rpg.crystal_aegis": "Crystal Aegis",
+  "item.mine_rpg.mooncrystal_helmet": "Mooncrystal Helmet",
+  "item.mine_rpg.mooncrystal_chestplate": "Mooncrystal Chestplate",
+  "item.mine_rpg.mooncrystal_leggings": "Mooncrystal Leggings",
+  "item.mine_rpg.mooncrystal_boots": "Mooncrystal Boots",
+  "block.mine_rpg.mooncrystal_ore": "Mooncrystal Ore",
+  "block.mine_rpg.crystal_altar": "Crystal Altar",
+  "entity.mine_rpg.crystal_stalker": "Crystal Stalker",
+  "entity.mine_rpg.crystal_colossus": "Crystal Colossus",
+  "item.mine_rpg.crystal_stalker_spawn_egg": "Crystal Stalker Spawn Egg",
+  "mine_rpg.charm.crystal_aegis.effect": "20% less projectile damage taken",
+  "mine_rpg.labyrinth.awaken": "The Crystal Colossus awakens! Dodge the marked ground.",
+  "mine_rpg.labyrinth.cleared": "Crystal Labyrinth boss defeated! 350 RPG XP, %s bonus gold (caps apply)",
+  "mine_rpg.labyrinth.advancement": "Conqueror of the Labyrinth",
+  "mine_rpg.labyrinth.advancement_desc": "Defeat the Crystal Colossus."
 }

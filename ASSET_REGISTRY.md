@@ -19,3 +19,5 @@
 - ASSET-008 묘실 공방: 자체 픽셀 PNG10(아이템8/블록1/엔티티1), 구조물 NBT1(15×10×25, 1852 위치), 파수병 팔 방패/투구 큐브. 기본 Minecraft handheld 및 humanoid 동작 참조; 외부 자산 미사용. 독자 모션/3D 무기 후속. 실기 렌더 미검증.
 
 - ASSET-009 장신구/유물 9개와 질풍궁 기본/당김 4개, 자체 16×16 PNG 13개, bow model parent 및 client ItemProperties. 외부 파일 미사용. 실제 렌더/UV 미검증.
+
+- ASSET-010 수정 미궁: 원본 PNG16(블록2/아이템10/갑옷 layer2/엔티티2), jigsaw NBT6(각847 위치), 자체 결정/뿔 모델 큐브, vanilla humanoid 참조. 외부 에셋 없음. 실제 UV/렌더 및 월드 조립 미검증.

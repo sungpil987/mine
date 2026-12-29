@@ -46,7 +46,7 @@ public final class CharmData{
     public static boolean equipped(ServerPlayer p,CharmKind kind){
         var c=load(p);return c!=null&&c.getItem(kind.slot()).getItem() instanceof CharmItem item&&item.kind()==kind;
     }
-    public static int found(ServerPlayer p){return UtilityOptions.persisted(p).getInt(FOUND)&511;}
+    public static int found(ServerPlayer p){return UtilityOptions.persisted(p).getInt(FOUND)&CharmKind.MASK;}
     public static void discover(ServerPlayer p,CharmKind kind){
         var r=UtilityOptions.persisted(p);int before=found(p),after=CharmKind.discovered(before,kind);
         if(before!=after)r.putInt(FOUND,after);

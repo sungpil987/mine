@@ -5,6 +5,7 @@
     "mine_rpg:emberstone_ore",
     "mine_rpg:stormcrystal_ore",
     "mine_rpg:shadowstone_ore",
-    "mine_rpg:cryptsteel_ore"
+    "mine_rpg:cryptsteel_ore",
+    "mine_rpg:mooncrystal_ore"
   ]
 }

@@ -8,6 +8,10 @@ public final class FrontierEvents {
     private FrontierEvents(){}
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent e){
         if(e.phase!=TickEvent.Phase.END||!(e.player instanceof ServerPlayer p)||p.tickCount%20!=0||!p.isAlive())return;
+        if(p.getItemBySlot(EquipmentSlot.HEAD).is(FrontierContent.MOON_HELMET.get())&&p.getItemBySlot(EquipmentSlot.CHEST).is(FrontierContent.MOON_CHESTPLATE.get())&&p.getItemBySlot(EquipmentSlot.LEGS).is(FrontierContent.MOON_LEGGINGS.get())&&p.getItemBySlot(EquipmentSlot.FEET).is(FrontierContent.MOON_BOOTS.get())){
+            var effect=p.getEffect(MobEffects.DAMAGE_RESISTANCE);
+            if(effect==null||effect.getAmplifier()==0&&effect.getDuration()<40)p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,45,0,true,false,true));
+        }
         if(p.getItemBySlot(EquipmentSlot.HEAD).is(FrontierContent.FROST_HELMET.get())
             &&p.getItemBySlot(EquipmentSlot.CHEST).is(FrontierContent.FROST_CHEST.get())
             &&p.getItemBySlot(EquipmentSlot.LEGS).is(FrontierContent.FROST_LEGS.get())
