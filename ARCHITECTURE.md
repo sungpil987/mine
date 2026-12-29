@@ -26,3 +26,5 @@
 - 성장 설정: GrowthRules 순수 불변 record, PlayerGrowth schema 6에서 총 XP, 명시적 레벨, 현재 레벨 XP/목표, 누적 스탯/스킬 보상 예산 분리. 기존 스키마는 기존 곡선으로 이전하고 새 설정은 미래 성장에만 적용. protocol 3 GrowthSnapshot 명시적 레벨/현재 목표, 클라이언트 로컬 설정 의존 제거. 순차 레벨업 상한 99회, 정수 범위 보호.
 
 - PHASE 02 ProfileScreen: Page enum 5개 탭, MenuLayout 순수 좌표 계산, vanilla InventoryScreen 모델 렌더러, 클라이언트 실제 장착 스택/동기화된 attribute 읽기. 직업 확인/스탯/스킬 동작은 기존 GrowthRequest를 사용, 스키마 6·protocol 3 변경 없음. 비클라이언트 코드에서 GUI 참조하지 않음.
+
+- HUD: 클라이언트 전용 HudOptions 순수 옵션/기하, HudPreferences 로컬 config/mine_rpg-hud.properties 버전 1 및 원자적 교체(지원 시), HudRenderer 실데이터 표시, HudSettingsScreen draft 저장/취소 및 HudPreviewScreen. 미래 설정 버전은 덮어쓰지 않음. 서버 성장 NBT v6/protocol 3 유지.

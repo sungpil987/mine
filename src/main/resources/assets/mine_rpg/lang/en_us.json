@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.10-alpha | P: RPG, R: skill, H: HUD",
+  "command.mine_rpg.status": "Mine RPG 0.0.11-alpha | P: RPG, R: skill, H: HUD",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -74,5 +74,24 @@
   "mine_rpg.ui.slot.legs": "Legs",
   "mine_rpg.ui.slot.feet": "Feet",
   "mine_rpg.ui.slot.mainhand": "Main hand",
-  "mine_rpg.ui.slot.offhand": "Off hand"
+  "mine_rpg.ui.slot.offhand": "Off hand",
+  "mine_rpg.hud.settings": "HUD settings",
+  "mine_rpg.hud.x": "Horizontal %s%%",
+  "mine_rpg.hud.y": "Vertical %s%%",
+  "mine_rpg.hud.scale": "Scale %s%%",
+  "mine_rpg.hud.opacity": "Opacity %s%%",
+  "mine_rpg.hud.identity": "Level / job",
+  "mine_rpg.hud.health": "HP %s / %s",
+  "mine_rpg.hud.xp": "Experience",
+  "mine_rpg.hud.mana": "Mana",
+  "mine_rpg.hud.skill": "Skill",
+  "mine_rpg.hud.enabled": "Show HUD",
+  "mine_rpg.hud.toggle": "%s: %s",
+  "mine_rpg.hud.on": "On",
+  "mine_rpg.hud.off": "Off",
+  "mine_rpg.hud.reset": "Reset",
+  "mine_rpg.hud.preview": "Preview",
+  "mine_rpg.hud.preview_back": "ESC: return to settings",
+  "mine_rpg.hud.save_failed": "Could not save HUD settings",
+  "mine_rpg.hud.health_label": "Health"
 }

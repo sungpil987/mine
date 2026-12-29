@@ -54,6 +54,9 @@ public final class ProfileScreen extends Screen {
                 .bounds(x+12,layout.footerY(),22,20).build());
             addRenderableWidget(Button.builder(Component.literal("+"), b -> zoom=Math.min(44,zoom+4))
                 .bounds(x+36,layout.footerY(),22,20).build());
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.hud.settings"),b->{
+                if(minecraft!=null)minecraft.setScreen(new HudSettingsScreen(this));
+            }).bounds(x+64,layout.footerY(),88,20).build());
         } else if(page==Page.STATS) {
             int colWidth=(w-24)/2;
             for(Stat stat:Stat.values()) {
