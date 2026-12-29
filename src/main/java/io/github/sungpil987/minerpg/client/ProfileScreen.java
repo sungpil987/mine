@@ -74,6 +74,7 @@ public final class ProfileScreen extends Screen {
             g.drawString(font, Component.translatable("mine_rpg.ui.choose", Job.MIN_LEVEL), left+8, top+134, RpgPalette.MUTED);
             if (s.job() != Job.NONE)
                 g.drawString(font, Component.translatable("mine_rpg.ui.cooldown", (ClientGrowth.remaining()+19)/20), left+8, top+173, RpgPalette.GOLD);
+            g.drawString(font, Component.translatable("mine_rpg.ui.mana", s.mana(), s.maxMana()), left+8, top+184, RpgPalette.MANA);
         }
         super.render(g, mouseX, mouseY, partialTick);
     }

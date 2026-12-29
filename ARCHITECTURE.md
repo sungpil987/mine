@@ -20,3 +20,5 @@
 - 장비: equipment.GearData에 독립 NBT mine_rpg_gear schema 1 및 안정 rarity ID. 이미 표시된/미래/손상 태그 재추첨 방지. GearLoot Forge GLM chests/ 경로, GearEvents LivingDropsEvent 및 ItemAttributeModifierEvent, 아이템 태그 mine_rpg:gear/melee,ranged,armor. 고정 UUID는 속성·슬롯별 분리, 원본 속성 제거 없음. Forge 문서 https://docs.minecraftforge.net/en/1.20.x/resources/server/glm/ 참고.
 
 - 네트워크: SimpleChannel growth protocol 1, 고정 방향/ID, GrowthSnapshot immutable display projection, GrowthRequest 2바이트 action/index, 서버 송신자 검증·4틱 제한, 자체 capability 기반 변이, 클라이언트 캐시만 갱신. 기존 명령 유지. Dist.CLIENT 구독자로 키/GUI/HUD 분리. 저장 스키마 4 유지.
+
+- 전투 자원: CombatMath 순수 공식, PlayerGrowth schema 5 마나 보존 및 v1~v4 초기 최대 마나 부여. JobSkills 검증 후 startJobSkill에서 비용/쿨다운 원자 처리. GrowthEvents PlayerTickEvent에서 활성 플레이어 재생. JobEvents 한 곳에서 직업·RPG 치명타 계산. GrowthSnapshot protocol 2 마나 추가, 동일 버전 클라이언트/서버 필요. 기존 성장 schema 및 태그 유지.

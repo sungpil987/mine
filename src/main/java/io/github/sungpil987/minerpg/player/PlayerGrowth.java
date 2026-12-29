@@ -1,17 +1,19 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.nbt.CompoundTag;
+import io.github.sungpil987.minerpg.combat.CombatMath;
 import net.minecraft.nbt.Tag;
 import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 4;
+    public static final int SCHEMA = 5;
     private int xp, statPoints, skillPoints;
     private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
     private Job job = Job.NONE;
     private long jobSkillReadyAt;
+    private int mana = CombatMath.maxMana(0, 0);
     private final ActivityBudget activityBudget = new ActivityBudget();
 
     public int xp() { return xp; }
@@ -23,6 +25,13 @@ public final class PlayerGrowth {
     public int spentStatPoints() { return stats.values().stream().mapToInt(Integer::intValue).sum(); }
 
     public Job job() { return job; }
+    public int maxMana() { return CombatMath.maxMana(stat(Stat.INTELLIGENCE), stat(Stat.SPIRIT)); }
+    public int mana() { return Math.min(mana, maxMana()); }
+    public boolean regenerateMana(int amount) {
+        if (!writable() || amount <= 0 || mana() >= maxMana()) return false;
+        mana = (int)Math.min(maxMana(), (long)mana() + amount);
+        return true;
+    }
 
     public boolean chooseJob(Job selected) {
         if (!writable() || selected == null || selected == Job.NONE || job != Job.NONE || level() < Job.MIN_LEVEL)
@@ -40,7 +49,8 @@ public final class PlayerGrowth {
 
     public boolean startJobSkill(long now) {
         if (!writable() || job == Job.NONE || now < 0 || now > Long.MAX_VALUE - job.cooldownTicks()
-                || skillRemaining(now) > 0) return false;
+                || skillRemaining(now) > 0 || mana() < job.manaCost()) return false;
+        mana = mana() - job.manaCost();
         jobSkillReadyAt = now + job.cooldownTicks();
         return true;
     }
@@ -81,6 +91,7 @@ public final class PlayerGrowth {
         tag.put("activity_budget", activityBudget.save());
         tag.putString("job", job.id());
         tag.putLong("job_skill_ready_at", jobSkillReadyAt);
+        tag.putInt("mana", mana());
         return tag;
     }
 
@@ -88,6 +99,7 @@ public final class PlayerGrowth {
         stats.clear();
         job = Job.NONE;
         jobSkillReadyAt = 0;
+        mana = 0;
         activityBudget.load(new CompoundTag());
         if (tag.getInt("schema_version") > SCHEMA) {
             futureData = tag.copy();
@@ -112,6 +124,8 @@ public final class PlayerGrowth {
             if (job != Job.NONE && level() < Job.MIN_LEVEL) job = Job.NONE;
             if (job != Job.NONE) jobSkillReadyAt = Math.max(0L, tag.getLong("job_skill_ready_at"));
         }
+        mana = tag.getInt("schema_version") >= 5 && tag.contains("mana", Tag.TAG_ANY_NUMERIC)
+            ? (int)Math.max(0L, Math.min((long)maxMana(), tag.getLong("mana"))) : maxMana();
         statPoints = boundedPoints(tag, "stat_points", budget);
         skillPoints = boundedPoints(tag, "skill_points", earned * Progression.SKILL_POINTS_PER_LEVEL);
     }

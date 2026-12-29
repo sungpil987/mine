@@ -1,6 +1,7 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.nbt.CompoundTag;
+import io.github.sungpil987.minerpg.combat.CombatMath;
 import io.github.sungpil987.minerpg.network.GrowthSnapshot;
 import io.github.sungpil987.minerpg.network.GrowthRequest;
 import io.github.sungpil987.minerpg.equipment.GearRarity;
@@ -166,9 +167,31 @@ public final class GrowthChecks {
         require(!new GrowthRequest(GrowthRequest.CAST, 1).valid(), "cast extra argument");
         require(!new GrowthRequest(99, 0).valid(), "unknown action");
         boolean rejected = false;
-        try { new GrowthSnapshot(0, 99, 0, Job.NONE, 0, true, java.util.List.of(0,0,0,0,0,0)); }
+        try { new GrowthSnapshot(0, 99, 0, Job.NONE, 0, true, java.util.List.of(0,0,0,0,0,0), 0); }
         catch (IllegalArgumentException expected) { rejected = true; }
         require(rejected, "impossible snapshot rejected");
-        System.out.println("Mine RPG growth, stat, activity, job, rarity and network regression checks passed");
+        PlayerGrowth mana = new PlayerGrowth();
+        mana.grantXp(Progression.threshold(Job.MIN_LEVEL));
+        require(mana.chooseJob(Job.MAGE) && mana.mana() == 40, "initial mana");
+        require(mana.startJobSkill(100) && mana.mana() == 28, "atomic mana spend");
+        require(!mana.startJobSkill(101) && mana.mana() == 28, "cooldown no spend");
+        require(mana.startJobSkill(200) && mana.startJobSkill(300) && mana.mana() == 4, "resource depletion");
+        require(!mana.startJobSkill(400) && mana.skillRemaining(400) == 0 && mana.mana() == 4, "insufficient mana no cooldown");
+        PlayerGrowth manaCopy = new PlayerGrowth();
+        manaCopy.copyFrom(mana);
+        require(manaCopy.mana() == 4 && manaCopy.regenerateMana(8) && manaCopy.mana() == 12, "persist and regen");
+        require(manaCopy.startJobSkill(400) && manaCopy.mana() == 0, "exact cost");
+        require(manaCopy.regenerateMana(Integer.MAX_VALUE) && manaCopy.mana() == manaCopy.maxMana(), "bounded regen");
+        CompoundTag v4 = mana.save();
+        v4.putInt("schema_version", 4); v4.remove("mana");
+        manaCopy.load(v4);
+        require(manaCopy.mana() == manaCopy.maxMana() && manaCopy.job() == Job.MAGE, "v4 migration");
+        require(CombatMath.maxMana(100,100) == 340 && CombatMath.manaRegen(100,2) == 12, "resource scaling");
+        require(CombatMath.manaRegen(100,0) == 0, "disable regen");
+        require(CombatMath.critChance(100,100,500) == 3000, "crit scaling");
+        require(CombatMath.critical(499,500) && !CombatMath.critical(500,500) && !CombatMath.critical(-1,500), "crit boundaries");
+        require(Math.abs(CombatMath.damage(10,1.2F,true,150)-18) < .0001, "combined damage");
+        require(GrowthSnapshot.capture(mana,400).mana() == 4, "mana snapshot");
+        System.out.println("Mine RPG growth, stat, activity, job, rarity, network and combat regression checks passed");
     }
 }

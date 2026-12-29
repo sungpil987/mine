@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.7-alpha | P: RPG, R: skill, H: HUD",
+  "command.mine_rpg.status": "Mine RPG 0.0.8-alpha | P: RPG, R: skill, H: HUD",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -23,9 +23,9 @@
   "mine_rpg.job.help": "Choose once at Lv.%s: /mine job choose <warrior|ranger|mage>. Cast with /mine skill.",
   "mine_rpg.job.denied": "Cannot choose: Lv.%s, survival and no current job required.",
   "mine_rpg.job.chosen": "%s selected! Use /mine skill.",
-  "mine_rpg.job.warrior.description": "Warrior: +15% melee damage | Iron Guard: Resistance I for 4s, 10s cooldown",
-  "mine_rpg.job.ranger.description": "Ranger: +20% arrow damage | Sprint: Speed II for 5s, 8s cooldown",
-  "mine_rpg.job.mage.description": "Mage: +25% magic damage | Arcane Ray: targeted enemy within 12 blocks, intelligence scaling, 5s cooldown",
+  "mine_rpg.job.warrior.description": "Warrior: +15% melee damage | Iron Guard: Resistance I for 4s, 10s cooldown | 10 mana",
+  "mine_rpg.job.ranger.description": "Ranger: +20% arrow damage | Sprint: Speed II for 5s, 8s cooldown | 8 mana",
+  "mine_rpg.job.mage.description": "Mage: +25% magic damage | Arcane Ray: targeted enemy within 12 blocks, intelligence scaling, 5s cooldown | 12 mana",
   "mine_rpg.skill.success": "%s starter skill cast!",
   "mine_rpg.skill.cooldown": "Cooldown: %ss",
   "mine_rpg.skill.no_job": "Choose a job first.",
@@ -49,5 +49,7 @@
   "mine_rpg.ui.points": "Stat %s | Skill %s",
   "mine_rpg.ui.choose": "Choose once (Lv.%s)",
   "mine_rpg.ui.cooldown": "Skill cooldown: %ss",
-  "mine_rpg.ui.hud_skill": "%s skill | %ss"
+  "mine_rpg.ui.hud_skill": "%s skill | %ss",
+  "mine_rpg.ui.mana": "Mana %s/%s",
+  "mine_rpg.skill.no_mana": "Not enough mana."
 }
