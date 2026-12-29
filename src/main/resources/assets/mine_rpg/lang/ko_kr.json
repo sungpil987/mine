@@ -540,5 +540,15 @@
   "biome.mine_rpg.molten_reach": "용암의 경계",
   "mine_rpg.spirit.firelands_locked": "레벨 45 및 프리즘 타이탄 처치 업적이 필요합니다.",
   "mine_rpg.spirit.firelands_entered": "불멸의 화염 지대에 도착했습니다.",
-  "mine_rpg.spirit.firelands_key_help": "Lv45 + 프리즘 타이탄 처치 후 오버월드에서 우클릭. 화염 지대에서 다시 사용하거나 /mine firelands_return으로 귀환합니다."
+  "mine_rpg.spirit.firelands_key_help": "Lv45 + 프리즘 타이탄 처치 후 오버월드에서 우클릭. 화염 지대에서 다시 사용하거나 /mine firelands_return으로 귀환합니다.",
+  "block.mine_rpg.fire_altar": "불멸 화염 제단",
+  "item.mine_rpg.fire_altar": "불멸 화염 제단",
+  "item.mine_rpg.firebrand_core": "이그니스의 심장",
+  "item.mine_rpg.firebrand_blade": "화염인도자",
+  "entity.mine_rpg.fire_lord": "이그니스, 잿불의 군주",
+  "mine_rpg.firelands.awaken": "이그니스가 깨어났습니다! 불꽃 고리의 예고를 보고 안전 지대로 피하세요.",
+  "mine_rpg.firelands.cleared": "잿불의 군주 토벌! XP %s / 골드 %s",
+  "mine_rpg.firelands.firebrand_effect": "적중 시 4초간 불태웁니다.",
+  "mine_rpg.firelands.advancement": "잿불의 군주",
+  "mine_rpg.firelands.advancement_desc": "화염 제단에서 이그니스를 소환해 처치하세요."
 }

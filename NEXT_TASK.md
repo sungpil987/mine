@@ -1,9 +1,10 @@
 # 다음 작업 (PHASE 12 / P12-04)
 
 - 현재 브랜치: `phase-12-firelands`, 기준 main `3e8a9df`.
-- 구현: `immortal_firelands` 네더 기반 차원과 `ember_wastes`/`molten_reach` 바이옴, 마그마 큐브·블레이즈·잿빛 크롤러 스폰, 불멸 결정 광맥, 파편/열쇠, 한영 리소스. Lv45+프리즘 타이탄 업적 조건, 차원별 귀환 키, `/mine firelands_return`, 지붕을 배제한 제한 1청크 착지 탐색.
-- 통과: `python3 scripts/check_frontier_resources.py` 전체 JSON, PNG, NBT, recipe 검사.
-- 차단: `./gradlew --no-daemon clean build`는 Gradle 8.8 다운로드 연결 거부로 실행 전 실패. JDK21만 설치되어 있고 프로젝트 기준은 JDK17. Forge 빌드 및 서버/RCON smoke 미검증.
-- 다음 정확한 순서: 네트워크/JDK17 준비 후 clean build → 4개 차원 RCON smoke 및 JAR 검증 → 오류 수정 → TRACKER/TEST_REPORT 갱신. 그 다음 P12-05 화염 생물·지역 보스·화염 장비를 별도 수직 슬라이스로 진행.
-- 실기 검증도 남음: 화염 지형/안전 착지/귀환/사망 및 데이터 보존, 광맥, 몬스터 스폰과 밸런스. 환경 피해/보호 장비, 화염 보스/던전은 아직 구현하지 않음.
+- 구현: `immortal_firelands` 네더 기반 차원과 `ember_wastes`/`molten_reach` 바이옴, 마그마 큐브·블레이즈·잿빛 크롤러 스폰, 불멸 결정 광맥, 파편/열쇠. Lv45+프리즘 타이탄 업적 조건, 차원별 귀환 키, `/mine firelands_return`, 지붕을 배제한 제한 1청크 착지 탐색.
+- 구현: FireAltar craft/place/use 서버 검증과 단일 소환, 이그니스 620HP/2페이즈 예고 화염 고리 공격/보스바, 처치 보상/업적, 이그니스의 심장과 적중 발화 화염인도자, 한영 원본 PNG·모델 레이어.
+- 통과: `python3 scripts/check_frontier_resources.py` 전체 JSON, PNG, NBT, recipe와 보스 리소스 검사. 기반 차원 커밋 `5cec1d2`의 GitHub Forge build 52459895443 및 4개 차원 RCON smoke 52459895479 성공.
+- 미검증: 현재 보스 추가 커밋의 Forge 컴파일/RCON은 새 CI 필요. 이 환경에서 로컬 Gradle 8.8 다운로드가 연결 거부됐고 JDK21만 설치(프로젝트 기준 JDK17).
+- 다음 정확한 순서: 보스 변경을 push하고 CI build/RCON 결과 확인 → 오류 수정 → tracker/report 갱신. 이후 P12-06 화산 던전/구조물 및 화염 방어구·환경 피해 기믹을 구현.
+- 실기 검증도 남음: 화염 지형/안전 착지/귀환/사망 및 데이터 보존, 광맥/스폰, 제단 소비와 보스 공격 회피/보상, 밸런스. 화염 전용 던전 및 환경 피해/보호 장비는 미구현.
 - 앞선 P12-03 수정의 심연은 PR #28로 main에 병합됨 (`823e1d37d5d877871daa0b4ff6c8dae9fe28fee1`); GitHub Forge build 52456683430 및 세 차원 RCON smoke 성공. 실기 플레이 미검증.

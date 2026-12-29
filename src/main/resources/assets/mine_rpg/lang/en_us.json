@@ -540,5 +540,15 @@
   "biome.mine_rpg.molten_reach": "Molten Reach",
   "mine_rpg.spirit.firelands_locked": "Requires level 45 and the Prism Titan advancement.",
   "mine_rpg.spirit.firelands_entered": "Entered the Immortal Firelands.",
-  "mine_rpg.spirit.firelands_key_help": "Requires Lv45 + Prism Titan. Right-click in the Overworld; use the key here or /mine firelands_return to return."
+  "mine_rpg.spirit.firelands_key_help": "Requires Lv45 + Prism Titan. Right-click in the Overworld; use the key here or /mine firelands_return to return.",
+  "block.mine_rpg.fire_altar": "Immortal Fire Altar",
+  "item.mine_rpg.fire_altar": "Immortal Fire Altar",
+  "item.mine_rpg.firebrand_core": "Ignis Heart",
+  "item.mine_rpg.firebrand_blade": "Firebrand",
+  "entity.mine_rpg.fire_lord": "Ignis, Lord of Embers",
+  "mine_rpg.firelands.awaken": "Ignis awakens! Read the warning ring and move into the safe zone.",
+  "mine_rpg.firelands.cleared": "Lord of Embers defeated! XP %s / gold %s",
+  "mine_rpg.firelands.firebrand_effect": "Sets hit enemies on fire for 4 seconds.",
+  "mine_rpg.firelands.advancement": "Lord of Embers",
+  "mine_rpg.firelands.advancement_desc": "Summon and defeat Ignis at the fire altar."
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "OCO",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "mine_rpg:infernal_shard"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "C": {
+      "item": "mine_rpg:titan_core"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:fire_altar",
+    "count": 1
+  }
+}

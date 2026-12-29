@@ -325,12 +325,19 @@ for id,size,count in (("prism_sanctum",[23,10,23],5290),("crystal_cache",[11,6,1
 assert json.loads((data/"recipes/upgrade_stone_prism.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
 print("Crystal Abyss dimension, caves, sanctum, cache and resources passed")
 
-for item in ("infernal_shard", "firelands_key"):
+for item in ("infernal_shard", "firelands_key", "firebrand_core", "firebrand_blade"):
     png_check(assets/"textures/item"/(item+".png"),16,16)
     assert (assets/"models/item"/(item+".json")).is_file()
     for lang in ("ko_kr","en_us"):
         assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
 png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
+png_check(assets/"textures/block/fire_altar.png",16,16)
+png_check(assets/"textures/entity/fire_lord.png",64,64)
+assert (assets/"models/item/fire_altar.json").is_file()
+assert (data/"loot_tables/entities/fire_lord.json").is_file()
+assert json.loads((data/"recipes/fire_altar.json").read_text())["result"]["item"]=="mine_rpg:fire_altar"
+assert json.loads((data/"recipes/firebrand_blade.json").read_text())["result"]["item"]=="mine_rpg:firebrand_blade"
+assert json.loads((data/"advancements/fire_lord.json").read_text())["criteria"]["kill"]["conditions"]["entity"]["type"]=="mine_rpg:fire_lord"
 firelands=json.loads((data/"dimension/immortal_firelands.json").read_text())
 assert firelands["type"]=="mine_rpg:immortal_firelands" and firelands["generator"]["settings"]=="minecraft:nether"
 assert {b["biome"] for b in firelands["generator"]["biome_source"]["biomes"]}=={"mine_rpg:ember_wastes","mine_rpg:molten_reach"}
