@@ -2,11 +2,13 @@ package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
     private int xp, statPoints, skillPoints;
+    private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
 
     public int xp() { return xp; }
@@ -14,6 +16,17 @@ public final class PlayerGrowth {
     public int statPoints() { return statPoints; }
     public int skillPoints() { return skillPoints; }
     public boolean writable() { return futureData == null; }
+    public int stat(Stat stat) { return stats.getOrDefault(stat, 0); }
+    public int spentStatPoints() { return stats.values().stream().mapToInt(Integer::intValue).sum(); }
+
+    /** All or nothing; callers must be on the logical server thread. */
+    public boolean invest(Stat stat, int amount) {
+        if (!writable() || stat == null || amount <= 0 || amount > statPoints
+                || amount > Stat.MAX_RANK - stat(stat)) return false;
+        stats.put(stat, stat(stat) + amount);
+        statPoints -= amount;
+        return true;
+    }
 
     public int grantXp(int amount) {
         if (amount <= 0 || !writable()) return 0;
@@ -32,10 +45,14 @@ public final class PlayerGrowth {
         tag.putInt("xp", xp);
         tag.putInt("stat_points", statPoints);
         tag.putInt("skill_points", skillPoints);
+        CompoundTag ranks = new CompoundTag();
+        for (Stat stat : Stat.values()) ranks.putInt(stat.id(), stat(stat));
+        tag.put("stats", ranks);
         return tag;
     }
 
     public void load(CompoundTag tag) {
+        stats.clear();
         if (tag.getInt("schema_version") > SCHEMA) {
             futureData = tag.copy();
             xp = statPoints = skillPoints = 0;
@@ -44,7 +61,16 @@ public final class PlayerGrowth {
         futureData = null;
         xp = Progression.clampXp(tag.getLong("xp"));
         int earned = level() - 1;
-        statPoints = boundedPoints(tag, "stat_points", earned * Progression.STAT_POINTS_PER_LEVEL);
+        int budget = earned * Progression.STAT_POINTS_PER_LEVEL;
+        if (tag.getInt("schema_version") >= 2) {
+            CompoundTag ranks = tag.getCompound("stats");
+            for (Stat stat : Stat.values()) {
+                int rank = (int) Math.max(0L, Math.min((long) Math.min(Stat.MAX_RANK, budget), ranks.getLong(stat.id())));
+                stats.put(stat, rank);
+                budget -= rank;
+            }
+        }
+        statPoints = boundedPoints(tag, "stat_points", budget);
         skillPoints = boundedPoints(tag, "skill_points", earned * Progression.SKILL_POINTS_PER_LEVEL);
     }
 

@@ -20,3 +20,9 @@
 - PR #1 main 병합: d942caeebdd29e828898f63734f228ddcf97b9a3; main CI completed/success (작성 시점).
 - 공식 Gradle v8.8.0 태그에서 wrapper 스크립트와 JAR 확보, upstream Git blob SHA 동일 확인. Gradle 공식 공개 SHA-256으로 CI에서 wrapper JAR 검증 후 실행하고 다운로드 ZIP에도 SHA-256 고정. wrapper CI 및 Windows 실행은 아직 미검증.
 - 인게임 실행, 실제 사망/재접속/엔드 복귀는 미검증.
+
+## 스탯 시스템 0.0.3-alpha
+- Wrapper 브랜치 CI success (52430908188), fast-forward main 반영 확인.
+- 성장/스탯 회귀 테스트에 v1 migration, v2 NBT 왕복, 투자 거부/상한, 손상 데이터 총예산, 효과 수치 검사 추가. 작성 시점 CI 미실행.
+- 서버 실기: 몹 사냥, 공격력/체력/속도/방어, XP 보너스, 로그인/부활/차원 재적용과 타 모드 modifier 중복 여부 미검증.
+- 마나, 마법 피해, 치명타, GUI, 재분배 기능은 미구현.

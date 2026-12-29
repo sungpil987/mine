@@ -41,7 +41,23 @@ public final class GrowthEvents {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         if (player.isCreative() || player.isSpectator()) return;
         int amount = Math.max(5, Math.min(50, Math.round(event.getEntity().getMaxHealth() / 2.0F)));
-        grant(player, amount);
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data ->
+            grant(player, Stat.monsterXp(amount, data.stat(Stat.INTELLIGENCE))));
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
+    }
+
+    @SubscribeEvent
+    public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) StatAttributes.apply(player);
     }
 
     public static int grant(ServerPlayer player, int amount) {

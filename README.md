@@ -5,7 +5,7 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - Forge 47.4.32 / Java 17 / Gradle 8.8 / ForgeGradle 6.0.36
 - 설치용 JAR: GitHub Actions → Forge build → 성공한 실행 → Artifacts → mine-rpg-1.20.1 (ZIP 안의 JAR만 mods 폴더로 이동).
 - 로컬: JDK 17 설치 후 Windows에서 `gradlew.bat clean build`, `gradlew.bat runClient`; Linux/macOS에서 `./gradlew clean build`, `./gradlew runClient`. 첫 실행은 Gradle 8.8 다운로드 필요.
-- 테스트 월드: `/mine`, `/mine profile`, 적대 몬스터 직접 처치로 RPG XP 획득. OP 테스트용 `/mine grantxp 100`. GUI/스탯 투자 등 미구현. 실제 인게임 검증 필요.
+- 테스트 월드: `/mine`, `/mine profile`, 적대 몬스터 직접 처치로 RPG XP 획득. OP 테스트용 `/mine grantxp 100`. `/mine stat`, `/mine stat invest strength 1` (strength, dexterity, vitality, intelligence, spirit, luck). GUI, 마나, 직업 미구현. 실제 인게임 검증 필요.
 - 회귀 검사: `./gradlew growthChecks` (Windows: `gradlew.bat growthChecks`) (build의 check에도 연결).
-- 개발 재개: AGENTS.md → NEXT_TASK.md → TRACKER.md → ROADMAP.md.
+- 개발 재개: AGENTS.md → NEXT_TASK.md → TRACKER.md → ROADMAP.md. 진행률은 PROGRESS.md 참조.
 - 기존 월드는 백업한 뒤 테스트하세요.

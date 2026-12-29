@@ -10,3 +10,5 @@
 - 외부 모드: MineColonies 연동 및 GeckoLib/Curios 등은 필요 단계에서 버전·라이선스·호환성 검증 후 선택. 현재 미연동.
 - 빌드: JDK17 + 공식 Gradle 8.8 wrapper에서 ./gradlew clean build; ./gradlew runClient; ./gradlew runServer. Windows는 gradlew.bat 사용. CI에서 wrapper SHA-256 및 JAR 구조 검사.
 - 참고: https://docs.minecraftforge.net/en/1.20.1/gettingstarted/ ; https://docs.minecraftforge.net/en/fg-6.x/ ; https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html
+
+- 스탯: PlayerGrowth schema 2, v1 포인트 유지, 투자 예산/상한 검증. StatAttributes는 고정 UUID와 transient modifiers로 로그인/부활/차원 이동/투자 시 재적용. 서버 명령으로 접근, 클라이언트 전용 GUI는 추후.

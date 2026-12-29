@@ -1,8 +1,18 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.2-alpha | PHASE 01: Use /mine profile.",
+  "command.mine_rpg.status": "Mine RPG 0.0.3-alpha | /mine profile, /mine stat",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
   "mine_rpg.growth.debug_grant": "RPG XP granted: %s",
-  "mine_rpg.growth.unavailable": "Growth data unavailable. Check mod version and save data."
+  "mine_rpg.growth.unavailable": "Growth data unavailable. Check mod version and save data.",
+  "mine_rpg.stat.strength": "Strength",
+  "mine_rpg.stat.dexterity": "Dexterity",
+  "mine_rpg.stat.vitality": "Vitality",
+  "mine_rpg.stat.intelligence": "Intelligence",
+  "mine_rpg.stat.spirit": "Spirit",
+  "mine_rpg.stat.luck": "Luck",
+  "mine_rpg.stat.header": "Unspent stat points: %s",
+  "mine_rpg.stat.rank": "%s: %s/%s",
+  "mine_rpg.stat.denied": "Cannot invest. Points available: %s / rank cap: %s",
+  "mine_rpg.stat.invested": "%s +%s | Rank %s | Points remaining %s"
 }

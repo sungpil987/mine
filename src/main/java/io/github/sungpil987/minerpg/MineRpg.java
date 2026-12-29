@@ -1,6 +1,9 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import io.github.sungpil987.minerpg.player.Stat;
+import io.github.sungpil987.minerpg.player.StatAttributes;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.logging.LogUtils;
 import io.github.sungpil987.minerpg.player.GrowthCapability;
@@ -41,6 +44,7 @@ public final class MineRpg {
                 return Command.SINGLE_SUCCESS;
             })
             .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
+            .then(statCommands())
             .then(Commands.literal("grantxp").requires(source -> source.hasPermission(2))
                 .then(Commands.argument("amount", IntegerArgumentType.integer(1, Progression.maxXp()))
                     .executes(context -> {
@@ -49,6 +53,48 @@ public final class MineRpg {
                         context.getSource().sendSuccess(() -> Component.translatable("mine_rpg.growth.debug_grant", gained), false);
                         return gained > 0 ? Command.SINGLE_SUCCESS : 0;
                     }))));
+    }
+
+    private LiteralArgumentBuilder<CommandSourceStack> statCommands() {
+        var root = Commands.literal("stat").executes(context -> showStats(context.getSource()));
+        var invest = Commands.literal("invest");
+        for (Stat stat : Stat.values()) {
+            invest.then(Commands.literal(stat.id())
+                .executes(context -> invest(context.getSource(), stat, 1))
+                .then(Commands.argument("amount", IntegerArgumentType.integer(1, Stat.MAX_RANK))
+                    .executes(context -> invest(context.getSource(), stat, IntegerArgumentType.getInteger(context, "amount")))));
+        }
+        return root.then(invest);
+    }
+
+    private int showStats(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        PlayerGrowth data = source.getPlayerOrException().getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null || !data.writable()) {
+            source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("mine_rpg.stat.header", data.statPoints()), false);
+        for (Stat stat : Stat.values())
+            source.sendSuccess(() -> Component.translatable("mine_rpg.stat.rank",
+                Component.translatable(stat.translationKey()), data.stat(stat), Stat.MAX_RANK), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int invest(CommandSourceStack source, Stat stat, int amount) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        PlayerGrowth data = player.getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null || !data.writable()) {
+            source.sendFailure(Component.translatable("mine_rpg.growth.unavailable"));
+            return 0;
+        }
+        if (player.isSpectator() || !data.invest(stat, amount)) {
+            source.sendFailure(Component.translatable("mine_rpg.stat.denied", data.statPoints(), Stat.MAX_RANK));
+            return 0;
+        }
+        StatAttributes.apply(player);
+        source.sendSuccess(() -> Component.translatable("mine_rpg.stat.invested",
+            Component.translatable(stat.translationKey()), amount, data.stat(stat), data.statPoints()), false);
+        return Command.SINGLE_SUCCESS;
     }
 
     private int showProfile(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
