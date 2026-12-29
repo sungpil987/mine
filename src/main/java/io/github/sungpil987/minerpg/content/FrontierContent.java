@@ -145,6 +145,6 @@ public final class FrontierContent {
         e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(DUNE_HUNTER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(THORN_SPIRIT.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
-        e.register(SPIRIT_HARE.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,net.minecraft.world.entity.animal.Rabbit::checkRabbitSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(SPIRIT_HARE.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(type,level,reason,pos,random)->net.minecraft.world.entity.animal.Rabbit.checkRabbitSpawnRules(EntityType.RABBIT,level,reason,pos,random),SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CAVE_WRAITH.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
 }

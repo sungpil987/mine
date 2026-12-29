@@ -145,3 +145,5 @@
 - PR #25 build success (52451164669), smoke success (52451164688), main feeaf5d; artifact 18116260563.
 - 신규 정적 검사: dimension/biome IDs, spawn/feature links, PNG/신전 NBT/통로/제단/보물, 귀환 좌표 직렬화. smoke에 차원 forceload 명령을 추가. 신규 CI 미확인.
 - 실제 플레이 미검증: 입장/귀환·사망/재접속/인벤토리/성장 데이터, 안전 위치 검색·다른 모드, 거목/발광꽃/신전·생물/교배, 보스/보상/렌더. vanilla overworld noise 기반 custom biome 2, 독립 noise router/셰이더/전용 환경음 없음. 열쇠 우클릭 이동이며 물리 포탈 미구현. 입장 한 번에 1청크 후보, 귀환 저장 지점 또는 월드 스폰 근처, 부적합 시 거부. 전투 10초 제한. 정령 토끼 기존 AI/모델 기반. 차원2~8/길들이기/던전 후속. 백업 권장.
+
+- 52452861757/52452861765 실패: Rabbit spawn predicate generic mismatch. Vanilla rabbit predicate explicit lambda로 수정 후 재검사.
