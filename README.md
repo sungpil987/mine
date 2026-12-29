@@ -9,3 +9,5 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 회귀 검사: `./gradlew growthChecks` (Windows: `gradlew.bat growthChecks`) (build의 check에도 연결).
 - 개발 재개: AGENTS.md → NEXT_TASK.md → TRACKER.md → ROADMAP.md. 진행률은 PROGRESS.md 참조.
 - 기존 월드는 백업한 뒤 테스트하세요.
+
+- 생활 RPG XP: 광석, 원목, 다 자란 작물 채집과 낚시 성공. 직접 설치한 광물/원목 위치는 XP 제외(추적 이후). 활동별 보상과 1200틱 상한은 월드의 serverconfig/mine_rpg-server.toml에서 조정. 실게임 검증 전 초기값입니다.

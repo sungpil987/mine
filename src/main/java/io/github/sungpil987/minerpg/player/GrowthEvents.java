@@ -8,6 +8,8 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import io.github.sungpil987.minerpg.config.GrowthConfig;
 
 public final class GrowthEvents {
     private GrowthEvents() {}
@@ -35,14 +37,17 @@ public final class GrowthEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void monsterDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof Enemy)) return;
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        if (player.isCreative() || player.isSpectator()) return;
+        if (!ActivityEvents.eligible(player)) return;
         int amount = Math.max(5, Math.min(50, Math.round(event.getEntity().getMaxHealth() / 2.0F)));
-        player.getCapability(GrowthCapability.TYPE).ifPresent(data ->
-            grant(player, Stat.monsterXp(amount, data.stat(Stat.INTELLIGENCE))));
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
+            int reward = (int) Math.round(Stat.monsterXp(amount, data.stat(Stat.INTELLIGENCE))
+                * GrowthConfig.reward(Activity.COMBAT) / 100.0);
+            ActivityEvents.award(player, Activity.COMBAT, reward);
+        });
     }
 
     @SubscribeEvent

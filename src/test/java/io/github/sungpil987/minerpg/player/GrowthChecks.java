@@ -77,6 +77,35 @@ public final class GrowthChecks {
         require(Math.abs(Stat.DEXTERITY.movementMultiplier(10) - 0.02) < 0.00001, "dexterity movement");
         require(Math.abs(Stat.SPIRIT.armor(10) - 1) < 0.00001, "spirit armor");
         require(Math.abs(Stat.LUCK.luck(10) - 0.5) < 0.00001, "luck");
-        System.out.println("Mine RPG growth and stat regression checks passed");
+        ActivityBudget quota = new ActivityBudget();
+        require(quota.consume(Activity.MINING, 100, 8, 10) == 8, "first activity");
+        require(quota.consume(Activity.MINING, 101, 8, 10) == 2, "partial cap");
+        require(quota.consume(Activity.MINING, 1299, 8, 10) == 0, "window cap");
+        require(quota.consume(Activity.FARMING, 1299, 2, 10) == 2, "independent source");
+        ActivityBudget savedQuota = new ActivityBudget();
+        savedQuota.load(quota.save());
+        require(savedQuota.consume(Activity.MINING, 1299, 8, 10) == 0, "persist cap");
+        require(savedQuota.consume(Activity.MINING, 1300, 8, 10) == 8, "window reset");
+        require(savedQuota.consume(Activity.MINING, 1301, 8, 0) == 0, "disabled cap");
+        PlayerGrowth prior = new PlayerGrowth();
+        prior.grantXp(100);
+        prior.invest(Stat.STRENGTH, 2);
+        CompoundTag v2 = prior.save();
+        v2.putInt("schema_version", 2);
+        v2.remove("activity_budget");
+        prior.load(v2);
+        require(prior.stat(Stat.STRENGTH) == 2 && prior.statPoints() == 1, "v2 migration");
+        require(prior.consumeActivity(Activity.FISHING, 100, 8, 8) == 8, "growth quota");
+        PlayerGrowth copy = new PlayerGrowth();
+        copy.copyFrom(prior);
+        require(copy.consumeActivity(Activity.FISHING, 101, 8, 8) == 0, "quota survives clone");
+        PlacedBlocks placed = new PlacedBlocks();
+        require(placed.mark(12) && placed.blocked(12) && !placed.mark(12), "placement recorded once");
+        PlacedBlocks loaded = new PlacedBlocks();
+        loaded.load(placed.save());
+        require(loaded.blocked(12) && !loaded.blocked(13), "placement persisted");
+        for (int i = 0; i <= PlacedBlocks.LIMIT; i++) loaded.mark(100L + i);
+        require(loaded.blocked(-1L) && loaded.save().getBoolean("saturated"), "bounded fail closed");
+        System.out.println("Mine RPG growth, stat and activity regression checks passed");
     }
 }
