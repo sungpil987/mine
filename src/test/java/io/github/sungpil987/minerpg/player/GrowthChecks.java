@@ -339,6 +339,27 @@ public final class GrowthChecks {
         try {new io.github.sungpil987.minerpg.adventure.QuestSnapshot(true,java.util.List.of());}
         catch(IllegalArgumentException expected){badQuest=true;}
         require(badQuest,"reject incomplete quest snapshot");
-        System.out.println("Mine RPG growth, UI, storage, adventure and elite checks passed");
+        var career=new PlayerGrowth();
+        require(!career.train(false)&&!career.promote(Promotion.PALADIN),"unselected career");
+        career.grantXp(Integer.MAX_VALUE);
+        require(career.chooseJob(Job.KNIGHT),"knight choice");
+        require(!career.train(true)&&!career.promote(Promotion.PALADIN),"prerequisite gate");
+        int beforeSkills=career.skillPoints();
+        require(career.train(false)&&career.train(false)&&career.train(true),"skill training");
+        require(career.skillPoints()==beforeSkills-3&&career.activeRank()==2&&career.passiveRank()==1,"skill budget");
+        require(!career.promote(Promotion.ARCHMAGE)&&career.promote(Promotion.PALADIN)&&!career.promote(Promotion.DARK_KNIGHT),"promotion gate and permanent choice");
+        var careerCopy=new PlayerGrowth();careerCopy.copyFrom(career);
+        require(careerCopy.promotion()==Promotion.PALADIN&&careerCopy.activeRank()==2&&careerCopy.passiveRank()==1
+            &&careerCopy.skillPoints()==beforeSkills-3,"career roundtrip");
+        require(GrowthSnapshot.capture(careerCopy,0).promotion()==Promotion.PALADIN,"career snapshot");
+        require(careerCopy.train(false)&&careerCopy.train(false)&&careerCopy.train(false)&&!careerCopy.train(false),"rank cap");
+        var v6=career.save();v6.putInt("schema_version",6);v6.putString("job","warrior");
+        careerCopy.load(v6);
+        require(careerCopy.job()==Job.WARRIOR&&careerCopy.promotion()==Promotion.NONE&&careerCopy.activeRank()==0,"schema6 migration");
+        require(new GrowthRequest(GrowthRequest.TRAIN,1).valid()&&!new GrowthRequest(GrowthRequest.TRAIN,2).valid()
+            &&new GrowthRequest(GrowthRequest.PROMOTE,12).valid()&&!new GrowthRequest(GrowthRequest.PROMOTE,13).valid(),"career request bounds");
+        require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE).count()==12,"promotion count");
+        for(var job:Job.values())if(job!=Job.NONE)require(java.util.Arrays.stream(Promotion.values()).filter(p->p!=Promotion.NONE&&p.job()==job).count()==2,"two promotion paths");
+        System.out.println("Mine RPG growth, UI, storage, adventure, elite and career checks passed");
     }
 }

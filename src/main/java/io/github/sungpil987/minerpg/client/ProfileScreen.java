@@ -69,13 +69,9 @@ public final class ProfileScreen extends Screen {
                 invest.put(stat,b);
             }
         } else if(page==Page.JOBS) {
-            for(Job job:Job.values()) if(job!=Job.NONE) {
-                int jy=body+18+(job.ordinal()-1)*32;
-                Button b=addRenderableWidget(Button.builder(Component.translatable(job.key()), ignored -> confirmJob(job))
-                    .bounds(x+10,jy,78,20).build());
-                b.setTooltip(Tooltip.create(Component.translatable(job.descriptionKey())));
-                jobs.put(job,b);
-            }
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.career.title"),b->{
+                if(minecraft!=null)minecraft.setScreen(new CareerScreen(this));
+            }).bounds(x+10,body+44,w-20,24).build());
         } else if(page==Page.GEAR) {
             addRenderableWidget(Button.builder(Component.translatable("mine_rpg.warehouse.title"),b->{
                 if(minecraft!=null)minecraft.setScreen(new WarehouseScreen(this));
@@ -85,6 +81,9 @@ public final class ProfileScreen extends Screen {
             lock=addRenderableWidget(Button.builder(Component.translatable("mine_rpg.lock.button_on"),b->ClientEvents.toggleHeldLock())
                 .bounds(x+88,layout.footerY(),78,20).build());
         } else if(page==Page.SKILLS) {
+            addRenderableWidget(Button.builder(Component.translatable("mine_rpg.career.title"),b->{
+                if(minecraft!=null)minecraft.setScreen(new CareerScreen(this));
+            }).bounds(x+w-93,y+3,85,18).build());
             cast=addRenderableWidget(Button.builder(tr("cast"), b -> {
                 if(minecraft!=null && minecraft.player!=null) {
                     minecraft.setScreen(null);
@@ -176,12 +175,8 @@ public final class ProfileScreen extends Screen {
             attribute(g,Attributes.ATTACK_SPEED,x+10,ay,colWidth);
             attribute(g,Attributes.MOVEMENT_SPEED,x+14+colWidth,ay,colWidth);
         } else if(page==Page.JOBS) {
-            line(g,tr("choose",Job.MIN_LEVEL),x+10,body+4,w-20,RpgPalette.GOLD);
-            for(Job job:Job.values()) if(job!=Job.NONE) {
-                int jy=body+18+(job.ordinal()-1)*32;
-                line(g,tr(job==s.job()?"selected":"job_info"),x+96,jy+3,w-106,RpgPalette.MUTED);
-                line(g,tr("cost_cd",job.manaCost(),job.cooldownTicks()/20),x+96,jy+14,w-106,RpgPalette.TEXT);
-            }
+            line(g,tr("level_job",s.level(),Component.translatable(s.job().key())),x+10,body+5,w-20,RpgPalette.GOLD);
+            line(g,Component.translatable("mine_rpg.career.path",Component.translatable(s.promotion().key())),x+10,body+21,w-20,RpgPalette.TEXT);
         } else if(page==Page.SKILLS) {
             line(g,tr("level_job",s.level(),Component.translatable(s.job().key())),x+10,body+5,w-20,RpgPalette.GOLD);
             if(s.job()==Job.NONE) line(g,tr("choose_first"),x+10,body+22,w-20,RpgPalette.TEXT);

@@ -63,3 +63,8 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 사막/악지 사막 추적자, 동굴 바이옴 동굴 망령, 산악 Y32~112 폭풍 수정, 지하 Y-60~-20 그림자석. 원석 제련 및 신규 무기 제작.
 - 폭풍 수정2+사막 비늘 또는 엘리트 파편으로 폭풍검, 그림자석 주괴+망령의 정수로 그림자 단검. 신규 청크 사막 감시탑 탐험, /locate structure mine_rpg:desert_watchtower (치트 필요).
 - P→캐릭터→토벌 의뢰에서 6개 퀘스트 진행/보상. 기존 명령 유지. protocol9, 이전 버전 클라이언트와 혼용 불가. 인게임 미검증. 이전 성공 버전: https://github.com/sungpil987/mine/actions/runs/52443225890 .
+
+## 0.0.21-alpha 직업의 길
+- P → 직업 → 직업 성장: Lv3부터 전사/궁수/마법사/기사/암살자/사제 중 하나 선택. R 스킬. 레벨업 스킬 포인트를 액티브/패시브 강화에 투자(최대5, 패시브는 액티브1 선행).
+- Lv15 및 액티브2 이상이면 각 직업의 2개 전직 중 하나 선택. 직업과 전직은 되돌릴 수 없음. 전직은 기존 R 기술의 추가 효과/패시브이며 각성 및 독립 스킬 슬롯은 후속.
+- /mine job train active|passive, /mine job promote <경로 ID>. protocol10, schema7. 기존 저장 백업 권장. 이전 성공 v0.0.20: https://github.com/sungpil987/mine/actions/runs/52444420899 .
