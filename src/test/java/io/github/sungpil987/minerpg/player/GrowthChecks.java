@@ -391,11 +391,12 @@ public final class GrowthChecks {
         }
         require(new GrowthRequest(GrowthRequest.CHARMS,0).valid()&&!new GrowthRequest(GrowthRequest.CHARMS,1).valid(),"charm request validation");
         var kinds=io.github.sungpil987.minerpg.equipment.CharmKind.values();
-        require(kinds.length==9&&io.github.sungpil987.minerpg.equipment.CharmKind.SLOTS==7,"charm count");
+        require(kinds.length==10&&io.github.sungpil987.minerpg.equipment.CharmKind.SLOTS==7,"charm count");
         for(var kind:kinds)require(io.github.sungpil987.minerpg.equipment.CharmKind.fits(kind.slot(),kind.ordinal()),"matching charm slot");
         require(!io.github.sungpil987.minerpg.equipment.CharmKind.fits(0,6)&&!io.github.sungpil987.minerpg.equipment.CharmKind.fits(7,0),"reject wrong slot");
         int found=0;for(var kind:kinds)found=io.github.sungpil987.minerpg.equipment.CharmKind.discovered(found,kind);
-        require(found==511,"collection flags");
+        require(found==1023,"collection flags");
+        require(io.github.sungpil987.minerpg.equipment.CharmKind.STAR_FRAGMENT.ordinal()==8&&io.github.sungpil987.minerpg.equipment.CharmKind.CRYSTAL_AEGIS.ordinal()==9,"stable relic IDs");
         var charmTag=new CompoundTag();require(io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"empty charm schema");
         var futureCharm=new CompoundTag();futureCharm.putInt("version",99);charmTag.put("mine_rpg_charms",futureCharm);
         require(!io.github.sungpil987.minerpg.equipment.CharmData.valid(charmTag),"future charm schema rejected");
@@ -418,6 +419,6 @@ public final class GrowthChecks {
         require(SecondarySkills.remaining(100,340)==240&&SecondarySkills.remaining(340,340)==0,"secondary cooldown");
         require(new GrowthRequest(GrowthRequest.MARKET,0).valid()&&!new GrowthRequest(GrowthRequest.MARKET,1).valid()
             &&new GrowthRequest(GrowthRequest.SECONDARY,0).valid()&&!new GrowthRequest(GrowthRequest.SECONDARY,1).valid(),"new request bounds");
-        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm and market checks passed");
+        System.out.println("Mine RPG growth, career, adventure, crypt, upgrade, charm, market and labyrinth checks passed");
     }
 }
