@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.8-alpha | P: RPG, R: skill, H: HUD",
+  "command.mine_rpg.status": "Mine RPG 0.0.9-alpha | P: RPG, R: skill, H: HUD",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",

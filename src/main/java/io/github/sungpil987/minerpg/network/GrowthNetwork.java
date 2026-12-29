@@ -1,6 +1,7 @@
 package io.github.sungpil987.minerpg.network;
 
 import io.github.sungpil987.minerpg.MineRpg;
+import io.github.sungpil987.minerpg.config.GrowthConfig;
 import io.github.sungpil987.minerpg.player.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +16,7 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class GrowthNetwork {
-    private static final String PROTOCOL = "2";
+    private static final String PROTOCOL = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
     // Access only on the server main thread. Weak keys do not retain disconnected players.
@@ -33,8 +34,10 @@ public final class GrowthNetwork {
     }
 
     public static void sync(ServerPlayer player) {
-        player.getCapability(GrowthCapability.TYPE).ifPresent(data ->
-            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), GrowthSnapshot.capture(data, JobSkills.now(player))));
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
+            data.prepareRules(GrowthConfig.rules());
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), GrowthSnapshot.capture(data, JobSkills.now(player)));
+        });
     }
 
     public static void request(int action, int argument) {

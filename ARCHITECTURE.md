@@ -22,3 +22,5 @@
 - 네트워크: SimpleChannel growth protocol 1, 고정 방향/ID, GrowthSnapshot immutable display projection, GrowthRequest 2바이트 action/index, 서버 송신자 검증·4틱 제한, 자체 capability 기반 변이, 클라이언트 캐시만 갱신. 기존 명령 유지. Dist.CLIENT 구독자로 키/GUI/HUD 분리. 저장 스키마 4 유지.
 
 - 전투 자원: CombatMath 순수 공식, PlayerGrowth schema 5 마나 보존 및 v1~v4 초기 최대 마나 부여. JobSkills 검증 후 startJobSkill에서 비용/쿨다운 원자 처리. GrowthEvents PlayerTickEvent에서 활성 플레이어 재생. JobEvents 한 곳에서 직업·RPG 치명타 계산. GrowthSnapshot protocol 2 마나 추가, 동일 버전 클라이언트/서버 필요. 기존 성장 schema 및 태그 유지.
+
+- 성장 설정: GrowthRules 순수 불변 record, PlayerGrowth schema 6에서 총 XP, 명시적 레벨, 현재 레벨 XP/목표, 누적 스탯/스킬 보상 예산 분리. 기존 스키마는 기존 곡선으로 이전하고 새 설정은 미래 성장에만 적용. protocol 3 GrowthSnapshot 명시적 레벨/현재 목표, 클라이언트 로컬 설정 의존 제거. 순차 레벨업 상한 99회, 정수 범위 보호.

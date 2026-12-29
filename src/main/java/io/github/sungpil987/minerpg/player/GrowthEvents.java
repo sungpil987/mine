@@ -90,7 +90,7 @@ public final class GrowthEvents {
     public static int grant(ServerPlayer player, int amount) {
         PlayerGrowth data = player.getCapability(GrowthCapability.TYPE).orElse(null);
         if (data == null) return 0;
-        int previous = data.level(), gained = data.grantXp(amount);
+        int previous = data.level(), gained = data.grantXp(amount, GrowthConfig.rules());
         if (gained > 0) {
             GrowthNetwork.sync(player);
             player.displayClientMessage(Component.translatable("mine_rpg.growth.gained", gained, data.level()), true);

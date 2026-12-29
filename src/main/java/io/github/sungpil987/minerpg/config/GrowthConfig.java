@@ -1,11 +1,13 @@
 package io.github.sungpil987.minerpg.config;
 
 import io.github.sungpil987.minerpg.player.Activity;
+import io.github.sungpil987.minerpg.player.GrowthRules;
 import net.minecraftforge.common.ForgeConfigSpec;
 import java.util.EnumMap;
 
 public final class GrowthConfig {
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.IntValue XP_BASE, XP_STEP, STAT_REWARD, SKILL_REWARD;
     public static final ForgeConfigSpec.IntValue CRIT_BASE, CRIT_DAMAGE, MANA_REGEN;
     public static final ForgeConfigSpec.BooleanValue CRIT_ENABLED;
     private static final EnumMap<Activity, ForgeConfigSpec.IntValue> REWARDS = new EnumMap<>(Activity.class);
@@ -29,9 +31,16 @@ public final class GrowthConfig {
         CRIT_DAMAGE = builder.comment("RPG critical damage percent of normal damage.").defineInRange("critical_damage_percent", 150, 100, 300);
         MANA_REGEN = builder.comment("Base mana per 20 active player ticks; 0 disables regeneration.").defineInRange("mana_regen", 2, 0, 100);
         builder.pop();
+        builder.push("progression");
+        XP_BASE = builder.comment("XP needed at level 1. Nonempty current levels retain their previous requirement.").defineInRange("base_xp",100,1,GrowthRules.MAX_BASE);
+        XP_STEP = builder.comment("Extra XP required per subsequent level.").defineInRange("xp_step",25,0,GrowthRules.MAX_STEP);
+        STAT_REWARD = builder.comment("Stat points for future level-ups only.").defineInRange("stat_points_per_level",3,0,GrowthRules.MAX_STAT_REWARD);
+        SKILL_REWARD = builder.comment("Skill points for future level-ups only.").defineInRange("skill_points_per_level",1,0,GrowthRules.MAX_SKILL_REWARD);
+        builder.pop();
         SPEC = builder.build();
     }
     private GrowthConfig() {}
+    public static GrowthRules rules() { return new GrowthRules(XP_BASE.get(), XP_STEP.get(), STAT_REWARD.get(), SKILL_REWARD.get()); }
     public static int reward(Activity activity) { return REWARDS.get(activity).get(); }
     public static int cap(Activity activity) { return CAPS.get(activity).get(); }
 }

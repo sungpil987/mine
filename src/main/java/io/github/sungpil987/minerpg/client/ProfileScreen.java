@@ -61,7 +61,7 @@ public final class ProfileScreen extends Screen {
         } else {
             g.drawString(font, Component.translatable("mine_rpg.ui.level_job", s.level(), Component.translatable(s.job().key())),
                 left+8, top+23, RpgPalette.TEXT);
-            int xp = Progression.xpInLevel(s.xp()), required = Progression.xpRequired(s.level());
+            int xp = s.levelXp(), required = s.requiredXp();
             RpgPalette.bar(g, left+8, top+38, panelWidth-16, 7, xp, required);
             g.drawString(font, Component.translatable("mine_rpg.ui.points", s.statPoints(), s.skillPoints()),
                 left+8, top+50, RpgPalette.MUTED);
