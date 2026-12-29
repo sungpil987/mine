@@ -1,0 +1,26 @@
+{
+  "ultrawarm": true,
+  "natural": true,
+  "coordinate_scale": 0.125,
+  "bed_works": false,
+  "respawn_anchor_works": true,
+  "has_skylight": false,
+  "has_ceiling": true,
+  "has_raids": false,
+  "has_fixed_time": false,
+  "ambient_light": 0.1,
+  "piglin_safe": false,
+  "logical_height": 128,
+  "infiniburn": "#minecraft:infiniburn_nether",
+  "effects": "minecraft:the_nether",
+  "min_y": 0,
+  "height": 256,
+  "monster_spawn_light_level": {
+    "type": "minecraft:uniform",
+    "value": {
+      "min_inclusive": 0,
+      "max_inclusive": 7
+    }
+  },
+  "monster_spawn_block_light_limit": 15
+}

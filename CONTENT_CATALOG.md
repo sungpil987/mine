@@ -5,6 +5,7 @@
 |---|---|---|---:|---|
 | CAT-001 | 신규 몬스터 | 100종 이상 | 0 | PARTIAL (등록 11; 보스 별도) |
 | CAT-002 | 신규 동물 및 중립 생물 | 30종 이상 | 0 | PARTIAL (등록 1) |
+
 | CAT-003 | 필드 엘리트 특성 | 30종 이상 | 0 | PARTIAL (특성 8) |
 | CAT-004 | 지역별 보스 | 20종 이상 | 0 | PARTIAL (등록 5) |
 | CAT-005 | 엔더 드래곤 이후 엔드게임 보스 | 5종 | 0 | TODO |
@@ -152,3 +153,8 @@
 - crystal_abyss: vanilla minecraft:caves 노이즈, Y-64~127, 천장/비채광, prism_caverns/mana_depths 2바이옴, 마력 결정 광맥·발광 프리즘·자수정 광맥. Lv35/몰락한 왕 업적, 고대 주괴3/왕관/막대로 열쇠, /mine abyss_return.
 - abyss_golem HP78/투사체 피해×.55/광역 충격파, prism_wraith HP46/조준 마법 광선, prism_titan HP540/2페이즈/표식 및 고리 공격.
 - prism_sanctum 23×10×23 / crystal_cache 11×6×13, 각 보물2, 스포너, 성소 1회 제단. 마력 결정/프리즘 보석/타이탄 핵/프리즘 지팡이(마나16, 사거리14, 기본 마법 피해12, CD80틱, 내구도768). 제단 보스 처치 추가 XP900/180G(상한), 업적1.
+
+## 0.0.29-alpha P12-04 불멸의 화염 지대 기반 (구현 중)
+- `mine_rpg:immortal_firelands`: 네더 노이즈 차원, `ember_wastes` 및 `molten_reach` 바이옴. Lv45+프리즘 타이탄 업적 및 `firelands_key` 입장, 독립 반환 좌표와 안전 착지.
+- `infernal_crystal_ore` / `infernal_shard`: 네더 기반 광맥 및 Fortune/Silk Touch 대응 loot. `firelands_key`: 프리즘 보석+타이탄 핵+불멸 파편+네더라이트 주괴 조합.
+- 기존 마그마 큐브/블레이즈/잿빛 크롤러 출현. 고유 화염 생물/보스/장비·환경 보호·던전 미구현.

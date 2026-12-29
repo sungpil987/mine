@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          file=build/libs/mine-rpg-1.20.1-0.0.28-alpha.jar
+          file=build/libs/mine-rpg-1.20.1-0.0.29-alpha.jar
           test -s "$file"
           jar tf "$file" > jar-contents.txt
           grep -Fx 'META-INF/mods.toml' jar-contents.txt
@@ -119,9 +119,12 @@ jobs:
           grep -Fx 'data/mine_rpg/dimension/crystal_abyss.json' jar-contents.txt
           grep -Fx 'data/mine_rpg/structures/prism_sanctum.nbt' jar-contents.txt
           grep -Fx 'data/mine_rpg/structures/crystal_cache.nbt' jar-contents.txt
+          grep -Fx 'data/mine_rpg/dimension/immortal_firelands.json' jar-contents.txt
+          grep -Fx 'io/github/sungpil987/minerpg/content/FirelandsKey.class' jar-contents.txt
+          grep -Fx 'data/mine_rpg/worldgen/biome/ember_wastes.json' jar-contents.txt
           grep -Fx 'assets/mine_rpg/lang/ko_kr.json' jar-contents.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mine-rpg-1.20.1
-          path: build/libs/mine-rpg-1.20.1-0.0.28-alpha.jar
+          path: build/libs/mine-rpg-1.20.1-0.0.29-alpha.jar
           if-no-files-found: error

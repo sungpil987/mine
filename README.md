@@ -98,6 +98,11 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 폐허 평원/재의 숲, 고대 금속 광석 Y-48~16. /locate structure mine_rpg:royal_citadel 또는 mine_rpg:ruined_quarter (치트 테스트). 성채 제단으로 몰락한 왕 소환, 부채꼴 공격 회피. 왕관+고대 금속 주괴+막대 왕검, 폐허 연대기 최초 열람 보상. 실제 플레이 미검증.
 - 이전 성공 설치: https://github.com/sungpil987/mine/actions/runs/52454013728/artifacts/18115114817 . 신규 CI 대기.
 
+## 0.0.29-alpha 불멸의 화염 지대 기반
+- Lv45 및 프리즘 타이탄 처치 후 화염 열쇠 사용. 불멸의 화염 지대와 두 바이옴, 화염 결정 광석을 추가했습니다.
+- `/mine firelands_return` 또는 열쇠로 귀환합니다. 마그마/용암 환경의 안전 착지 탐색을 사용합니다.
+- 보스, 전용 화염 장비와 환경 피해 저항은 다음 단계에서 추가됩니다.
+
 ## 0.0.28-alpha 수정의 심연
 - Lv35 및 몰락한 왕 업적, 고대 금속 주괴3/망국의 왕관/막대로 심연의 열쇠. 오버월드에서 우클릭, 심연에서 열쇠 또는 /mine abyss_return. 내부 안전 위치 탐색, 독립 귀환 좌표.
 - 프리즘 동굴/마력의 심층, vanilla caves 기반 천장 동굴, 마력 결정 광석/발광 프리즘/자수정. /locate structure mine_rpg:prism_sanctum 또는 mine_rpg:crystal_cache (치트 테스트). 지하 입구는 채굴 필요할 수 있음. 제단에서 타이탄 소환. 표식 밖/고리 안쪽으로 회피.

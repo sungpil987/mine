@@ -156,6 +156,10 @@ public final class FrontierContent {
     public static final RegistryObject<Item> TITAN_CORE=ITEMS.register("titan_core",()->new Item(new Item.Properties()));
     public static final RegistryObject<Item> ABYSS_KEY=ITEMS.register("abyss_key",AbyssKey::new);
     public static final RegistryObject<Item> PRISM_STAFF=ITEMS.register("prism_staff",PrismStaff::new);
+    public static final RegistryObject<Block> INFERNAL_ORE=BLOCKS.register("infernal_crystal_ore",()->new Block(BlockBehaviour.Properties.of().strength(6,8).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK).lightLevel(s->5)));
+    public static final RegistryObject<Item> INFERNAL_ORE_ITEM=ITEMS.register("infernal_crystal_ore",()->new BlockItem(INFERNAL_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> INFERNAL_SHARD=ITEMS.register("infernal_shard",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> FIRELANDS_KEY=ITEMS.register("firelands_key",FirelandsKey::new);
     public static final RegistryObject<EntityType<AbyssGolem>> ABYSS_GOLEM=ENTITIES.register("abyss_golem",()->EntityType.Builder.of(AbyssGolem::new,MobCategory.MONSTER).sized(1.0f,2.5f).clientTrackingRange(12).build("mine_rpg:abyss_golem"));
     public static final RegistryObject<EntityType<PrismWraith>> PRISM_WRAITH=ENTITIES.register("prism_wraith",()->EntityType.Builder.of(PrismWraith::new,MobCategory.MONSTER).sized(.7f,1.9f).clientTrackingRange(12).build("mine_rpg:prism_wraith"));
     public static final RegistryObject<EntityType<PrismTitan>> PRISM_TITAN=ENTITIES.register("prism_titan",()->EntityType.Builder.of(PrismTitan::new,MobCategory.MONSTER).sized(1.4f,3.2f).clientTrackingRange(12).build("mine_rpg:prism_titan"));

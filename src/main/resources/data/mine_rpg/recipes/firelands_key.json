@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "SCS",
+    " N "
+  ],
+  "key": {
+    "P": {
+      "item": "mine_rpg:prism_gem"
+    },
+    "S": {
+      "item": "mine_rpg:infernal_shard"
+    },
+    "C": {
+      "item": "mine_rpg:titan_core"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "item": "mine_rpg:firelands_key",
+    "count": 1
+  }
+}

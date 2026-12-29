@@ -324,3 +324,21 @@ for id,size,count in (("prism_sanctum",[23,10,23],5290),("crystal_cache",[11,6,1
         assert all(blocks[(11,y,z)]=="minecraft:air" for y in (1,2) for z in range(18))
 assert json.loads((data/"recipes/upgrade_stone_prism.json").read_text())["result"]["item"]=="mine_rpg:upgrade_stone"
 print("Crystal Abyss dimension, caves, sanctum, cache and resources passed")
+
+for item in ("infernal_shard", "firelands_key"):
+    png_check(assets/"textures/item"/(item+".png"),16,16)
+    assert (assets/"models/item"/(item+".json")).is_file()
+    for lang in ("ko_kr","en_us"):
+        assert "item.mine_rpg."+item in json.loads((assets/"lang"/(lang+".json")).read_text(encoding="utf-8"))
+png_check(assets/"textures/block/infernal_crystal_ore.png",16,16)
+firelands=json.loads((data/"dimension/immortal_firelands.json").read_text())
+assert firelands["type"]=="mine_rpg:immortal_firelands" and firelands["generator"]["settings"]=="minecraft:nether"
+assert {b["biome"] for b in firelands["generator"]["biome_source"]["biomes"]}=={"mine_rpg:ember_wastes","mine_rpg:molten_reach"}
+firetype=json.loads((data/"dimension_type/immortal_firelands.json").read_text())
+assert firetype["ultrawarm"] and firetype["has_ceiling"] and firetype["min_y"]==0 and firetype["height"]==256
+for biome_id in ("ember_wastes","molten_reach"):
+    biome=json.loads((data/"worldgen/biome"/(biome_id+".json")).read_text())
+    assert biome["temperature"]>=2 and "mine_rpg:infernal_crystal_ore" in biome["features"][6]
+    assert any(spawn["type"]=="minecraft:magma_cube" for spawn in biome["spawners"]["monster"])
+assert json.loads((data/"recipes/firelands_key.json").read_text())["result"]["item"]=="mine_rpg:firelands_key"
+print("Immortal Firelands dimension, biomes, ore, key and assets passed")

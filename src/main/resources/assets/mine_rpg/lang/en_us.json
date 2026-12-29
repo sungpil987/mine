@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.28-alpha | Crystal Abyss",
+  "command.mine_rpg.status": "Mine RPG 0.0.29-alpha | Immortal Firelands",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -532,5 +532,13 @@
   "mine_rpg.abyss.no_mana": "Requires 16 mana.",
   "mine_rpg.abyss.staff_help": "Right-click: aimed enemy up to 14 blocks / magic damage 12 / mana16 / 4s cooldown.",
   "mine_rpg.abyss.advancement": "Light of the Abyss",
-  "mine_rpg.abyss.advancement_desc": "Defeat the Prism Titan."
+  "mine_rpg.abyss.advancement_desc": "Defeat the Prism Titan.",
+  "item.mine_rpg.infernal_shard": "Infernal Shard",
+  "item.mine_rpg.firelands_key": "Firelands Key",
+  "block.mine_rpg.infernal_crystal_ore": "Infernal Crystal Ore",
+  "biome.mine_rpg.ember_wastes": "Ember Wastes",
+  "biome.mine_rpg.molten_reach": "Molten Reach",
+  "mine_rpg.spirit.firelands_locked": "Requires level 45 and the Prism Titan advancement.",
+  "mine_rpg.spirit.firelands_entered": "Entered the Immortal Firelands.",
+  "mine_rpg.spirit.firelands_key_help": "Requires Lv45 + Prism Titan. Right-click in the Overworld; use the key here or /mine firelands_return to return."
 }

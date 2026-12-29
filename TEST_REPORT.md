@@ -159,3 +159,8 @@
 - PR #27 build 52455293584 success / smoke 52455293570 success (두 차원 실제 청크 로딩), main 8bc41bb, artifact 18115659113.
 - 신규 CI: 세 차원 RCON forceload/if loaded, NBT2 크기/위치/통로/보물/제단, PNG/biome/recipe, 3개 귀환 별도 키. 결과 미확인.
 - 실제 플레이 미검증: 지하 착지 가능률/청크 부하/귀환/사망/저장, 지형 및 광맥 노출/스폰/구조물 접근성/보스 패턴/마나 지팡이 공격·쿨다운·내구도/다른 모드. 기존 caves preset, 광맥형 결정(독립 거대 수정 지형 모델 아님), 고정 지하 구조물 2개이며 입구가 암석에 막힐 수 있음. 지팡이는 별도 마법 아이템이라 등급/강화/재련 태그 연결 안 됨. 보스 패턴 상태는 재로드 시 초기화. 원본 월드 백업 권장. 진행률 기존 REQ 부분 확장이므로 22.4% 유지.
+
+## 불멸의 화염 지대 기반 0.0.29-alpha (P12-04)
+- `python3 scripts/check_frontier_resources.py`: 성공. 전체 JSON parse, 기존 리소스 검사와 신규 PNG dimension/CRC, 차원·바이옴·광맥·recipe·번역 검사 통과.
+- `./gradlew --no-daemon clean build`: 실행 전 실패. Gradle 8.8 distribution `services.gradle.org` 연결 거부. JDK21만 발견; 프로젝트 toolchain은 17.
+- 서버/RCON smoke, JAR 검사, 인게임 검증: 미실행. 네더 표면 착지, 바이옴 실제 분포, 불/용암 위험 및 키/귀환 플레이 확인 필요.

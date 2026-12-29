@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.28-alpha | Crystal Abyss",
+  "command.mine_rpg.status": "Mine RPG 0.0.29-alpha | Immortal Firelands",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -532,5 +532,13 @@
   "mine_rpg.abyss.no_mana": "마나 16이 필요합니다.",
   "mine_rpg.abyss.staff_help": "우클릭: 조준 적 14블록/마법 피해 12/마나16/4초 대기.",
   "mine_rpg.abyss.advancement": "심연의 빛",
-  "mine_rpg.abyss.advancement_desc": "프리즘 타이탄을 처치하세요."
+  "mine_rpg.abyss.advancement_desc": "프리즘 타이탄을 처치하세요.",
+  "item.mine_rpg.infernal_shard": "불멸 화염 파편",
+  "item.mine_rpg.firelands_key": "불멸 화염의 열쇠",
+  "block.mine_rpg.infernal_crystal_ore": "불멸 화염 결정 광석",
+  "biome.mine_rpg.ember_wastes": "잿불 황무지",
+  "biome.mine_rpg.molten_reach": "용암의 경계",
+  "mine_rpg.spirit.firelands_locked": "레벨 45 및 프리즘 타이탄 처치 업적이 필요합니다.",
+  "mine_rpg.spirit.firelands_entered": "불멸의 화염 지대에 도착했습니다.",
+  "mine_rpg.spirit.firelands_key_help": "Lv45 + 프리즘 타이탄 처치 후 오버월드에서 우클릭. 화염 지대에서 다시 사용하거나 /mine firelands_return으로 귀환합니다."
 }
