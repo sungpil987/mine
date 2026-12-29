@@ -120,15 +120,15 @@ public final class JobSkills {
         return Result.SUCCESS;
     }
 
-    private static java.util.List<LivingEntity> nearby(ServerPlayer p,int range){
+    static java.util.List<LivingEntity> nearby(ServerPlayer p,int range){
         var list=p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(range),e->e instanceof Enemy&&e.isAlive()&&p.distanceToSqr(e)<=range*range&&p.hasLineOfSight(e));
         list.sort(Comparator.comparingDouble(p::distanceToSqr));return list.subList(0,Math.min(6,list.size()));
     }
-    private static void pulse(ServerPlayer p,int range,float damage){
+    static void pulse(ServerPlayer p,int range,float damage){
         for(var e:nearby(p,range))e.hurt(p.serverLevel().damageSources().indirectMagic(p,p),damage);
         p.serverLevel().sendParticles(ParticleTypes.END_ROD,p.getX(),p.getY()+.6,p.getZ(),28,range*.45,.4,range*.45,.06);
     }
-    private static LivingEntity target(ServerPlayer player) {
+    static LivingEntity target(ServerPlayer player) {
         Vec3 start = player.getEyePosition(), end = start.add(player.getLookAngle().scale(12));
         return player.serverLevel().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().expandTowards(end.subtract(start)).inflate(1),
                 entity -> entity instanceof Enemy && entity.isAlive() && !entity.isSpectator()

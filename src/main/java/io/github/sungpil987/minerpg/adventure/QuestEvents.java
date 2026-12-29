@@ -56,6 +56,9 @@ public final class QuestEvents {
         d.putBoolean(q.id()+"_claimed",true);
         int gained=GrowthEvents.grant(p,q.xp);
         if(gained<=0){d.putBoolean(q.id()+"_claimed",false);return 0;}
-        p.sendSystemMessage(Component.translatable("mine_rpg.quest.reward",gained));return 1;
+        int gold=io.github.sungpil987.minerpg.economy.Wallet.credit(p,q.xp/5);
+        p.sendSystemMessage(Component.translatable("mine_rpg.quest.reward",gained));
+        if(gold>0)p.sendSystemMessage(Component.translatable("mine_rpg.market.quest_gold",gold));
+        return 1;
     }
 }
