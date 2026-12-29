@@ -105,3 +105,8 @@
 - PR #17 CI success (52440856732), main 5c9096b; artifact 18111142422.
 - 신규 리소스 검사: JSON, PNG CRC/dimensions, gzip NBT root/size/palette/좌표/loot chest/altar. 별도 Forge development server smoke workflow 작성. 결과 미확인.
 - 신전 자연 생성/회전/loot, advancement codec, 보스 소환/중복/보스바/충격파/드롭, 갑옷 UV/풀세트, 거미 스폰/독/동결 약점, 공격 효과 및 레시피 실제 미검증. 인장은 모든 조각된 석재 벽돌에 사용 가능. 보스는 체력 절반 아래 충전 간격만 빨라짐. 신전은 새 청크 생성. 풀세트 해제 후 효과 최대 45틱. 기본 애니메이션/사운드 참조, 신규 독자 모션 후속. 새 테스트 월드 권장.
+
+## 모험가의 준비 0.0.19-alpha
+- PR #18 build success (52442313351), server smoke success (52442313393), main 2e6dc30; artifact 18112057034. 실제 클라이언트/자연 생성/보스 전투는 여전히 미검증.
+- 신규 회귀 검사: TravelData NBT roundtrip/미래 스키마/쿨다운, QuestMath 진행 범위/수령 guard, PNG/레시피. 새 CI 미확인.
+- BagMenu 실제 저장/인벤토리 조작/클릭/shift/drag/number swap/죽음/복제·손실/재접속 및 화면 검증 미실행. 플레이어 소유 공유 보관함, 가방 아이템이 여러 개여도 18칸 하나, vanilla 일반 아이템만 입고, shulker/bundle/잠금/ForgeCaps/컨테이너 NBT 제외. 가방 내용은 사망 후 보존 설계. 기존 손상/미래 schema는 메뉴 열기 거부. 귀환은 같은 차원, 기록된 청크 로드, 안전한 착지 확인, 전투 10초/근처 적 검사, 쿨다운60초; 차원간 귀환 및 지형 안전 보장 실기 미검증. 사망 위치는 좌표 기록만, 바닐라 드롭 동작 유지. 퀘스트는 자동 카운트 3종, 명령으로 1회 XP 수령, UI/NPC 미구현. 월드 백업 권장.

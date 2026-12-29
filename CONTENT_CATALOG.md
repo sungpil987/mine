@@ -13,7 +13,7 @@
 | CAT-008 | 신규 방어구 세트 | 40세트 이상 | 0 | PARTIAL (등록 1, 4부위) |
 | CAT-009 | 신규 장신구 | 60종 이상 | 0 | TODO |
 | CAT-010 | 고대 유물 | 50종 이상 | 0 | TODO |
-| CAT-011 | 신규 도구 | 40종 이상 | 0 | PARTIAL (등록 1) |
+| CAT-011 | 신규 도구 | 40종 이상 | 0 | PARTIAL (등록 3, 편의 도구 포함) |
 | CAT-012 | 신규 재료 및 소비 아이템 | 200종 이상 | 0 | PARTIAL (등록 8) |
 | CAT-013 | 신규 작물 | 40종 이상 | 0 | TODO |
 | CAT-014 | 신규 물고기 | 80종 이상 | 0 | TODO |
@@ -32,7 +32,7 @@
 | CAT-027 | 건축 설계도 | 100종 이상 | 0 | TODO |
 | CAT-028 | 펫 및 길들일 수 있는 생물 | 40종 이상 | 0 | TODO |
 | CAT-029 | 월드 이벤트 | 20종 이상 | 0 | TODO |
-| CAT-030 | NPC 의뢰 및 퀘스트 유형 | 50종 이상 | 0 | TODO |
+| CAT-030 | NPC 의뢰 및 퀘스트 유형 | 50종 이상 | 0 | PARTIAL (토벌 의뢰 3개, NPC 미구현) |
 
 ## 확정 차원
 - DIM-01 정령의 숲: TODO, 입장/획득/리소스 미구현
@@ -92,3 +92,8 @@
 - mine_rpg:guardian_axe: 심장1+서리은 주괴2+막대2, 나약함 I 5초.
 - mine_rpg:frostsilver_helmet/chestplate/leggings/boots: 풀세트 신속 I 및 동결 틱 초기화.
 - mine_rpg:frontier/root, ash, shrine, guardian: advancement 4개.
+
+## 탐험 편의 0.0.19-alpha (CI/플레이 미검증)
+- mine_rpg:adventurer_bag: 가죽6+실1+상자1, 개인 공유 18슬롯 보관함. 독립 가방별 인벤토리 아님.
+- mine_rpg:return_stone: 서리은 주괴+엔더 진주+서리의 핵, 동일 차원 안전 귀환.
+- quest revenant/crawler/guardian: 실제 처치5/5/1, RPG XP150/200/350 1회 보상.

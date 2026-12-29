@@ -39,20 +39,26 @@ public final class BagMenu extends AbstractContainerMenu {
         if(s.isEmpty()||ItemLocks.locked(s)||s.getItem() instanceof BlockItem b&&b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock
             ||s.is(Items.BUNDLE)||s.getItem() instanceof BagItem)return false;
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")
-            &&!s.save(new CompoundTag()).contains("ForgeCaps");
+            &&!s.save(new CompoundTag()).contains("ForgeCaps")
+            &&(s.getTag()==null||!s.getTag().contains("BlockEntityTag")&&!s.getTag().contains("Items"));
     }
     public static void open(ServerPlayer p){
         if(!ActivityEvents.eligible(p)||!p.isAlive()||p.containerMenu!=p.inventoryMenu||!p.containerMenu.getCarried().isEmpty())return;
         int held=p.getInventory().selected;
         if(!p.getMainHandItem().is(FrontierContent.BAG.get()))return;
         var root=UtilityOptions.persisted(p);
-        if(root.contains("mine_rpg_bag",10)&&root.getCompound("mine_rpg_bag").getInt("version")!=1)return;
+        if(root.contains("mine_rpg_bag")&&(!root.contains("mine_rpg_bag",10)||root.getCompound("mine_rpg_bag").getInt("version")!=1))return;
         var bag=new SimpleContainer(SIZE);
         var data=root.getCompound("mine_rpg_bag");
         var entries=data.getList("items",10);
+        if(entries.size()>SIZE)return;
+        var seen=new java.util.HashSet<Integer>();
         for(int i=0;i<entries.size();i++){
             var entry=entries.getCompound(i);int slot=entry.getInt("slot");
-            if(slot>=0&&slot<SIZE)bag.setItem(slot,ItemStack.of(entry.getCompound("stack")));
+            if(!entry.contains("slot",3)||!entry.contains("stack",10)||slot<0||slot>=SIZE||!seen.add(slot))return;
+            var stack=ItemStack.of(entry.getCompound("stack"));
+            if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize())return;
+            bag.setItem(slot,stack);
         }
         bag.addListener(c->{
             var save=new CompoundTag();save.putInt("version",1);var items=new net.minecraft.nbt.ListTag();

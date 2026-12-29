@@ -18,6 +18,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 
 public final class TravelEvents {
     private TravelEvents(){}
+    private static final java.util.WeakHashMap<ServerPlayer,Long> LAST_ATTEMPT=new java.util.WeakHashMap<>();
     private static final String HOME="mine_rpg_home",DEATH="mine_rpg_last_death",COOLDOWN="mine_rpg_return_ready",COMBAT="mine_rpg_combat_until";
     private static boolean eligible(ServerPlayer p){return ActivityEvents.eligible(p)&&p.isAlive()&&p.containerMenu==p.inventoryMenu&&!p.isPassenger();}
     private static TravelData.Point point(ServerPlayer p){return new TravelData.Point(p.level().dimension().location(),p.blockPosition());}
@@ -48,13 +49,21 @@ public final class TravelEvents {
         if(!TravelData.ready(now,data.getLong(COOLDOWN)))return tell(p,"cooldown",(data.getLong(COOLDOWN)-now+19)/20);
         if(now<data.getLong(COMBAT)||!p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(8),e->e instanceof Enemy&&e.isAlive()).isEmpty())
             return tell(p,"combat");
-        var level=p.serverLevel();BlockPos target=null;
+        var level=p.serverLevel();
+        Long last=LAST_ATTEMPT.get(p);
+        if(last!=null&&now>=last&&now-last<20)return 0;
+        LAST_ATTEMPT.put(p,now);
+        if(!level.getWorldBorder().isWithinBounds(pt.pos())||pt.pos().getY()<=level.getMinBuildHeight()||pt.pos().getY()+1>=level.getMaxBuildHeight())return tell(p,"unsafe");
+        // Load only the previously recorded home chunk; neighboring unloaded chunks remain excluded.
+        level.getChunkAt(pt.pos());
+        BlockPos target=null;
+        if(safe(level,pt.pos())&&level.noCollision(p,new AABB(pt.pos().getX()+.2,pt.pos().getY(),pt.pos().getZ()+.2,pt.pos().getX()+.8,pt.pos().getY()+1.8,pt.pos().getZ()+.8)))target=pt.pos();
         for(int dy=0;dy<=2&&target==null;dy++)for(int dx=-2;dx<=2&&target==null;dx++)for(int dz=-2;dz<=2&&target==null;dz++){
             var q=pt.pos().offset(dx,dy,dz);
             if(safe(level,q)&&level.noCollision(p,new AABB(q.getX()+.2,q.getY(),q.getZ()+.2,q.getX()+.8,q.getY()+1.8,q.getZ()+.8)))target=q;
         }
         if(target==null)return tell(p,"unsafe");
-        p.connection.teleport(target.getX()+.5,target.getY(),target.getZ()+.5,p.getYRot(),p.getXRot());
+        p.teleportTo(level,target.getX()+.5,target.getY(),target.getZ()+.5,p.getYRot(),p.getXRot());
         p.fallDistance=0;data.putLong(COOLDOWN,now+1200);tell(p,"returned");return 1;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent e){

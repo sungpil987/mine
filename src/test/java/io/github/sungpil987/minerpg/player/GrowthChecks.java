@@ -305,6 +305,22 @@ public final class GrowthChecks {
             &&new GrowthRequest(GrowthRequest.TORCH,0).valid()
             &&new GrowthRequest(GrowthRequest.ROUTE_SORT,0).valid()
             &&!new GrowthRequest(GrowthRequest.TOOL,1).valid(),"utility packet validation");
-        System.out.println("Mine RPG growth, UI, inventory, warehouse and survival utility checks passed");
+        var travel=new CompoundTag();
+        var point=new io.github.sungpil987.minerpg.adventure.TravelData.Point(new net.minecraft.resources.ResourceLocation("minecraft","overworld"),new net.minecraft.core.BlockPos(-42,64,123));
+        io.github.sungpil987.minerpg.adventure.TravelData.put(travel,"home",point);
+        require(point.equals(io.github.sungpil987.minerpg.adventure.TravelData.get(travel,"home")),"travel point roundtrip");
+        travel.getCompound("home").putInt("version",99);
+        var beforeTravel=travel.copy();
+        io.github.sungpil987.minerpg.adventure.TravelData.put(travel,"home",point);
+        require(travel.equals(beforeTravel)&&io.github.sungpil987.minerpg.adventure.TravelData.get(travel,"home")==null,"preserve future travel schema");
+        require(!io.github.sungpil987.minerpg.adventure.TravelData.ready(100,101)
+            &&io.github.sungpil987.minerpg.adventure.TravelData.ready(101,101),"return cooldown boundary");
+        require(io.github.sungpil987.minerpg.adventure.QuestMath.increment(4,5)==5
+            &&io.github.sungpil987.minerpg.adventure.QuestMath.increment(Integer.MAX_VALUE,5)==5
+            &&io.github.sungpil987.minerpg.adventure.QuestMath.increment(-1,5)==1,"quest progress bounds");
+        require(io.github.sungpil987.minerpg.adventure.QuestMath.claimable(5,5,false)
+            &&!io.github.sungpil987.minerpg.adventure.QuestMath.claimable(5,5,true)
+            &&!io.github.sungpil987.minerpg.adventure.QuestMath.claimable(4,5,false),"quest claim guard");
+        System.out.println("Mine RPG growth, UI, storage, utility and adventure checks passed");
     }
 }
