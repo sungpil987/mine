@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.4-alpha | /mine profile, /mine stat",
+  "command.mine_rpg.status": "Mine RPG 0.0.5-alpha | /mine profile, /mine stat, /mine job, /mine skill",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -14,5 +14,21 @@
   "mine_rpg.stat.header": "Unspent stat points: %s",
   "mine_rpg.stat.rank": "%s: %s/%s",
   "mine_rpg.stat.denied": "Cannot invest. Points available: %s / rank cap: %s",
-  "mine_rpg.stat.invested": "%s +%s | Rank %s | Points remaining %s"
+  "mine_rpg.stat.invested": "%s +%s | Rank %s | Points remaining %s",
+  "mine_rpg.job.none": "Unclassed",
+  "mine_rpg.job.warrior": "Warrior",
+  "mine_rpg.job.ranger": "Ranger",
+  "mine_rpg.job.mage": "Mage",
+  "mine_rpg.job.current": "Current job: %s",
+  "mine_rpg.job.help": "Choose once at Lv.%s: /mine job choose <warrior|ranger|mage>. Cast with /mine skill.",
+  "mine_rpg.job.denied": "Cannot choose: Lv.%s, survival and no current job required.",
+  "mine_rpg.job.chosen": "%s selected! Use /mine skill.",
+  "mine_rpg.job.warrior.description": "Warrior: +15% melee damage | Iron Guard: Resistance I for 4s, 10s cooldown",
+  "mine_rpg.job.ranger.description": "Ranger: +20% arrow damage | Sprint: Speed II for 5s, 8s cooldown",
+  "mine_rpg.job.mage.description": "Mage: +25% magic damage | Arcane Ray: targeted enemy within 12 blocks, intelligence scaling, 5s cooldown",
+  "mine_rpg.skill.success": "%s starter skill cast!",
+  "mine_rpg.skill.cooldown": "Cooldown: %ss",
+  "mine_rpg.skill.no_job": "Choose a job first.",
+  "mine_rpg.skill.no_target": "Aim at a visible hostile mob within 12 blocks.",
+  "mine_rpg.skill.unavailable": "Skill unavailable."
 }

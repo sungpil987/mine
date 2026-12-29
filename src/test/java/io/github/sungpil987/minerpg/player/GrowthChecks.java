@@ -106,6 +106,31 @@ public final class GrowthChecks {
         require(loaded.blocked(12) && !loaded.blocked(13), "placement persisted");
         for (int i = 0; i <= PlacedBlocks.LIMIT; i++) loaded.mark(100L + i);
         require(loaded.blocked(-1L) && loaded.save().getBoolean("saturated"), "bounded fail closed");
-        System.out.println("Mine RPG growth, stat and activity regression checks passed");
+        PlayerGrowth jobs = new PlayerGrowth();
+        require(jobs.job() == Job.NONE && !jobs.chooseJob(Job.WARRIOR), "job level gate");
+        jobs.grantXp(Progression.threshold(Job.MIN_LEVEL));
+        CompoundTag v3 = jobs.save();
+        v3.putInt("schema_version", 3);
+        v3.remove("job");
+        v3.remove("job_skill_ready_at");
+        jobs.load(v3);
+        require(jobs.job() == Job.NONE && jobs.level() == Job.MIN_LEVEL, "v3 migration");
+        require(!jobs.chooseJob(Job.NONE) && jobs.chooseJob(Job.MAGE), "first job");
+        require(!jobs.chooseJob(Job.RANGER), "no class swap");
+        require(jobs.startJobSkill(100) && jobs.skillRemaining(101) == 99, "skill cooldown");
+        require(!jobs.startJobSkill(199), "no duplicate cast");
+        PlayerGrowth jobCopy = new PlayerGrowth();
+        jobCopy.copyFrom(jobs);
+        require(jobCopy.job() == Job.MAGE && jobCopy.skillRemaining(199) == 1, "job and cooldown survive copy");
+        require(jobCopy.startJobSkill(200), "cooldown boundary");
+        require(!jobCopy.startJobSkill(-1), "invalid time");
+        require(Job.fromId("unknown") == Job.NONE, "unknown class");
+        require(Job.WARRIOR.damageMultiplier(true, false, false) == 1.15F, "melee passive");
+        require(Job.RANGER.damageMultiplier(false, true, false) == 1.20F, "arrow passive");
+        require(Job.MAGE.damageMultiplier(false, false, true) == 1.25F, "magic passive");
+        require(Job.MAGE.damageMultiplier(true, false, false) == 1F, "no wrong source bonus");
+        require(Job.MAGE.arcaneDamage(100) == 13F && Job.MAGE.arcaneDamage(0) == 5F, "arcane damage");
+        require(Job.WARRIOR.arcaneDamage(100) == 0F, "class restriction");
+        System.out.println("Mine RPG growth, stat, activity and job regression checks passed");
     }
 }

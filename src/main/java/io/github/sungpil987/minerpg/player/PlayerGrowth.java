@@ -6,10 +6,12 @@ import java.util.EnumMap;
 
 /** Server-authoritative state. Future schemas are preserved but read-only. */
 public final class PlayerGrowth {
-    public static final int SCHEMA = 3;
+    public static final int SCHEMA = 4;
     private int xp, statPoints, skillPoints;
     private final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
     private CompoundTag futureData;
+    private Job job = Job.NONE;
+    private long jobSkillReadyAt;
     private final ActivityBudget activityBudget = new ActivityBudget();
 
     public int xp() { return xp; }
@@ -19,6 +21,29 @@ public final class PlayerGrowth {
     public boolean writable() { return futureData == null; }
     public int stat(Stat stat) { return stats.getOrDefault(stat, 0); }
     public int spentStatPoints() { return stats.values().stream().mapToInt(Integer::intValue).sum(); }
+
+    public Job job() { return job; }
+
+    public boolean chooseJob(Job selected) {
+        if (!writable() || selected == null || selected == Job.NONE || job != Job.NONE || level() < Job.MIN_LEVEL)
+            return false;
+        job = selected;
+        jobSkillReadyAt = 0;
+        return true;
+    }
+
+    public long skillRemaining(long now) {
+        if (job == Job.NONE || now < 0) return 0;
+        if (jobSkillReadyAt <= now) return 0;
+        return Math.min(job.cooldownTicks(), jobSkillReadyAt - now);
+    }
+
+    public boolean startJobSkill(long now) {
+        if (!writable() || job == Job.NONE || now < 0 || now > Long.MAX_VALUE - job.cooldownTicks()
+                || skillRemaining(now) > 0) return false;
+        jobSkillReadyAt = now + job.cooldownTicks();
+        return true;
+    }
 
     public int consumeActivity(Activity activity, long now, int requested, int cap) {
         return writable() ? activityBudget.consume(activity, now, requested, cap) : 0;
@@ -54,11 +79,15 @@ public final class PlayerGrowth {
         for (Stat stat : Stat.values()) ranks.putInt(stat.id(), stat(stat));
         tag.put("stats", ranks);
         tag.put("activity_budget", activityBudget.save());
+        tag.putString("job", job.id());
+        tag.putLong("job_skill_ready_at", jobSkillReadyAt);
         return tag;
     }
 
     public void load(CompoundTag tag) {
         stats.clear();
+        job = Job.NONE;
+        jobSkillReadyAt = 0;
         activityBudget.load(new CompoundTag());
         if (tag.getInt("schema_version") > SCHEMA) {
             futureData = tag.copy();
@@ -78,6 +107,11 @@ public final class PlayerGrowth {
             }
         }
         if (tag.getInt("schema_version") >= 3) activityBudget.load(tag.getCompound("activity_budget"));
+        if (tag.getInt("schema_version") >= 4) {
+            job = Job.fromId(tag.getString("job"));
+            if (job != Job.NONE && level() < Job.MIN_LEVEL) job = Job.NONE;
+            if (job != Job.NONE) jobSkillReadyAt = Math.max(0L, tag.getLong("job_skill_ready_at"));
+        }
         statPoints = boundedPoints(tag, "stat_points", budget);
         skillPoints = boundedPoints(tag, "skill_points", earned * Progression.SKILL_POINTS_PER_LEVEL);
     }

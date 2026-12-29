@@ -14,3 +14,5 @@
 - 스탯: PlayerGrowth schema 2, v1 포인트 유지, 투자 예산/상한 검증. StatAttributes는 고정 UUID와 transient modifiers로 로그인/부활/차원 이동/투자 시 재적용. 서버 명령으로 접근, 클라이언트 전용 GUI는 추후.
 
 - 활동 XP: PlayerGrowth schema 3, 기존 v1/v2 호환, ActivityBudget을 원천별로 저장. overworld gameTime 기준 1200틱. PlacedCapability 청크 영속 마킹, setUnsaved(true), 16384 위치 상한 초과 시 해당 청크의 광물/원목 XP 차단. 원본 블록 자체는 변경하지 않음. Forge ORES 및 LOGS 태그 사용, 바닐라 CropBlock/NetherWartBlock 성숙 검사, ItemFishedEvent 사용. Forge 1.20.1 capability 문서 https://docs.minecraftforge.net/en/1.20.1/datastorage/capabilities/ 참고.
+
+- 직업: PlayerGrowth schema 4, v1~v3 유지, Job 안정 ID, 최초 선택 레벨 검증. JobEvents LivingHurtEvent 기반 패시브, JobSkills 서버 시야/거리/대상 검사 및 액티브. overworld gameTime 기반 저장 쿨다운. /mine job 및 /mine skill. GUI/패킷, 직업 변경, 마나 및 스킬 트리 후속.

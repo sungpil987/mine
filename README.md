@@ -11,3 +11,5 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 - 기존 월드는 백업한 뒤 테스트하세요.
 
 - 생활 RPG XP: 광석, 원목, 다 자란 작물 채집과 낚시 성공. 직접 설치한 광물/원목 위치는 XP 제외(추적 이후). 활동별 보상과 1200틱 상한은 월드의 serverconfig/mine_rpg-server.toml에서 조정. 실게임 검증 전 초기값입니다.
+
+- 초기 직업: RPG Lv.3부터 `/mine job`으로 확인, `/mine job choose warrior` (또는 ranger/mage) 최초 1회 선택. `/mine skill`로 기본 기술 사용. 마법사는 적대 몹을 조준. 직업 변경은 아직 불가하므로 테스트 월드에서 선택하세요. GUI·전직·마나 미구현.
