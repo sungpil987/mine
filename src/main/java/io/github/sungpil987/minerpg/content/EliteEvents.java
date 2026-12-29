@@ -67,7 +67,7 @@ public final class EliteEvents {
             e.getDrops().add(new ItemEntity(mob.level(),mob.getX(),mob.getY(),mob.getZ(),new ItemStack(FrontierContent.ELITE_SHARD.get())));
             if(p.getRandom().nextFloat()<.12f){
                 var stack=new ItemStack(FrontierContent.FROSTBLADE.get());
-                io.github.sungpil987.minerpg.equipment.GearData.assign(stack,p.getRandom());
+                io.github.sungpil987.minerpg.equipment.GearData.write(stack.getOrCreateTag(),io.github.sungpil987.minerpg.equipment.GearRarity.RARE);
                 e.getDrops().add(new ItemEntity(mob.level(),mob.getX(),mob.getY(),mob.getZ(),stack));
             }
         }

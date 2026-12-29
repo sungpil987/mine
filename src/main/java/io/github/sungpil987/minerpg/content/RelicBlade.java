@@ -18,7 +18,7 @@ public final class RelicBlade extends SwordItem{
             else if(p.getRandom().nextFloat()<.25f){
                 var victims=level.getEntitiesOfClass(LivingEntity.class,target.getBoundingBox().inflate(3),e->e!=target&&e!=attacker&&e instanceof Enemy&&e.isAlive()&&p.hasLineOfSight(e));
                 victims.sort(java.util.Comparator.comparingDouble(target::distanceToSqr));
-                for(int i=0;i<Math.min(2,victims.size());i++){var e=victims.get(i);e.hurt(p.damageSources().magic(),3);level.sendParticles(ParticleTypes.ELECTRIC_SPARK,e.getX(),e.getY()+.8,e.getZ(),12,.3,.5,.3,.08);}
+                for(int i=0;i<Math.min(2,victims.size());i++){var e=victims.get(i);e.hurt(p.damageSources().playerAttack(p),3);level.sendParticles(ParticleTypes.ELECTRIC_SPARK,e.getX(),e.getY()+.8,e.getZ(),12,.3,.5,.3,.08);}
             }
         }
         return super.hurtEnemy(stack,target,attacker);

@@ -232,7 +232,7 @@
   "entity.mine_rpg.cave_wraith": "Cave Wraith",
   "item.mine_rpg.dune_hunter_spawn_egg": "Dune Hunter Spawn Egg",
   "item.mine_rpg.cave_wraith_spawn_egg": "Cave Wraith Spawn Egg",
-  "mine_rpg.content.storm_sword": "On hit: 25% chance to deal 3 magic damage to up to 2 nearby foes",
+  "mine_rpg.content.storm_sword": "On hit: 25% chance to deal 3 damage to up to 2 nearby foes",
   "mine_rpg.content.shadow_dagger": "On hit: heal 1 HP (2s cooldown)",
   "mine_rpg.quest.title": "Hunt quests",
   "mine_rpg.quest.claim": "Claim",

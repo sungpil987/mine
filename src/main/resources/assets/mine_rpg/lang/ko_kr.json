@@ -232,7 +232,7 @@
   "entity.mine_rpg.cave_wraith": "동굴 망령",
   "item.mine_rpg.dune_hunter_spawn_egg": "사막 추적자 생성 알",
   "item.mine_rpg.cave_wraith_spawn_egg": "동굴 망령 생성 알",
-  "mine_rpg.content.storm_sword": "적중: 25% 확률로 주변 적 최대 2마리에 마법 피해 3",
+  "mine_rpg.content.storm_sword": "적중: 25% 확률로 주변 적 최대 2마리에 추가 피해 3",
   "mine_rpg.content.shadow_dagger": "적중: 체력 1 회복 (2초 대기)",
   "mine_rpg.quest.title": "토벌 의뢰",
   "mine_rpg.quest.claim": "보상 받기",

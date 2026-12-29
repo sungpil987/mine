@@ -15,6 +15,7 @@ public final class QuestScreen extends Screen{
     private static Component tr(String s,Object...a){return Component.translatable("mine_rpg.quest."+s,a);}
     private void request(){GrowthNetwork.request(GrowthRequest.QUEST_VIEW,0);}
     @Override protected void init(){
+        java.util.Arrays.fill(claim,null);prev=null;next=null;
         w=Math.min(width-12,330);h=Math.min(height-12,210);x=(width-w)/2;y=(height-h)/2;
         if(w<245||h<180){addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(Math.max(0,(width-70)/2),Math.max(0,height-24),70,20).build());return;}
         for(int i=0;i<3;i++){final int index=i;claim[i]=addRenderableWidget(Button.builder(tr("claim"),b->GrowthNetwork.request(GrowthRequest.QUEST_CLAIM,page*3+index)).bounds(x+w-78,y+33+i*39,68,20).build());}
@@ -22,6 +23,7 @@ public final class QuestScreen extends Screen{
         next=addRenderableWidget(Button.builder(Component.literal(">"),b->page=Math.min((QuestEvents.Quest.values().length-1)/3,page+1)).bounds(x+36,y+h-25,25,20).build());
         addRenderableWidget(Button.builder(tr("refresh"),b->request()).bounds(x+66,y+h-25,75,20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(x+w-78,y+h-25,70,20).build());
+        for(var b:claim)b.active=false;
         QuestSnapshot.clear();request();
     }
     @Override public void tick(){
