@@ -42,6 +42,8 @@ public final class MineRpg {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
         GrowthNetwork.register();
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.HarvestEvents.class);
+        MinecraftForge.EVENT_BUS.register(io.github.sungpil987.minerpg.utility.SurvivalEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
         MinecraftForge.EVENT_BUS.register(JobEvents.class);
         MinecraftForge.EVENT_BUS.register(GearEvents.class);
@@ -66,6 +68,8 @@ public final class MineRpg {
             .then(Commands.literal("profile").executes(context -> showProfile(context.getSource())))
             .then(statCommands())
             .then(sortCommands())
+            .then(utilityCommands())
+            .then(storageCommands())
             .then(Commands.literal("lock").executes(c -> setLock(c.getSource().getPlayerOrException(),true)))
             .then(Commands.literal("unlock").executes(c -> setLock(c.getSource().getPlayerOrException(),false)))
             .then(jobCommands())
@@ -80,6 +84,25 @@ public final class MineRpg {
                     }))));
     }
 
+    private LiteralArgumentBuilder<CommandSourceStack> utilityCommands(){
+        var root=Commands.literal("utility");
+        for(var feature:io.github.sungpil987.minerpg.utility.UtilityOptions.Feature.values()){
+            var node=Commands.literal(feature.name().toLowerCase(java.util.Locale.ROOT));
+            node.then(Commands.literal("on").executes(c->io.github.sungpil987.minerpg.utility.UtilityOptions.set(c.getSource().getPlayerOrException(),feature,true)));
+            node.then(Commands.literal("off").executes(c->io.github.sungpil987.minerpg.utility.UtilityOptions.set(c.getSource().getPlayerOrException(),feature,false)));
+            root.then(node);
+        }
+        return root;
+    }
+    private LiteralArgumentBuilder<CommandSourceStack> storageCommands(){
+        var root=Commands.literal("storage").then(Commands.literal("sort").executes(c->io.github.sungpil987.minerpg.storage.WarehouseRoutes.sort(c.getSource().getPlayerOrException())));
+        var mark=Commands.literal("mark");var clear=Commands.literal("clear");String[] names={"weapons","armor","tools","food","blocks","other"};
+        for(int i=0;i<names.length;i++){int category=i;
+            mark.then(Commands.literal(names[i]).executes(c->io.github.sungpil987.minerpg.storage.WarehouseRoutes.mark(c.getSource().getPlayerOrException(),category)));
+            clear.then(Commands.literal(names[i]).executes(c->io.github.sungpil987.minerpg.storage.WarehouseRoutes.clear(c.getSource().getPlayerOrException(),category)));
+        }
+        return root.then(mark).then(clear);
+    }
     private int setLock(ServerPlayer player,boolean desired){
         return io.github.sungpil987.minerpg.inventory.ItemLocks.setSelected(player,player.getInventory().selected,desired)?1:0;
     }

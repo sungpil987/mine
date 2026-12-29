@@ -1,18 +1,18 @@
 # mine / Mine RPG (가칭)
 
-Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHASE 01 성장 엔진 초기 버전이며 플레이 가능한 RPG 완성판이 아닙니다.
+Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHASE 03 편의성 알파 개발 중이며 RPG 완성판이 아닙니다. 실제 인게임 실행 검증 전이므로 새 테스트 월드 사용을 권장합니다.
 
 - Forge 47.4.32 / Java 17 / Gradle 8.8 / ForgeGradle 6.0.36
 - 설치용 JAR: GitHub Actions → Forge build → 성공한 실행 → Artifacts → mine-rpg-1.20.1 (ZIP 안의 JAR만 mods 폴더로 이동).
 - 로컬: JDK 17 설치 후 Windows에서 `gradlew.bat clean build`, `gradlew.bat runClient`; Linux/macOS에서 `./gradlew clean build`, `./gradlew runClient`. 첫 실행은 Gradle 8.8 다운로드 필요.
-- 테스트 월드: `/mine`, `/mine profile`, 적대 몬스터 직접 처치로 RPG XP 획득. OP 테스트용 `/mine grantxp 100`. `/mine stat`, `/mine stat invest strength 1` (strength, dexterity, vitality, intelligence, spirit, luck). GUI, 마나, 직업 미구현. 실제 인게임 검증 필요.
+- 테스트 월드: `/mine`, `/mine profile`, 적대 몬스터 직접 처치로 RPG XP 획득. OP 테스트용 `/mine grantxp 100`. `/mine stat`, `/mine stat invest strength 1` (strength, dexterity, vitality, intelligence, spirit, luck). 현재 GUI, 마나, 초기 직업은 후속 버전에서 구현했습니다. 실제 인게임 검증 필요.
 - 회귀 검사: `./gradlew growthChecks` (Windows: `gradlew.bat growthChecks`) (build의 check에도 연결).
 - 개발 재개: AGENTS.md → NEXT_TASK.md → TRACKER.md → ROADMAP.md. 진행률은 PROGRESS.md 참조.
 - 기존 월드는 백업한 뒤 테스트하세요.
 
 - 생활 RPG XP: 광석, 원목, 다 자란 작물 채집과 낚시 성공. 직접 설치한 광물/원목 위치는 XP 제외(추적 이후). 활동별 보상과 1200틱 상한은 월드의 serverconfig/mine_rpg-server.toml에서 조정. 실게임 검증 전 초기값입니다.
 
-- 초기 직업: RPG Lv.3부터 `/mine job`으로 확인, `/mine job choose warrior` (또는 ranger/mage) 최초 1회 선택. `/mine skill`로 기본 기술 사용. 마법사는 적대 몹을 조준. 직업 변경은 아직 불가하므로 테스트 월드에서 선택하세요. GUI·전직·마나 미구현.
+- 초기 직업: RPG Lv.3부터 `/mine job`으로 확인, `/mine job choose warrior` (또는 ranger/mage) 최초 1회 선택. `/mine skill`로 기본 기술 사용. 마법사는 적대 몹을 조준. 직업 변경은 아직 불가하므로 테스트 월드에서 선택하세요. 전직은 미구현. GUI·마나는 후속 버전에서 구현.
 
 - 장비 등급: 기존 적대 몬스터 장비 드롭 및 아직 생성되지 않은 보물 상자 장비에 7등급 중 하나를 부여. 제작·기존 인벤토리에는 자동 부여하지 않습니다. 장착 시 등급별 공격력/방어/원거리 무기 주손 이동 보너스와 컬러 툴팁. 신규 장비 종류, 랜덤 옵션, 강화는 아직 미구현. 인게임 검증 필요.
 
@@ -26,10 +26,17 @@ Minecraft 1.20.1 Forge 싱글플레이 오픈월드 RPG 프로젝트. 현재 PHA
 
 - P → 캐릭터 → HUD 설정에서 위치·크기·불투명도·레벨/직업·체력·XP·마나·스킬 표시 조정, 미리보기 및 완료로 저장. ESC/취소는 저장하지 않음. H 전체 표시 토글도 저장. config/mine_rpg-hud.properties에 클라이언트별 보관. vanilla HUD는 유지하며 실제 인게임 검증 필요.
 
-- 스마트 인벤토리: J 또는 P → 장비 → 가방 정렬. /mine sort category, name, rarity, count 지원. 일반 27칸만 정렬, 핫바/착용 장비/보조 손 유지. 이름은 등록 ID 기준. 태그·모드 아이템은 합치지 않음. 열린 상자와 커서 아이템이 있으면 정렬 거부. 중요 아이템 잠금 미구현. 인게임 검증 전.
+- 스마트 인벤토리: J 또는 P → 장비 → 가방 정렬. /mine sort category, name, rarity, count 지원. 일반 27칸만 정렬, 핫바/착용 장비/보조 손 유지. 이름은 등록 ID 기준. 태그·모드 아이템은 합치지 않음. 열린 상자와 커서 아이템이 있으면 정렬 거부. 중요 아이템 잠금은 후속 버전에서 구현. 인게임 검증 전.
 
 - 중요 아이템: 주 손에 든 단일 비스택 아이템을 K 또는 P→장비→주 손 잠금/해제로 보호. /mine lock, /mine unlock. 잠긴 아이템은 일반 인벤토리 정렬에서 제자리에 유지. 버리기는 빈 슬롯에 원본 복구할 수 있을 때 취소하며, 빈칸 없으면 경고 후 드롭 유지. 사망/파손/제작/다른 모드까지 보호하지 않음. 판매/분해는 미구현. 동일 버전 클라이언트/서버(protocol 5) 필요, 인게임 검증 전.
 
 - 통합 창고: B 또는 P→장비→통합 창고. 싱글 월드 소유자의 반경 16블록 내 로드된 일반 단일 상자/통 조회(최대 32개/512스택). 미개봉 전리품·잠긴/막힌 상자 및 대형/덫/모드 상자 제외. 검색·종류/등급 필터·좌표·슬롯 표시, 새로고침. 읽기 전용, 입출고/자동 분류 미구현. protocol 6, 실기 미검증.
 
 - 창고 입출고: B → 아이템 행 클릭(출고) 또는 주 손 입고 → 수량 지정. 입고 대상 좌표 버튼으로 보관함 선택. 대형 상자 양쪽 확인 후 각 절반 표시. 출고는 일반 27칸, 한 번에 한 슬롯 및 최대 64개, 잠긴 아이템 제외, 특수 스택 통째 이동. 조회는 30초 안에 사용; 이동 후 갱신. 자동 분류 및 원격 제작 미구현. protocol 7 동일 버전 필요. 실제 게임에서 검증 전이므로 기존 월드 백업 권장.
+
+## 0.0.16-alpha 야생 편의성
+- RPG Lv.3 이상, Shift+곡괭이/도끼로 연결 광석/원목 채굴. 기본 최대 32블록, 설치 기록/잎 검사. 나무 재식재는 아직 없음.
+- V: 조준 블록에 맞는 핫바 도구 선택. G: 어두운 조준 위치에 핫바/보조 손 횃불 실제 설치. 선택 핫바 일반 아이템 소진 보충 및 파손 직전 채굴/근접 공격 경고·중단.
+- 자동 음식 기본 OFF. /mine utility food on 으로 활성화. /mine utility <vein|tree|refill|tool|food|durability|torch> <on|off> 및 서버 config [utility].
+- 상자를 바라보고 /mine storage mark <weapons|armor|tools|food|blocks|other>로 지정, N 또는 /mine storage sort로 인벤토리 분류. /mine storage clear <종류>로 해제. 단일/대형 상자/통, 반경16, 통합 서버 소유자 제한. 잠긴 스택 제외.
+- protocol 8. 실제 인게임 테스트 미실행. 원격 제작/가방/묘비/귀환석/신규 월드 콘텐츠는 아직 미구현.

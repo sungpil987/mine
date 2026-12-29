@@ -16,8 +16,11 @@ public final class ClientKeys {
     public static final KeyMapping SORT = new KeyMapping("key.mine_rpg.sort", GLFW.GLFW_KEY_J, "key.categories.mine_rpg");
     public static final KeyMapping LOCK = new KeyMapping("key.mine_rpg.lock", GLFW.GLFW_KEY_K, "key.categories.mine_rpg");
     public static final KeyMapping WAREHOUSE = new KeyMapping("key.mine_rpg.warehouse", GLFW.GLFW_KEY_B, "key.categories.mine_rpg");
+    public static final KeyMapping TOOL = new KeyMapping("key.mine_rpg.tool", GLFW.GLFW_KEY_V, "key.categories.mine_rpg");
+    public static final KeyMapping TORCH = new KeyMapping("key.mine_rpg.torch", GLFW.GLFW_KEY_G, "key.categories.mine_rpg");
+    public static final KeyMapping ROUTE_SORT = new KeyMapping("key.mine_rpg.route_sort", GLFW.GLFW_KEY_N, "key.categories.mine_rpg");
     private ClientKeys() {}
     @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
-        event.register(PROFILE); event.register(SKILL); event.register(HUD); event.register(SORT); event.register(LOCK); event.register(WAREHOUSE);
+        event.register(PROFILE); event.register(SKILL); event.register(HUD); event.register(SORT); event.register(LOCK); event.register(WAREHOUSE); event.register(TOOL); event.register(TORCH); event.register(ROUTE_SORT);
     }
 }

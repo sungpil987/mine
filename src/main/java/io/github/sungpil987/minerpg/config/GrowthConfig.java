@@ -7,6 +7,8 @@ import java.util.EnumMap;
 
 public final class GrowthConfig {
     public static final ForgeConfigSpec SPEC;
+    public static final EnumMap<io.github.sungpil987.minerpg.utility.UtilityOptions.Feature,ForgeConfigSpec.BooleanValue> UTILITY=new EnumMap<>(io.github.sungpil987.minerpg.utility.UtilityOptions.Feature.class);
+    public static final ForgeConfigSpec.IntValue HARVEST_LIMIT, FOOD_THRESHOLD;
     public static final ForgeConfigSpec.IntValue XP_BASE, XP_STEP, STAT_REWARD, SKILL_REWARD;
     public static final ForgeConfigSpec.IntValue CRIT_BASE, CRIT_DAMAGE, MANA_REGEN;
     public static final ForgeConfigSpec.BooleanValue CRIT_ENABLED;
@@ -36,6 +38,12 @@ public final class GrowthConfig {
         XP_STEP = builder.comment("Extra XP required per subsequent level.").defineInRange("xp_step",25,0,GrowthRules.MAX_STEP);
         STAT_REWARD = builder.comment("Stat points for future level-ups only.").defineInRange("stat_points_per_level",3,0,GrowthRules.MAX_STAT_REWARD);
         SKILL_REWARD = builder.comment("Skill points for future level-ups only.").defineInRange("skill_points_per_level",1,0,GrowthRules.MAX_SKILL_REWARD);
+        builder.pop();
+        builder.push("utility");
+        for(var feature:io.github.sungpil987.minerpg.utility.UtilityOptions.Feature.values())
+            UTILITY.put(feature,builder.define(feature.name().toLowerCase(java.util.Locale.ROOT),true));
+        HARVEST_LIMIT=builder.defineInRange("harvest_limit",32,1,64);
+        FOOD_THRESHOLD=builder.defineInRange("food_threshold",14,1,19);
         builder.pop();
         SPEC = builder.build();
     }

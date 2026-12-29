@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.15-alpha | P: RPG, B: warehouse, J: sort, K: lock",
+  "command.mine_rpg.status": "Mine RPG 0.0.16-alpha | P: RPG, B: warehouse, N: storage, V: tool, G: torch",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -141,5 +141,20 @@
   "mine_rpg.warehouse.amount_invalid": "이동할 수 없는 수량입니다.",
   "mine_rpg.warehouse.no_capacity": "한 슬롯에 필요한 공간이 없습니다.",
   "mine_rpg.warehouse.moved": "창고 아이템 이동 완료",
-  "mine_rpg.warehouse.failed": "창고 이동 중 오류 발생"
+  "mine_rpg.warehouse.failed": "창고 이동 중 오류 발생",
+  "key.mine_rpg.tool": "적합한 도구 선택",
+  "key.mine_rpg.torch": "스마트 횃불",
+  "key.mine_rpg.route_sort": "지정 창고 분류",
+  "mine_rpg.utility.vein": "광맥 채굴",
+  "mine_rpg.utility.tree": "스마트 벌목",
+  "mine_rpg.utility.refill": "자동 보충",
+  "mine_rpg.utility.tool": "도구 선택",
+  "mine_rpg.utility.food": "자동 음식",
+  "mine_rpg.utility.durability": "내구도 보호",
+  "mine_rpg.utility.torch": "스마트 횃불",
+  "mine_rpg.utility.setting": "%s: %s",
+  "mine_rpg.utility.durability_warning": "장비 파손 직전! 사용을 중지합니다.",
+  "mine_rpg.utility.ate": "음식을 자동으로 섭취했습니다.",
+  "mine_rpg.utility.route_marked": "%s 보관함 지정 완료",
+  "mine_rpg.utility.route_sorted": "지정 보관함으로 %s스택 이동"
 }

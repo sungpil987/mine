@@ -293,6 +293,18 @@ public final class GrowthChecks {
         require(new io.github.sungpil987.minerpg.storage.TransferRequest(1,true,31,64).valid()
             &&!new io.github.sungpil987.minerpg.storage.TransferRequest(1,true,32,1).valid()
             &&!new io.github.sungpil987.minerpg.storage.TransferRequest(0,false,0,1).valid(),"transfer bounds");
-        System.out.println("Mine RPG all growth, UI, inventory and warehouse transfer checks passed");
+        require(io.github.sungpil987.minerpg.utility.UtilityMath.protect(100,99)
+            &&!io.github.sungpil987.minerpg.utility.UtilityMath.protect(100,98)
+            &&!io.github.sungpil987.minerpg.utility.UtilityMath.protect(0,0),"durability boundary");
+        require(io.github.sungpil987.minerpg.utility.UtilityMath.hungry(14,14)
+            &&!io.github.sungpil987.minerpg.utility.UtilityMath.hungry(15,14)
+            &&!io.github.sungpil987.minerpg.utility.UtilityMath.hungry(20,20),"food threshold");
+        require(io.github.sungpil987.minerpg.utility.UtilityMath.limit(100)==64
+            &&io.github.sungpil987.minerpg.utility.UtilityMath.limit(0)==1,"harvest limit");
+        require(new GrowthRequest(GrowthRequest.TOOL,0).valid()
+            &&new GrowthRequest(GrowthRequest.TORCH,0).valid()
+            &&new GrowthRequest(GrowthRequest.ROUTE_SORT,0).valid()
+            &&!new GrowthRequest(GrowthRequest.TOOL,1).valid(),"utility packet validation");
+        System.out.println("Mine RPG growth, UI, inventory, warehouse and survival utility checks passed");
     }
 }
