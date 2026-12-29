@@ -1,0 +1,59 @@
+package io.github.sungpil987.minerpg.player;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+public final class GrowthEvents {
+    private GrowthEvents() {}
+
+    @SubscribeEvent
+    public static void attach(AttachCapabilitiesEvent<Entity> event) {
+        if (event.getObject() instanceof ServerPlayer) {
+            GrowthCapability provider = new GrowthCapability();
+            event.addCapability(GrowthCapability.ID, provider);
+            event.addListener(provider::invalidate);
+        }
+    }
+
+    @SubscribeEvent
+    public static void clonePlayer(PlayerEvent.Clone event) {
+        if (!(event.getEntity() instanceof ServerPlayer) || !event.isWasDeath()) return;
+        // Forge 1.20.1 restores capability data automatically for End returns.
+        event.getOriginal().reviveCaps();
+        try {
+            event.getOriginal().getCapability(GrowthCapability.TYPE).ifPresent(oldData ->
+                event.getEntity().getCapability(GrowthCapability.TYPE).ifPresent(newData ->
+                    newData.copyFrom(oldData)));
+        } finally {
+            event.getOriginal().invalidateCaps();
+        }
+    }
+
+    @SubscribeEvent
+    public static void monsterDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof Enemy)) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+        int amount = Math.max(5, Math.min(50, Math.round(event.getEntity().getMaxHealth() / 2.0F)));
+        grant(player, amount);
+    }
+
+    public static int grant(ServerPlayer player, int amount) {
+        PlayerGrowth data = player.getCapability(GrowthCapability.TYPE).orElse(null);
+        if (data == null) return 0;
+        int previous = data.level(), gained = data.grantXp(amount);
+        if (gained > 0) {
+            player.displayClientMessage(Component.translatable("mine_rpg.growth.gained", gained, data.level()), true);
+            if (data.level() > previous)
+                player.sendSystemMessage(Component.translatable("mine_rpg.growth.level_up", data.level(),
+                    data.statPoints(), data.skillPoints()));
+        }
+        return gained;
+    }
+}

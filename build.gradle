@@ -38,3 +38,10 @@ tasks.named('jar', Jar).configure {
     manifest.attributes('Implementation-Version': project.version)
     finalizedBy 'reobfJar'
 }
+
+tasks.register('growthChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.sungpil987.minerpg.player.GrowthChecks'
+}
+tasks.named('check') { dependsOn tasks.named('growthChecks') }
