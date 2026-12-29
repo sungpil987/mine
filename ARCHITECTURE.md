@@ -18,3 +18,5 @@
 - 직업: PlayerGrowth schema 4, v1~v3 유지, Job 안정 ID, 최초 선택 레벨 검증. JobEvents LivingHurtEvent 기반 패시브, JobSkills 서버 시야/거리/대상 검사 및 액티브. overworld gameTime 기반 저장 쿨다운. /mine job 및 /mine skill. GUI/패킷, 직업 변경, 마나 및 스킬 트리 후속.
 
 - 장비: equipment.GearData에 독립 NBT mine_rpg_gear schema 1 및 안정 rarity ID. 이미 표시된/미래/손상 태그 재추첨 방지. GearLoot Forge GLM chests/ 경로, GearEvents LivingDropsEvent 및 ItemAttributeModifierEvent, 아이템 태그 mine_rpg:gear/melee,ranged,armor. 고정 UUID는 속성·슬롯별 분리, 원본 속성 제거 없음. Forge 문서 https://docs.minecraftforge.net/en/1.20.x/resources/server/glm/ 참고.
+
+- 네트워크: SimpleChannel growth protocol 1, 고정 방향/ID, GrowthSnapshot immutable display projection, GrowthRequest 2바이트 action/index, 서버 송신자 검증·4틱 제한, 자체 capability 기반 변이, 클라이언트 캐시만 갱신. 기존 명령 유지. Dist.CLIENT 구독자로 키/GUI/HUD 분리. 저장 스키마 4 유지.

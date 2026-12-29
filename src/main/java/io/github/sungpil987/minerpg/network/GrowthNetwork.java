@@ -1,0 +1,79 @@
+package io.github.sungpil987.minerpg.network;
+
+import io.github.sungpil987.minerpg.MineRpg;
+import io.github.sungpil987.minerpg.player.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+import java.util.WeakHashMap;
+import java.util.Locale;
+import java.util.function.Supplier;
+
+public final class GrowthNetwork {
+    private static final String PROTOCOL = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+        new ResourceLocation(MineRpg.MOD_ID, "growth"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+    // Access only on the server main thread. Weak keys do not retain disconnected players.
+    private static final WeakHashMap<ServerPlayer, Long> LAST_REQUEST = new WeakHashMap<>();
+    private GrowthNetwork() {}
+
+    public static void register() {
+        CHANNEL.messageBuilder(GrowthSnapshot.class, 0, NetworkDirection.PLAY_TO_CLIENT)
+            .encoder(GrowthSnapshot::encode).decoder(GrowthSnapshot::decode)
+            .consumerMainThread((value, context) -> { ClientGrowth.accept(value); context.get().setPacketHandled(true); })
+            .add();
+        CHANNEL.messageBuilder(GrowthRequest.class, 1, NetworkDirection.PLAY_TO_SERVER)
+            .encoder(GrowthRequest::encode).decoder(GrowthRequest::decode)
+            .consumerMainThread(GrowthNetwork::handle).add();
+    }
+
+    public static void sync(ServerPlayer player) {
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data ->
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), GrowthSnapshot.capture(data, JobSkills.now(player))));
+    }
+
+    public static void request(int action, int argument) {
+        CHANNEL.sendToServer(new GrowthRequest(action, argument));
+    }
+
+    private static void handle(GrowthRequest request, Supplier<NetworkEvent.Context> context) {
+        NetworkEvent.Context ctx = context.get();
+        ctx.setPacketHandled(true);
+        ServerPlayer player = ctx.getSender();
+        if (player == null || !request.valid()) return;
+        long now = JobSkills.now(player);
+        Long last = LAST_REQUEST.get(player);
+        if (last != null && now >= last && now - last < 4) return;
+        LAST_REQUEST.put(player, now);
+        if (request.action() == GrowthRequest.REFRESH) { sync(player); return; }
+        if (!ActivityEvents.eligible(player) || !player.isAlive()) return;
+        player.getCapability(GrowthCapability.TYPE).ifPresent(data -> {
+            if (!data.writable()) { sync(player); return; }
+            switch (request.action()) {
+                case GrowthRequest.INVEST -> {
+                    Stat stat = Stat.values()[request.argument()];
+                    if (data.invest(stat, 1)) StatAttributes.apply(player);
+                    else player.displayClientMessage(Component.translatable("mine_rpg.stat.denied", data.statPoints(), Stat.MAX_RANK), true);
+                }
+                case GrowthRequest.CHOOSE -> {
+                    if (!data.chooseJob(Job.values()[request.argument()]))
+                        player.displayClientMessage(Component.translatable("mine_rpg.job.denied", Job.MIN_LEVEL), true);
+                }
+                case GrowthRequest.CAST -> {
+                    JobSkills.Result result = JobSkills.cast(player, data);
+                    if (result == JobSkills.Result.COOLDOWN)
+                        player.displayClientMessage(Component.translatable("mine_rpg.skill.cooldown", (data.skillRemaining(now) + 19) / 20), true);
+                    else if (result != JobSkills.Result.SUCCESS)
+                        player.displayClientMessage(Component.translatable("mine_rpg.skill." + result.name().toLowerCase(Locale.ROOT)), true);
+                }
+                default -> {}
+            }
+            sync(player);
+        });
+    }
+}

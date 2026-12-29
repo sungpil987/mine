@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.6-alpha | /mine profile, /mine stat, /mine job, /mine skill",
+  "command.mine_rpg.status": "Mine RPG 0.0.7-alpha | P: RPG, R: skill, H: HUD",
   "mine_rpg.growth.gained": "+%s RPG XP | Lv.%s",
   "mine_rpg.growth.level_up": "Level up! Lv.%s | Stat points %s / Skill points %s",
   "mine_rpg.growth.profile": "Lv.%s | XP %s/%s | Stat points %s | Skill points %s",
@@ -38,5 +38,16 @@
   "mine_rpg.rarity.legendary": "Legendary",
   "mine_rpg.rarity.mythic": "Mythic",
   "mine_rpg.rarity.transcendent": "Transcendent",
-  "mine_rpg.rarity.label": "◆ Gear rarity: %s"
+  "mine_rpg.rarity.label": "◆ Gear rarity: %s",
+  "key.categories.mine_rpg": "Mine RPG",
+  "key.mine_rpg.profile": "Character profile",
+  "key.mine_rpg.skill": "Cast job skill",
+  "key.mine_rpg.hud": "Toggle RPG HUD",
+  "mine_rpg.ui.profile": "Adventurer record",
+  "mine_rpg.ui.waiting": "Waiting for growth data",
+  "mine_rpg.ui.level_job": "Lv.%s | %s",
+  "mine_rpg.ui.points": "Stat %s | Skill %s",
+  "mine_rpg.ui.choose": "Choose once (Lv.%s)",
+  "mine_rpg.ui.cooldown": "Skill cooldown: %ss",
+  "mine_rpg.ui.hud_skill": "%s skill | %ss"
 }

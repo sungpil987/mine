@@ -1,6 +1,8 @@
 package io.github.sungpil987.minerpg.player;
 
 import net.minecraft.nbt.CompoundTag;
+import io.github.sungpil987.minerpg.network.GrowthSnapshot;
+import io.github.sungpil987.minerpg.network.GrowthRequest;
 import io.github.sungpil987.minerpg.equipment.GearRarity;
 import io.github.sungpil987.minerpg.equipment.GearData;
 
@@ -155,6 +157,18 @@ public final class GrowthChecks {
         CompoundTag before = futureGear.copy();
         require(GearData.read(futureGear) == null && !GearData.write(futureGear, GearRarity.COMMON) && futureGear.equals(before), "future gear data safe");
         require(GearRarity.TRANSCENDENT.meleeBonus() == 3 && GearRarity.COMMON.armorBonus() == 0, "attribute rank");
-        System.out.println("Mine RPG growth, stat, activity, job and rarity regression checks passed");
+        GrowthSnapshot snapshot = GrowthSnapshot.capture(jobs, 101);
+        require(snapshot.job() == Job.MAGE && snapshot.cooldown() == 99, "snapshot cooldown");
+        require(snapshot.level() == Job.MIN_LEVEL && snapshot.ranks().size() == Stat.values().length, "snapshot fields");
+        require(new GrowthRequest(GrowthRequest.INVEST, 0).valid(), "valid investment request");
+        require(!new GrowthRequest(GrowthRequest.INVEST, 255).valid(), "bad stat index");
+        require(!new GrowthRequest(GrowthRequest.CHOOSE, 0).valid(), "no-job request rejected");
+        require(!new GrowthRequest(GrowthRequest.CAST, 1).valid(), "cast extra argument");
+        require(!new GrowthRequest(99, 0).valid(), "unknown action");
+        boolean rejected = false;
+        try { new GrowthSnapshot(0, 99, 0, Job.NONE, 0, true, java.util.List.of(0,0,0,0,0,0)); }
+        catch (IllegalArgumentException expected) { rejected = true; }
+        require(rejected, "impossible snapshot rejected");
+        System.out.println("Mine RPG growth, stat, activity, job, rarity and network regression checks passed");
     }
 }

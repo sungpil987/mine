@@ -1,5 +1,5 @@
 {
-  "command.mine_rpg.status": "Mine RPG 0.0.6-alpha | /mine profile, /mine stat, /mine job, /mine skill",
+  "command.mine_rpg.status": "Mine RPG 0.0.7-alpha | P: RPG, R: skill, H: HUD",
   "mine_rpg.growth.gained": "+%s RPG 경험치 | Lv.%s",
   "mine_rpg.growth.level_up": "레벨 업! Lv.%s | 스탯 포인트 %s / 스킬 포인트 %s",
   "mine_rpg.growth.profile": "Lv.%s | 경험치 %s/%s | 스탯 포인트 %s | 스킬 포인트 %s",
@@ -38,5 +38,16 @@
   "mine_rpg.rarity.legendary": "전설",
   "mine_rpg.rarity.mythic": "신화",
   "mine_rpg.rarity.transcendent": "초월",
-  "mine_rpg.rarity.label": "◆ 장비 등급: %s"
+  "mine_rpg.rarity.label": "◆ 장비 등급: %s",
+  "key.categories.mine_rpg": "Mine RPG",
+  "key.mine_rpg.profile": "캐릭터 상태창",
+  "key.mine_rpg.skill": "직업 기술 사용",
+  "key.mine_rpg.hud": "RPG HUD 전환",
+  "mine_rpg.ui.profile": "모험가 기록",
+  "mine_rpg.ui.waiting": "성장 정보 동기화 대기 중",
+  "mine_rpg.ui.level_job": "Lv.%s | %s",
+  "mine_rpg.ui.points": "스탯 %s | 스킬 %s",
+  "mine_rpg.ui.choose": "직업 선택 (Lv.%s / 최초 1회)",
+  "mine_rpg.ui.cooldown": "스킬 대기: %s초",
+  "mine_rpg.ui.hud_skill": "%s 기술 | %s초"
 }

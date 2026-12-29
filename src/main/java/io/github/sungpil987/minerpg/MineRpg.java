@@ -1,6 +1,7 @@
 package io.github.sungpil987.minerpg;
 
 import com.mojang.brigadier.Command;
+import io.github.sungpil987.minerpg.network.GrowthNetwork;
 import io.github.sungpil987.minerpg.equipment.GearEvents;
 import io.github.sungpil987.minerpg.equipment.GearRegistries;
 import io.github.sungpil987.minerpg.player.Job;
@@ -38,6 +39,7 @@ public final class MineRpg {
 
     public MineRpg() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerCapabilities);
+        GrowthNetwork.register();
         MinecraftForge.EVENT_BUS.register(GrowthEvents.class);
         MinecraftForge.EVENT_BUS.register(ActivityEvents.class);
         MinecraftForge.EVENT_BUS.register(JobEvents.class);
@@ -104,6 +106,7 @@ public final class MineRpg {
             source.sendFailure(Component.translatable("mine_rpg.job.denied", Job.MIN_LEVEL));
             return 0;
         }
+        GrowthNetwork.sync(player);
         source.sendSuccess(() -> Component.translatable("mine_rpg.job.chosen", Component.translatable(job.key())), false);
         return Command.SINGLE_SUCCESS;
     }
@@ -117,6 +120,7 @@ public final class MineRpg {
         }
         JobSkills.Result result = JobSkills.cast(player, data);
         if (result == JobSkills.Result.SUCCESS) {
+            GrowthNetwork.sync(player);
             source.sendSuccess(() -> Component.translatable("mine_rpg.skill.success", Component.translatable(data.job().key())), false);
             return Command.SINGLE_SUCCESS;
         }
@@ -163,6 +167,7 @@ public final class MineRpg {
             return 0;
         }
         StatAttributes.apply(player);
+        GrowthNetwork.sync(player);
         source.sendSuccess(() -> Component.translatable("mine_rpg.stat.invested",
             Component.translatable(stat.translationKey()), amount, data.stat(stat), data.statPoints()), false);
         return Command.SINGLE_SUCCESS;
