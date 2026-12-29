@@ -115,6 +115,22 @@ public final class FrontierContent {
     public static final RegistryObject<Item> MOON_LEGGINGS=ITEMS.register("mooncrystal_leggings",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.LEGGINGS,new Item.Properties()));
     public static final RegistryObject<Item> MOON_BOOTS=ITEMS.register("mooncrystal_boots",()->new ArmorItem(FrontierArmor.MOONCRYSTAL,ArmorItem.Type.BOOTS,new Item.Properties()));
     public static final RegistryObject<Item> CRYSTAL_AEGIS=ITEMS.register("crystal_aegis",()->new io.github.sungpil987.minerpg.equipment.CharmItem(io.github.sungpil987.minerpg.equipment.CharmKind.CRYSTAL_AEGIS));
+    public static final RegistryObject<Block> SPIRIT_ORE=BLOCKS.register("spirit_crystal_ore",()->new Block(BlockBehaviour.Properties.of().strength(4.5f,6f).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s->5)));
+    public static final RegistryObject<Block> SPIRIT_BLOOM=BLOCKS.register("spirit_bloom",()->new FlowerBlock(net.minecraft.world.effect.MobEffects.REGENERATION,5,BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS).lightLevel(s->9)));
+    public static final RegistryObject<Block> SPIRIT_ALTAR=BLOCKS.register("spirit_altar",()->new SpiritAltar(BlockBehaviour.Properties.of().strength(-1,3600000).lightLevel(s->8).noLootTable()));
+    public static final RegistryObject<Item> SPIRIT_ORE_ITEM=ITEMS.register("spirit_crystal_ore",()->new BlockItem(SPIRIT_ORE.get(),new Item.Properties()));
+    public static final RegistryObject<Item> SPIRIT_BLOOM_ITEM=ITEMS.register("spirit_bloom",()->new BlockItem(SPIRIT_BLOOM.get(),new Item.Properties()));
+    public static final RegistryObject<Item> SPIRIT_CRYSTAL=ITEMS.register("spirit_crystal",()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SPIRIT_KEY=ITEMS.register("spirit_key",SpiritKey::new);
+    public static final RegistryObject<Item> SPIRIT_ESSENCE=ITEMS.register("spirit_essence",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> WARDEN_HEART=ITEMS.register("warden_heart",()->new Item(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> SPIRIT_BLADE=ITEMS.register("spirit_blade",SpiritBlade::new);
+    public static final RegistryObject<Item> SPIRIT_TEA=ITEMS.register("spirit_tea",()->new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationMod(.5f).alwaysEat().effect(()->new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,100,0),1f).build())));
+    public static final RegistryObject<EntityType<ThornSpirit>> THORN_SPIRIT=ENTITIES.register("thorn_spirit",()->EntityType.Builder.of(ThornSpirit::new,MobCategory.MONSTER).sized(.7f,2.1f).clientTrackingRange(8).build("mine_rpg:thorn_spirit"));
+    public static final RegistryObject<EntityType<SpiritHare>> SPIRIT_HARE=ENTITIES.register("spirit_hare",()->EntityType.Builder.of(SpiritHare::new,MobCategory.CREATURE).sized(.55f,.55f).clientTrackingRange(8).build("mine_rpg:spirit_hare"));
+    public static final RegistryObject<EntityType<ForestWarden>> WARDEN=ENTITIES.register("forest_warden",()->EntityType.Builder.of(ForestWarden::new,MobCategory.MONSTER).sized(1.2f,3f).clientTrackingRange(12).build("mine_rpg:forest_warden"));
+    public static final RegistryObject<Item> THORN_EGG=ITEMS.register("thorn_spirit_spawn_egg",()->new ForgeSpawnEggItem(THORN_SPIRIT,0x253f29,0x9fe8ad,new Item.Properties()));
+    public static final RegistryObject<Item> HARE_EGG=ITEMS.register("spirit_hare_spawn_egg",()->new ForgeSpawnEggItem(SPIRIT_HARE,0x9fdec4,0x266c55,new Item.Properties()));
     public static final RegistryObject<CreativeModeTab> TAB=TABS.register("frontier",()->CreativeModeTab.builder()
         .title(Component.translatable("itemGroup.mine_rpg.frontier")).icon(()->new ItemStack(FROSTBLADE.get()))
         .displayItems((params,out)->{for(var item:ITEMS.getEntries())out.accept(item.get());}).build());
@@ -123,10 +139,12 @@ public final class FrontierContent {
         BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);MENUS.register(bus);
         bus.addListener(FrontierContent::attributes);bus.addListener(FrontierContent::placements);
     }
-    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());e.put(STALKER.get(),CrystalStalker.attributes().build());e.put(COLOSSUS.get(),CrystalColossus.attributes().build());}
+    private static void attributes(EntityAttributeCreationEvent e){e.put(REVENANT.get(),FrostRevenant.attributes().build());e.put(CRAWLER.get(),AshCrawler.attributes().build());e.put(GUARDIAN.get(),RuinGuardian.attributes().build());e.put(DUNE_HUNTER.get(),DuneHunter.attributes().build());e.put(CAVE_WRAITH.get(),CaveWraith.attributes().build());e.put(SENTINEL.get(),CryptSentinel.attributes().build());e.put(STALKER.get(),CrystalStalker.attributes().build());e.put(COLOSSUS.get(),CrystalColossus.attributes().build());e.put(THORN_SPIRIT.get(),ThornSpirit.attributes().build());e.put(SPIRIT_HARE.get(),net.minecraft.world.entity.animal.Rabbit.createAttributes().build());e.put(WARDEN.get(),ForestWarden.attributes().build());}
     private static void placements(SpawnPlacementRegisterEvent e){e.register(REVENANT.get(),SpawnPlacements.Type.ON_GROUND,
         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CRAWLER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(DUNE_HUNTER.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(THORN_SPIRIT.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(SPIRIT_HARE.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,net.minecraft.world.entity.animal.Rabbit::checkRabbitSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(CAVE_WRAITH.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,Monster::checkMonsterSpawnRules,SpawnPlacementRegisterEvent.Operation.REPLACE);}
 }

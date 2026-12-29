@@ -13,10 +13,14 @@ public final class EconomyEvents {
         if(!(e.getEntity() instanceof Enemy)||!(e.getSource().getEntity() instanceof ServerPlayer p)||!ActivityEvents.eligible(p))return;
         var root=UtilityOptions.persisted(p);long now=JobSkills.now(p);long window=now/1200;
         int used=root.getLong("mine_rpg_gold_window")==window?Math.max(0,root.getInt("mine_rpg_gold_used")):0;
-        int grant=Math.min(Math.max(0,120-used),reward(e.getEntity() instanceof RuinGuardian||e.getEntity() instanceof CrystalColossus,EliteTrait.valid(e.getEntity().getPersistentData().getInt("mine_rpg_elite"))));
+        int grant=Math.min(Math.max(0,120-used),reward(e.getEntity() instanceof RuinGuardian||e.getEntity() instanceof CrystalColossus||e.getEntity() instanceof ForestWarden,EliteTrait.valid(e.getEntity().getPersistentData().getInt("mine_rpg_elite"))));
         if(e.getEntity() instanceof CrystalColossus&&e.getEntity().getPersistentData().getBoolean("mine_rpg_labyrinth_boss")){
             int extra=Wallet.credit(p,90);
             GrowthEvents.grant(p,350);p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mine_rpg.labyrinth.cleared",extra));
+        }
+        if(e.getEntity() instanceof ForestWarden&&e.getEntity().getPersistentData().getBoolean("mine_rpg_forest_boss")){
+            int extra=Wallet.credit(p,120),xp=GrowthEvents.grant(p,500);
+            p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mine_rpg.spirit.cleared",xp,extra));
         }
         int added=Wallet.credit(p,grant);if(added>0){root.putLong("mine_rpg_gold_window",window);root.putInt("mine_rpg_gold_used",used+added);}
     }
