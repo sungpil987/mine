@@ -218,6 +218,16 @@ public final class GrowthChecks {
             && high.xp() <= GrowthRules.MAX_TOTAL_XP, "maximum configured rules");
         require(high.grantXp(1,fast) == 0, "configured cap");
         require(GrowthSnapshot.capture(high,0).statPoints() == 1980, "larger point snapshot");
-        System.out.println("Mine RPG all growth, combat and configurable progression regression checks passed");
+        for (int[] size : new int[][] {{320,240},{854,480},{260,202},{200,160}}) {
+            var layout = io.github.sungpil987.minerpg.client.MenuLayout.fit(size[0],size[1]);
+            require(layout.left() >= 0 && layout.top() >= 0 && layout.left()+layout.width() <= size[0]
+                && layout.top()+layout.height() <= size[1], "menu within screen");
+            if (layout.usable()) {
+                require(layout.tabX(4)+layout.tabWidth() <= layout.left()+layout.width()-4, "tabs fit");
+                require(layout.bodyTop()+114 <= layout.footerY(), "body fits footer");
+            }
+        }
+        require(!io.github.sungpil987.minerpg.client.MenuLayout.fit(200,160).usable(), "compact fallback");
+        System.out.println("Mine RPG all growth, combat, progression and menu geometry regression checks passed");
     }
 }

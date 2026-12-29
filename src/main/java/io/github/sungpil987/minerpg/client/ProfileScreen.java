@@ -2,81 +2,201 @@ package io.github.sungpil987.minerpg.client;
 
 import io.github.sungpil987.minerpg.network.*;
 import io.github.sungpil987.minerpg.player.*;
+import io.github.sungpil987.minerpg.equipment.GearData;
+import io.github.sungpil987.minerpg.equipment.GearRarity;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import java.util.EnumMap;
+import java.util.Locale;
 
+/** Real client-side RPG menu; all character mutations still use validated server requests. */
 public final class ProfileScreen extends Screen {
+    private enum Page { CHARACTER, STATS, JOBS, SKILLS, GEAR }
+    private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
+        EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
     private final EnumMap<Stat, Button> invest = new EnumMap<>(Stat.class);
     private final EnumMap<Job, Button> jobs = new EnumMap<>(Job.class);
-    private int left, top, panelWidth, panelHeight;
-    public ProfileScreen() { super(Component.translatable("mine_rpg.ui.profile")); }
+    private Page page = Page.CHARACTER;
+    private MenuLayout layout;
+    private Button cast;
+    private int zoom = 32;
 
-    @Override protected void init() {
-        panelWidth = Math.min(310, width - 12);
-        panelHeight = Math.min(218, height - 12);
-        left = (width-panelWidth)/2; top = (height-panelHeight)/2;
-        invest.clear(); jobs.clear();
-        // At very high GUI scales, a compact two-column stat layout preserves all controls.
-        int statWidth = (panelWidth-24)/2;
-        for (Stat stat : Stat.values()) {
-            int col = stat.ordinal()%2, row = stat.ordinal()/2;
-            int x = left+8+col*(statWidth+8), y = top+68+row*22;
-            invest.put(stat, addRenderableWidget(Button.builder(Component.literal("+"), b ->
-                GrowthNetwork.request(GrowthRequest.INVEST, stat.ordinal())).bounds(x+statWidth-22, y, 22, 20).build()));
+    public ProfileScreen() { super(Component.translatable("mine_rpg.ui.menu")); }
+    private static Component tr(String key, Object... args) { return Component.translatable("mine_rpg.ui."+key,args); }
+
+    @Override protected void init() { rebuild(); }
+    private void rebuild() {
+        clearWidgets(); invest.clear(); jobs.clear(); cast = null;
+        layout = MenuLayout.fit(width,height);
+        if (!layout.usable()) {
+            addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
+                .bounds(Math.max(0,(width-70)/2),Math.max(0,height-24),70,20).build());
+            return;
         }
-        int jobWidth = (panelWidth-24)/3;
-        for (Job job : Job.values()) {
-            if (job == Job.NONE) continue;
-            int x = left+8+(job.ordinal()-1)*(jobWidth+4);
-            jobs.put(job, addRenderableWidget(Button.builder(Component.translatable(job.key()), b ->
-                GrowthNetwork.request(GrowthRequest.CHOOSE, job.ordinal())).bounds(x, top+145, jobWidth, 20).build()));
+        int x=layout.left(), y=layout.top(), w=layout.width(), body=layout.bodyTop();
+        for (Page tab : Page.values()) {
+            Button b=addRenderableWidget(Button.builder(tr("tab."+tab.name().toLowerCase(Locale.ROOT)), ignored -> {
+                page=tab; rebuild();
+            }).bounds(layout.tabX(tab.ordinal()),y+24,layout.tabWidth(),20).build());
+            b.active=tab!=page;
+        }
+        if(page==Page.CHARACTER) {
+            addRenderableWidget(Button.builder(Component.literal("-"), b -> zoom=Math.max(20,zoom-4))
+                .bounds(x+12,layout.footerY(),22,20).build());
+            addRenderableWidget(Button.builder(Component.literal("+"), b -> zoom=Math.min(44,zoom+4))
+                .bounds(x+36,layout.footerY(),22,20).build());
+        } else if(page==Page.STATS) {
+            int colWidth=(w-24)/2;
+            for(Stat stat:Stat.values()) {
+                int sx=x+8+(stat.ordinal()%2)*(colWidth+8), sy=body+24+(stat.ordinal()/2)*23;
+                Button b=addRenderableWidget(Button.builder(Component.literal("+"), ignored ->
+                    GrowthNetwork.request(GrowthRequest.INVEST,stat.ordinal()))
+                    .bounds(sx+colWidth-22,sy,22,20).build());
+                b.setTooltip(Tooltip.create(Component.translatable(stat.translationKey())));
+                invest.put(stat,b);
+            }
+        } else if(page==Page.JOBS) {
+            for(Job job:Job.values()) if(job!=Job.NONE) {
+                int jy=body+18+(job.ordinal()-1)*32;
+                Button b=addRenderableWidget(Button.builder(Component.translatable(job.key()), ignored -> confirmJob(job))
+                    .bounds(x+10,jy,78,20).build());
+                b.setTooltip(Tooltip.create(Component.translatable(job.descriptionKey())));
+                jobs.put(job,b);
+            }
+        } else if(page==Page.SKILLS) {
+            cast=addRenderableWidget(Button.builder(tr("cast"), b -> {
+                if(minecraft!=null && minecraft.player!=null) {
+                    minecraft.setScreen(null);
+                    GrowthNetwork.request(GrowthRequest.CAST,0);
+                }
+            }).bounds(x+10,layout.footerY(),100,20).build());
         }
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
-            .bounds(left+(panelWidth-70)/2, top+panelHeight-26, 70, 20).build());
+            .bounds(x+w-78,layout.footerY(),70,20).build());
         refreshButtons();
     }
 
-    @Override public void tick() { super.tick(); refreshButtons(); }
-
-    private void refreshButtons() {
-        GrowthSnapshot s = ClientGrowth.get();
-        boolean valid = s != null && s.writable() && minecraft != null && minecraft.player != null
-            && !minecraft.player.isCreative() && !minecraft.player.isSpectator() && minecraft.player.isAlive();
-        for (var e : invest.entrySet())
-            e.getValue().active = valid && s.statPoints() > 0 && s.rank(e.getKey()) < Stat.MAX_RANK;
-        for (var e : jobs.entrySet())
-            e.getValue().active = valid && s.job() == Job.NONE && s.level() >= Job.MIN_LEVEL;
+    private void confirmJob(Job job) {
+        if(minecraft==null) return;
+        minecraft.setScreen(new ConfirmScreen(confirmed -> {
+            if(minecraft==null) return;
+            minecraft.setScreen(this);
+            if(confirmed) GrowthNetwork.request(GrowthRequest.CHOOSE,job.ordinal());
+        },tr("confirm_job",Component.translatable(job.key())),tr("confirm_job_text")));
     }
 
-    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    @Override public void tick() { super.tick(); refreshButtons(); }
+    private void refreshButtons() {
+        GrowthSnapshot s=ClientGrowth.get();
+        boolean valid=s!=null && s.writable() && minecraft!=null && minecraft.player!=null
+            && !minecraft.player.isCreative() && !minecraft.player.isSpectator() && minecraft.player.isAlive();
+        for(var entry:invest.entrySet()) entry.getValue().active=valid && s.statPoints()>0 && s.rank(entry.getKey())<Stat.MAX_RANK;
+        for(var entry:jobs.entrySet()) entry.getValue().active=valid && s.job()==Job.NONE && s.level()>=Job.MIN_LEVEL;
+        if(cast!=null) cast.active=valid && s.job()!=Job.NONE && ClientGrowth.remaining()==0 && s.mana()>=s.job().manaCost();
+    }
+
+    private void line(GuiGraphics g, Component value, int x, int y, int max, int color) {
+        g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color);
+    }
+    private void attribute(GuiGraphics g, Attribute a, int x,int y,int max) {
+        if(minecraft==null || minecraft.player==null) return;
+        var instance=minecraft.player.getAttribute(a);
+        if(instance==null) return;
+        String value=String.format(Locale.ROOT,"%.2f",instance.getValue());
+        line(g,Component.translatable(a.getDescriptionId()).append(": "+value),x,y,max,RpgPalette.TEXT);
+    }
+
+    @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partialTick) {
         renderBackground(g);
-        RpgPalette.panel(g, left, top, panelWidth, panelHeight);
-        g.drawCenteredString(font, title, width/2, top+8, RpgPalette.GOLD);
-        GrowthSnapshot s = ClientGrowth.get();
-        if (s == null || !s.writable()) {
-            g.drawCenteredString(font, Component.translatable("mine_rpg.ui.waiting"), width/2, top+27, RpgPalette.TEXT);
-        } else {
-            g.drawString(font, Component.translatable("mine_rpg.ui.level_job", s.level(), Component.translatable(s.job().key())),
-                left+8, top+23, RpgPalette.TEXT);
-            int xp = s.levelXp(), required = s.requiredXp();
-            RpgPalette.bar(g, left+8, top+38, panelWidth-16, 7, xp, required);
-            g.drawString(font, Component.translatable("mine_rpg.ui.points", s.statPoints(), s.skillPoints()),
-                left+8, top+50, RpgPalette.MUTED);
-            int statWidth = (panelWidth-24)/2;
-            for (Stat stat : Stat.values()) {
-                int x = left+8+(stat.ordinal()%2)*(statWidth+8), y = top+74+(stat.ordinal()/2)*22;
-                String line = Component.translatable(stat.translationKey()).getString()+" "+s.rank(stat);
-                g.drawString(font, font.plainSubstrByWidth(line, Math.max(0,statWidth-26)), x, y, RpgPalette.TEXT);
-            }
-            g.drawString(font, Component.translatable("mine_rpg.ui.choose", Job.MIN_LEVEL), left+8, top+134, RpgPalette.MUTED);
-            if (s.job() != Job.NONE)
-                g.drawString(font, Component.translatable("mine_rpg.ui.cooldown", (ClientGrowth.remaining()+19)/20), left+8, top+173, RpgPalette.GOLD);
-            g.drawString(font, Component.translatable("mine_rpg.ui.mana", s.mana(), s.maxMana()), left+8, top+184, RpgPalette.MANA);
+        if(!layout.usable()) {
+            g.drawCenteredString(font,tr("small_screen"),width/2,Math.max(4,height/2-8),RpgPalette.TEXT);
+            super.render(g,mouseX,mouseY,partialTick); return;
         }
-        super.render(g, mouseX, mouseY, partialTick);
+        int x=layout.left(),y=layout.top(),w=layout.width(),body=layout.bodyTop();
+        RpgPalette.panel(g,x,y,w,layout.height());
+        g.drawCenteredString(font,title,width/2,y+8,RpgPalette.GOLD);
+        g.fill(x+8,body-3,x+w-8,body-2,RpgPalette.GOLD);
+        GrowthSnapshot s=ClientGrowth.get();
+        ItemStack hovered=ItemStack.EMPTY;
+        if(s==null || !s.writable()) {
+            line(g,tr("waiting"),x+10,body+5,w-20,RpgPalette.TEXT);
+        } else if(page==Page.CHARACTER) {
+            int modelWidth=Math.min(108,w/3), mx=x+10+modelWidth/2, baseline=layout.footerY()-5;
+            g.fill(x+10,body+3,x+10+modelWidth,baseline,RpgPalette.PANEL);
+            if(minecraft!=null && minecraft.player!=null) {
+                // Vanilla inventory renderer restores player rotations after drawing.
+                int size=Math.min(zoom,Math.max(20,(baseline-body-10)/2));
+                InventoryScreen.renderEntityInInventoryFollowsMouse(g,mx,baseline-3,size,mx-mouseX,body+38-mouseY,minecraft.player);
+            }
+            int tx=x+modelWidth+20, tw=x+w-10-tx;
+            line(g,tr("level_job",s.level(),Component.translatable(s.job().key())),tx,body+5,tw,RpgPalette.GOLD);
+            line(g,tr("experience",s.levelXp(),s.requiredXp()),tx,body+19,tw,RpgPalette.TEXT);
+            RpgPalette.bar(g,tx,body+30,tw,6,s.levelXp(),s.requiredXp());
+            line(g,tr("mana",s.mana(),s.maxMana()),tx,body+42,tw,RpgPalette.MANA);
+            RpgPalette.bar(g,tx,body+53,tw,6,s.mana(),s.maxMana(),RpgPalette.MANA);
+            line(g,tr("points",s.statPoints(),s.skillPoints()),tx,body+65,tw,RpgPalette.MUTED);
+            attribute(g,Attributes.MAX_HEALTH,tx,body+78,tw);
+            attribute(g,Attributes.ATTACK_DAMAGE,tx,body+90,tw);
+            attribute(g,Attributes.ARMOR,tx,body+102,tw);
+        } else if(page==Page.STATS) {
+            line(g,tr("points",s.statPoints(),s.skillPoints()),x+10,body+5,w-20,RpgPalette.GOLD);
+            int colWidth=(w-24)/2;
+            for(Stat stat:Stat.values()) {
+                int sx=x+8+(stat.ordinal()%2)*(colWidth+8),sy=body+30+(stat.ordinal()/2)*23;
+                line(g,Component.translatable(stat.translationKey()).append(" "+s.rank(stat)+"/"+Stat.MAX_RANK),
+                    sx,sy,colWidth-26,RpgPalette.TEXT);
+            }
+            int ay=body+97;
+            attribute(g,Attributes.ATTACK_SPEED,x+10,ay,colWidth);
+            attribute(g,Attributes.MOVEMENT_SPEED,x+14+colWidth,ay,colWidth);
+        } else if(page==Page.JOBS) {
+            line(g,tr("choose",Job.MIN_LEVEL),x+10,body+4,w-20,RpgPalette.GOLD);
+            for(Job job:Job.values()) if(job!=Job.NONE) {
+                int jy=body+18+(job.ordinal()-1)*32;
+                line(g,tr(job==s.job()?"selected":"job_info"),x+96,jy+3,w-106,RpgPalette.MUTED);
+                line(g,tr("cost_cd",job.manaCost(),job.cooldownTicks()/20),x+96,jy+14,w-106,RpgPalette.TEXT);
+            }
+        } else if(page==Page.SKILLS) {
+            line(g,tr("level_job",s.level(),Component.translatable(s.job().key())),x+10,body+5,w-20,RpgPalette.GOLD);
+            if(s.job()==Job.NONE) line(g,tr("choose_first"),x+10,body+22,w-20,RpgPalette.TEXT);
+            else {
+                var text=Component.translatable(s.job().descriptionKey());
+                var lines=font.split(text,w-20);
+                int sy=body+20;
+                for(var wrapped:lines) {
+                    if(sy>body+65) break;
+                    g.drawString(font,wrapped,x+10,sy,RpgPalette.TEXT); sy+=11;
+                }
+                line(g,tr("mana",s.mana(),s.maxMana()),x+10,body+78,w-20,RpgPalette.MANA);
+                line(g,tr("cooldown",(ClientGrowth.remaining()+19)/20),x+10,body+91,w-20,RpgPalette.GOLD);
+                line(g,tr("skill_aim"),x+10,body+104,w-20,RpgPalette.MUTED);
+            }
+        } else if(page==Page.GEAR && minecraft!=null && minecraft.player!=null) {
+            int colWidth=(w-24)/2;
+            for(int i=0;i<SLOTS.length;i++) {
+                EquipmentSlot slot=SLOTS[i];
+                int sx=x+8+(i%2)*(colWidth+8), sy=body+6+(i/2)*34;
+                ItemStack stack=minecraft.player.getItemBySlot(slot);
+                GearRarity rarity=GearData.read(stack);
+                int border=rarity!=null && rarity.color().getColor()!=null ? 0xFF000000|rarity.color().getColor() : RpgPalette.GOLD;
+                g.fill(sx,sy,sx+22,sy+22,border); g.fill(sx+1,sy+1,sx+21,sy+21,RpgPalette.PANEL);
+                if(!stack.isEmpty()) { g.renderItem(stack,sx+3,sy+3); g.renderItemDecorations(font,stack,sx+3,sy+3); }
+                line(g,tr("slot."+slot.getName()),sx+26,sy+1,colWidth-26,RpgPalette.MUTED);
+                line(g,stack.isEmpty()?tr("empty"):stack.getHoverName(),sx+26,sy+12,colWidth-26,RpgPalette.TEXT);
+                if(mouseX>=sx && mouseX<sx+colWidth && mouseY>=sy && mouseY<sy+25) hovered=stack;
+            }
+        }
+        super.render(g,mouseX,mouseY,partialTick);
+        if(!hovered.isEmpty()) g.renderTooltip(font,hovered,mouseX,mouseY);
     }
     @Override public boolean isPauseScreen() { return false; }
 }
